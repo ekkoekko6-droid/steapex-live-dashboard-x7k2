@@ -1,5 +1,5 @@
 {
- "generatedAt": "01/12/2026 06:30",
+ "generatedAt": "02/12/2026 06:30",
  "month": "11/2026",
  "brand": "STEAPEX",
  "livesAnalyzed": 37,
@@ -28,23 +28,23 @@
   2
  ],
  "gmvByHour": [
-  157070,
-  288114,
-  361977,
-  306975,
-  369221,
-  310812,
-  352769,
-  266219,
-  281582,
-  327288,
-  276356,
-  298443,
-  298489,
-  352079,
-  419073,
-  461544,
-  378167,
+  157315,
+  289416,
+  363075,
+  307499,
+  370124,
+  311537,
+  353882,
+  266986,
+  282331,
+  327995,
+  277199,
+  299239,
+  299281,
+  352870,
+  420784,
+  463086,
+  378794,
   297636,
   243396,
   134446,
@@ -74,18 +74,18 @@
   9
  ],
  "totals": {
-  "gmv": 6182554,
+  "gmv": 6197786,
   "hours": 596.9,
   "lives": 37,
   "days": 30,
   "avg_viewers": 39,
-  "mc_gmv": 6181655,
-  "unassigned_gmv": 899,
+  "mc_gmv": 6196888,
+  "unassigned_gmv": 898,
   "double_counted": 0,
   "live_hours": 595.5,
   "unassigned_hours": 0.5,
   "scaled_lives": 37,
-  "scale_avg": 1.2394,
+  "scale_avg": 1.2414,
   "shared_hours": 4.0,
   "shopee_hours": 166.0,
   "leave_hours": 0,
@@ -1093,8 +1093,8 @@
    "rounds": 4,
    "lives": 1,
    "hours": 20.0,
-   "gmv": 254254,
-   "gmv_per_hour": 12713,
+   "gmv": 269487,
+   "gmv_per_hour": 13474,
    "avg_viewers": 38,
    "live_ctr": 38.03,
    "ctor": 0.19,
@@ -1103,10 +1103,10 @@
    "follow_rate": 0.81,
    "comment_rate": 2.02,
    "best_mc": "Mook",
-   "best_gmv": 82307,
+   "best_gmv": 87238,
    "best_time": "16:00-21:00",
    "campaign": true,
-   "vs_prev_day": 14
+   "vs_prev_day": 21
   }
  ],
  "mcs": [
@@ -1120,9 +1120,9 @@
    "leave_kind": "",
    "shared_hours": 0.0,
    "avg_viewers": 46,
-   "gmv_total": 1304240,
-   "gmv_per_hour": 11259,
-   "gmv_per_viewer": 240.9,
+   "gmv_total": 1309171,
+   "gmv_per_hour": 11302,
+   "gmv_per_viewer": 241.9,
    "retention": 1.21,
    "hour_dist": [
     3,
@@ -1157,8 +1157,8 @@
    },
    "prime": {
     "hours": 30.0,
-    "gmv_per_hour": 11881,
-    "gmv_per_viewer": 269.6,
+    "gmv_per_hour": 11990,
+    "gmv_per_viewer": 272.1,
     "avg_viewers": 44
    },
    "weekly": [
@@ -1196,9 +1196,9 @@
     },
     {
      "wk": "29+",
-     "gmv": 147868,
-     "gmv_per_hour": 13443,
-     "gmv_per_viewer": 289.9,
+     "gmv": 152799,
+     "gmv_per_hour": 13891,
+     "gmv_per_viewer": 299.6,
      "avg_viewers": 46,
      "hours": 11.0
     }
@@ -1374,9 +1374,9 @@
     },
     {
      "day": 30,
-     "gmv": 82307,
-     "gmv_per_hour": 16461,
-     "gmv_per_viewer": 338.7,
+     "gmv": 87238,
+     "gmv_per_hour": 17448,
+     "gmv_per_viewer": 359.0,
      "avg_viewers": 49,
      "hours": 5.0
     }
@@ -1436,7 +1436,7 @@
      "_mc": "Mook",
      "rank_in_day": 3,
      "rounds_in_day": 5,
-     "vs_self": -33,
+     "vs_self": -34,
      "vs_team": -25,
      "vs_band": -19,
      "vs_prev": -38,
@@ -1467,7 +1467,7 @@
      "rank_in_day": 1,
      "rounds_in_day": 4,
      "vs_self": -8,
-     "vs_team": 4,
+     "vs_team": 3,
      "vs_band": 12,
      "vs_prev": 38,
      "share_of_day": 38
@@ -1526,7 +1526,7 @@
      "_mc": "Mook",
      "rank_in_day": 1,
      "rounds_in_day": 4,
-     "vs_self": 75,
+     "vs_self": 74,
      "vs_team": 97,
      "vs_band": 95,
      "vs_prev": 190,
@@ -1556,7 +1556,7 @@
      "_mc": "Mook",
      "rank_in_day": 1,
      "rounds_in_day": 4,
-     "vs_self": 39,
+     "vs_self": 38,
      "vs_team": 56,
      "vs_band": 54,
      "vs_prev": -21,
@@ -1586,8 +1586,8 @@
      "_mc": "Mook",
      "rank_in_day": 2,
      "rounds_in_day": 5,
-     "vs_self": 234,
-     "vs_team": 276,
+     "vs_self": 233,
+     "vs_team": 275,
      "vs_band": 306,
      "vs_prev": 141,
      "share_of_day": 23
@@ -1616,7 +1616,7 @@
      "_mc": "Mook",
      "rank_in_day": 1,
      "rounds_in_day": 4,
-     "vs_self": 22,
+     "vs_self": 21,
      "vs_team": 37,
      "vs_band": 48,
      "vs_prev": -64,
@@ -1707,7 +1707,7 @@
      "rank_in_day": 2,
      "rounds_in_day": 4,
      "vs_self": -43,
-     "vs_team": -35,
+     "vs_team": -36,
      "vs_band": -36,
      "vs_prev": -10,
      "share_of_day": 28
@@ -2017,18 +2017,18 @@
      "start": "16:00",
      "end": "21:00",
      "hours": 5.0,
-     "gmv": 82307,
-     "gmv_per_hour": 16461,
+     "gmv": 87238,
+     "gmv_per_hour": 17448,
      "avg_viewers": 49,
-     "gmv_per_viewer": 338.7,
+     "gmv_per_viewer": 359.0,
      "v_start": 28,
      "v_end": 64,
      "campaign": true,
      "band": "evening",
      "peak_hour": "20:00",
-     "peak_gmv": 28553,
+     "peak_gmv": 30263,
      "low_hour": "19:00",
-     "low_gmv": 13189,
+     "low_gmv": 13979,
      "live_ctr": 38.03,
      "ctor": 0.19,
      "live_gpm": 33,
@@ -2036,27 +2036,27 @@
      "_mc": "Mook",
      "rank_in_day": 1,
      "rounds_in_day": 4,
-     "vs_self": 46,
-     "vs_team": 65,
-     "vs_band": 64,
-     "vs_prev": 51,
+     "vs_self": 54,
+     "vs_team": 74,
+     "vs_band": 74,
+     "vs_prev": 60,
      "share_of_day": 32
     }
    ],
    "top_products": [
     {
      "name": "Steapex SURGE รองเท้าผ้าใบชายห…",
-     "gmv": 429038,
+     "gmv": 431107,
      "pct": 33
     },
     {
      "name": "Steapex RUSH รองเท้าวิ่งสำหรับ…",
-     "gmv": 190103,
+     "gmv": 191837,
      "pct": 15
     },
     {
      "name": "Steapex Pardus รองเท้าวิ่งชายห…",
-     "gmv": 129661,
+     "gmv": 129823,
      "pct": 10
     }
    ],
@@ -2069,9 +2069,9 @@
    },
    "campaign": {
     "hours": 62.981667,
-    "gmv": 894319,
-    "gmv_per_hour": 14200,
-    "gmv_per_viewer": 251.3,
+    "gmv": 899250,
+    "gmv_per_hour": 14278,
+    "gmv_per_viewer": 252.7,
     "avg_viewers": 56
    },
    "camp_roi": 14,
@@ -2083,22 +2083,22 @@
    },
    "insights": {
     "th": [
-     "ปิดการขายต่ำ (GMV/คนดู ฿241 ต่ำกว่าค่ากลางทีม ฿254) — เน้นรีวิว/เร่งปิดการขาย"
+     "ปิดการขายต่ำ (GMV/คนดู ฿242 ต่ำกว่าค่ากลางทีม ฿255) — เน้นรีวิว/เร่งปิดการขาย"
     ],
     "en": [
-     "Low closing (GMV/viewer ฿241 below team median ฿254) — focus on reviews/urgency"
+     "Low closing (GMV/viewer ฿242 below team median ฿255) — focus on reviews/urgency"
     ]
    },
    "score": {
     "total": 91,
     "parts": {
-     "closing": 90,
+     "closing": 91,
      "audience": 99,
      "retention": 100,
-     "consistency": 60,
+     "consistency": 59,
      "improvement": 100
     },
-    "improve_pct": 33,
+    "improve_pct": 37,
     "trend": {
      "icon": "📈",
      "th": "พัฒนาขึ้น",
@@ -2117,9 +2117,9 @@
    "leave_kind": "",
    "shared_hours": 0.0,
    "avg_viewers": 45,
-   "gmv_total": 1297063,
-   "gmv_per_hour": 11407,
-   "gmv_per_viewer": 254.5,
+   "gmv_total": 1301135,
+   "gmv_per_hour": 11443,
+   "gmv_per_viewer": 255.3,
    "retention": 1.27,
    "hour_dist": [
     5,
@@ -2193,9 +2193,9 @@
     },
     {
      "wk": "29+",
-     "gmv": 67963,
-     "gmv_per_hour": 13660,
-     "gmv_per_viewer": 352.1,
+     "gmv": 72035,
+     "gmv_per_hour": 14479,
+     "gmv_per_viewer": 373.2,
      "avg_viewers": 39,
      "hours": 5.0
     }
@@ -2371,9 +2371,9 @@
     },
     {
      "day": 30,
-     "gmv": 67963,
-     "gmv_per_hour": 13660,
-     "gmv_per_viewer": 352.1,
+     "gmv": 72035,
+     "gmv_per_hour": 14479,
+     "gmv_per_viewer": 373.2,
      "avg_viewers": 39,
      "hours": 5.0
     }
@@ -2403,7 +2403,7 @@
      "_mc": "Mint",
      "rank_in_day": 3,
      "rounds_in_day": 4,
-     "vs_self": 31,
+     "vs_self": 30,
      "vs_team": 49,
      "vs_band": 48,
      "vs_prev": null,
@@ -2434,7 +2434,7 @@
      "rank_in_day": 1,
      "rounds_in_day": 4,
      "vs_self": 36,
-     "vs_team": 56,
+     "vs_team": 55,
      "vs_band": 54,
      "vs_prev": 4,
      "share_of_day": 34
@@ -2463,7 +2463,7 @@
      "_mc": "Mint",
      "rank_in_day": 2,
      "rounds_in_day": 4,
-     "vs_self": -8,
+     "vs_self": -9,
      "vs_team": 4,
      "vs_band": 10,
      "vs_prev": -33,
@@ -2493,7 +2493,7 @@
      "_mc": "Mint",
      "rank_in_day": 2,
      "rounds_in_day": 4,
-     "vs_self": -15,
+     "vs_self": -16,
      "vs_team": -4,
      "vs_band": -5,
      "vs_prev": -8,
@@ -2523,7 +2523,7 @@
      "_mc": "Mint",
      "rank_in_day": 2,
      "rounds_in_day": 4,
-     "vs_self": 155,
+     "vs_self": 154,
      "vs_team": 190,
      "vs_band": 204,
      "vs_prev": 201,
@@ -2554,7 +2554,7 @@
      "rank_in_day": 1,
      "rounds_in_day": 4,
      "vs_self": 25,
-     "vs_team": 43,
+     "vs_team": 42,
      "vs_band": 41,
      "vs_prev": -51,
      "share_of_day": 28
@@ -2583,7 +2583,7 @@
      "_mc": "Mint",
      "rank_in_day": 2,
      "rounds_in_day": 4,
-     "vs_self": 24,
+     "vs_self": 23,
      "vs_team": 41,
      "vs_band": 40,
      "vs_prev": -1,
@@ -2643,8 +2643,8 @@
      "_mc": "Mint",
      "rank_in_day": 2,
      "rounds_in_day": 4,
-     "vs_self": 15,
-     "vs_team": 31,
+     "vs_self": 14,
+     "vs_team": 30,
      "vs_band": 37,
      "vs_prev": -27,
      "share_of_day": 32
@@ -2673,7 +2673,7 @@
      "_mc": "Mint",
      "rank_in_day": 3,
      "rounds_in_day": 4,
-     "vs_self": -4,
+     "vs_self": -5,
      "vs_team": 9,
      "vs_band": 9,
      "vs_prev": -16,
@@ -2703,7 +2703,7 @@
      "_mc": "Mint",
      "rank_in_day": 1,
      "rounds_in_day": 4,
-     "vs_self": 3,
+     "vs_self": 2,
      "vs_team": 17,
      "vs_band": 17,
      "vs_prev": 7,
@@ -2853,7 +2853,7 @@
      "_mc": "Mint",
      "rank_in_day": 4,
      "rounds_in_day": 4,
-     "vs_self": -26,
+     "vs_self": -27,
      "vs_team": -16,
      "vs_band": -16,
      "vs_prev": 70,
@@ -2883,7 +2883,7 @@
      "_mc": "Mint",
      "rank_in_day": 2,
      "rounds_in_day": 4,
-     "vs_self": -53,
+     "vs_self": -54,
      "vs_team": -47,
      "vs_band": -43,
      "vs_prev": -37,
@@ -2914,7 +2914,7 @@
      "rank_in_day": 1,
      "rounds_in_day": 4,
      "vs_self": -23,
-     "vs_team": -12,
+     "vs_team": -13,
      "vs_band": -5,
      "vs_prev": 65,
      "share_of_day": 33
@@ -3034,7 +3034,7 @@
      "rank_in_day": 4,
      "rounds_in_day": 6,
      "vs_self": -19,
-     "vs_team": -7,
+     "vs_team": -8,
      "vs_band": 0,
      "vs_prev": -26,
      "share_of_day": 20
@@ -3044,18 +3044,18 @@
      "start": "06:00",
      "end": "11:00",
      "hours": 5.0,
-     "gmv": 67963,
-     "gmv_per_hour": 13660,
+     "gmv": 72035,
+     "gmv_per_hour": 14479,
      "avg_viewers": 39,
-     "gmv_per_viewer": 352.1,
+     "gmv_per_viewer": 373.2,
      "v_start": 28,
      "v_end": 47,
      "campaign": true,
      "band": "morning",
      "peak_hour": "07:00",
-     "peak_gmv": 21719,
+     "peak_gmv": 23020,
      "low_hour": "06:00",
-     "low_gmv": 4093,
+     "low_gmv": 4338,
      "live_ctr": 38.03,
      "ctor": 0.19,
      "live_gpm": 33,
@@ -3063,17 +3063,17 @@
      "_mc": "Mint",
      "rank_in_day": 2,
      "rounds_in_day": 4,
-     "vs_self": 20,
-     "vs_team": 37,
-     "vs_band": 43,
-     "vs_prev": 47,
+     "vs_self": 27,
+     "vs_team": 44,
+     "vs_band": 52,
+     "vs_prev": 56,
      "share_of_day": 27
     }
    ],
    "top_products": [
     {
      "name": "Steapex SURGE รองเท้าผ้าใบชายห…",
-     "gmv": 405773,
+     "gmv": 407322,
      "pct": 31
     },
     {
@@ -3083,7 +3083,7 @@
     },
     {
      "name": "Steapex Pardus รองเท้าวิ่งชายห…",
-     "gmv": 139800,
+     "gmv": 140838,
      "pct": 11
     }
    ],
@@ -3096,9 +3096,9 @@
    },
    "campaign": {
     "hours": 42.729167000000004,
-    "gmv": 565453,
-    "gmv_per_hour": 13233,
-    "gmv_per_viewer": 256.7,
+    "gmv": 569525,
+    "gmv_per_hour": 13329,
+    "gmv_per_viewer": 258.5,
     "avg_viewers": 51
    },
    "camp_roi": 2,
@@ -3125,7 +3125,7 @@
      "consistency": 68,
      "improvement": 100
     },
-    "improve_pct": 26,
+    "improve_pct": 34,
     "trend": {
      "icon": "📈",
      "th": "พัฒนาขึ้น",
@@ -3625,7 +3625,7 @@
      "rank_in_day": 4,
      "rounds_in_day": 5,
      "vs_self": 177,
-     "vs_team": 177,
+     "vs_team": 176,
      "vs_band": 174,
      "vs_prev": 161,
      "share_of_day": 17
@@ -3895,7 +3895,7 @@
      "rank_in_day": 4,
      "rounds_in_day": 4,
      "vs_self": -39,
-     "vs_team": -39,
+     "vs_team": -40,
      "vs_band": -35,
      "vs_prev": -43,
      "share_of_day": 22
@@ -4015,7 +4015,7 @@
      "rank_in_day": 3,
      "rounds_in_day": 4,
      "vs_self": 8,
-     "vs_team": 8,
+     "vs_team": 7,
      "vs_band": 7,
      "vs_prev": -9,
      "share_of_day": 24
@@ -4075,7 +4075,7 @@
      "rank_in_day": 5,
      "rounds_in_day": 6,
      "vs_self": 107,
-     "vs_team": 107,
+     "vs_team": 106,
      "vs_band": 105,
      "vs_prev": 44,
      "share_of_day": 9
@@ -4155,9 +4155,9 @@
    "leave_kind": "",
    "shared_hours": 0.0,
    "avg_viewers": 42,
-   "gmv_total": 1075287,
-   "gmv_per_hour": 10391,
-   "gmv_per_viewer": 244.3,
+   "gmv_total": 1079348,
+   "gmv_per_hour": 10430,
+   "gmv_per_viewer": 245.2,
    "retention": 1.05,
    "hour_dist": [
     2,
@@ -4231,9 +4231,9 @@
     },
     {
      "wk": "29+",
-     "gmv": 82665,
-     "gmv_per_hour": 9708,
-     "gmv_per_viewer": 277.4,
+     "gmv": 86726,
+     "gmv_per_hour": 10185,
+     "gmv_per_viewer": 291.0,
      "avg_viewers": 33,
      "hours": 8.5
     }
@@ -4401,9 +4401,9 @@
     },
     {
      "day": 30,
-     "gmv": 67790,
-     "gmv_per_hour": 13558,
-     "gmv_per_viewer": 372.5,
+     "gmv": 71851,
+     "gmv_per_hour": 14370,
+     "gmv_per_viewer": 394.8,
      "avg_viewers": 36,
      "hours": 5.0
     }
@@ -4524,7 +4524,7 @@
      "rank_in_day": 3,
      "rounds_in_day": 4,
      "vs_self": 16,
-     "vs_team": 21,
+     "vs_team": 20,
      "vs_band": 20,
      "vs_prev": -7,
      "share_of_day": 24
@@ -4553,7 +4553,7 @@
      "_mc": "Gan",
      "rank_in_day": 1,
      "rounds_in_day": 4,
-     "vs_self": 63,
+     "vs_self": 62,
      "vs_team": 69,
      "vs_band": 82,
      "vs_prev": 40,
@@ -4583,8 +4583,8 @@
      "_mc": "Gan",
      "rank_in_day": 1,
      "rounds_in_day": 5,
-     "vs_self": 362,
-     "vs_team": 379,
+     "vs_self": 360,
+     "vs_team": 378,
      "vs_band": 377,
      "vs_prev": 184,
      "share_of_day": 29
@@ -4614,7 +4614,7 @@
      "rank_in_day": 1,
      "rounds_in_day": 4,
      "vs_self": -56,
-     "vs_team": -54,
+     "vs_team": -55,
      "vs_band": -55,
      "vs_prev": -91,
      "share_of_day": 43
@@ -4643,7 +4643,7 @@
      "_mc": "Gan",
      "rank_in_day": 4,
      "rounds_in_day": 4,
-     "vs_self": -43,
+     "vs_self": -44,
      "vs_team": -41,
      "vs_band": -41,
      "vs_prev": 29,
@@ -4883,8 +4883,8 @@
      "_mc": "Gan",
      "rank_in_day": 3,
      "rounds_in_day": 4,
-     "vs_self": -21,
-     "vs_team": -18,
+     "vs_self": -22,
+     "vs_team": -19,
      "vs_band": -19,
      "vs_prev": 64,
      "share_of_day": 18
@@ -4943,7 +4943,7 @@
      "_mc": "Gan",
      "rank_in_day": 4,
      "rounds_in_day": 4,
-     "vs_self": -14,
+     "vs_self": -15,
      "vs_team": -11,
      "vs_band": -7,
      "vs_prev": -13,
@@ -4973,7 +4973,7 @@
      "_mc": "Gan",
      "rank_in_day": 6,
      "rounds_in_day": 6,
-     "vs_self": 14,
+     "vs_self": 13,
      "vs_team": 18,
      "vs_band": 24,
      "vs_prev": 33,
@@ -5074,18 +5074,18 @@
      "start": "11:00",
      "end": "16:00",
      "hours": 5.0,
-     "gmv": 67790,
-     "gmv_per_hour": 13558,
+     "gmv": 71851,
+     "gmv_per_hour": 14370,
      "avg_viewers": 36,
-     "gmv_per_viewer": 372.5,
+     "gmv_per_viewer": 394.8,
      "v_start": 43,
      "v_end": 27,
      "campaign": true,
      "band": "midday",
      "peak_hour": "12:00",
-     "peak_gmv": 18579,
+     "peak_gmv": 19692,
      "low_hour": "15:00",
-     "low_gmv": 11805,
+     "low_gmv": 12513,
      "live_ctr": 38.03,
      "ctor": 0.19,
      "live_gpm": 33,
@@ -5093,27 +5093,27 @@
      "_mc": "Gan",
      "rank_in_day": 3,
      "rounds_in_day": 4,
-     "vs_self": 30,
-     "vs_team": 36,
-     "vs_band": 34,
-     "vs_prev": 103,
+     "vs_self": 38,
+     "vs_team": 43,
+     "vs_band": 42,
+     "vs_prev": 115,
      "share_of_day": 27
     }
    ],
    "top_products": [
     {
      "name": "Steapex SURGE รองเท้าผ้าใบชายห…",
-     "gmv": 348250,
+     "gmv": 349567,
      "pct": 32
     },
     {
      "name": "Steapex Pardus รองเท้าวิ่งชายห…",
-     "gmv": 187151,
+     "gmv": 188304,
      "pct": 17
     },
     {
      "name": "Steapex RUSH รองเท้าวิ่งสำหรับ…",
-     "gmv": 116193,
+     "gmv": 116548,
      "pct": 11
     }
    ],
@@ -5126,12 +5126,12 @@
    },
    "campaign": {
     "hours": 53.501388000000006,
-    "gmv": 650587,
-    "gmv_per_hour": 12160,
-    "gmv_per_viewer": 242.7,
+    "gmv": 654649,
+    "gmv_per_hour": 12236,
+    "gmv_per_viewer": 244.2,
     "avg_viewers": 50
    },
-   "camp_roi": -2,
+   "camp_roi": -1,
    "group": "regular",
    "category": "traffic",
    "category_label": {
@@ -5140,10 +5140,10 @@
    },
    "insights": {
     "th": [
-     "ปิดการขายต่ำ (GMV/คนดู ฿244 ต่ำกว่าค่ากลางทีม ฿254) — เน้นรีวิว/เร่งปิดการขาย"
+     "ปิดการขายต่ำ (GMV/คนดู ฿245 ต่ำกว่าค่ากลางทีม ฿255) — เน้นรีวิว/เร่งปิดการขาย"
     ],
     "en": [
-     "Low closing (GMV/viewer ฿244 below team median ฿254) — focus on reviews/urgency"
+     "Low closing (GMV/viewer ฿245 below team median ฿255) — focus on reviews/urgency"
     ]
    },
    "score": {
@@ -5155,7 +5155,7 @@
      "consistency": 42,
      "improvement": 100
     },
-    "improve_pct": 39,
+    "improve_pct": 46,
     "trend": {
      "icon": "📈",
      "th": "พัฒนาขึ้น",
@@ -5174,9 +5174,9 @@
    "leave_kind": "",
    "shared_hours": 0.0,
    "avg_viewers": 38,
-   "gmv_total": 994712,
-   "gmv_per_hour": 10003,
-   "gmv_per_viewer": 256.6,
+   "gmv_total": 996881,
+   "gmv_per_hour": 10024,
+   "gmv_per_viewer": 257.1,
    "retention": 3.42,
    "hour_dist": [
     3,
@@ -5211,8 +5211,8 @@
    },
    "prime": {
     "hours": 21.0,
-    "gmv_per_hour": 14308,
-    "gmv_per_viewer": 247.5,
+    "gmv_per_hour": 14382,
+    "gmv_per_viewer": 248.8,
     "avg_viewers": 58
    },
    "weekly": [
@@ -5250,9 +5250,9 @@
     },
     {
      "wk": "29+",
-     "gmv": 93634,
-     "gmv_per_hour": 9363,
-     "gmv_per_viewer": 272.2,
+     "gmv": 95802,
+     "gmv_per_hour": 9580,
+     "gmv_per_viewer": 278.5,
      "avg_viewers": 34,
      "hours": 10.0
     }
@@ -5412,9 +5412,9 @@
     },
     {
      "day": 30,
-     "gmv": 36194,
-     "gmv_per_hour": 7239,
-     "gmv_per_viewer": 254.9,
+     "gmv": 38363,
+     "gmv_per_hour": 7673,
+     "gmv_per_viewer": 270.2,
      "avg_viewers": 28,
      "hours": 5.0
     }
@@ -5444,8 +5444,8 @@
      "_mc": "Ohm",
      "rank_in_day": 2,
      "rounds_in_day": 4,
-     "vs_self": 86,
-     "vs_team": 86,
+     "vs_self": 85,
+     "vs_team": 85,
      "vs_band": 100,
      "vs_prev": null,
      "share_of_day": 28
@@ -5504,8 +5504,8 @@
      "_mc": "Ohm",
      "rank_in_day": 1,
      "rounds_in_day": 4,
-     "vs_self": 18,
-     "vs_team": 18,
+     "vs_self": 17,
+     "vs_team": 17,
      "vs_band": 17,
      "vs_prev": 44,
      "share_of_day": 34
@@ -5594,8 +5594,8 @@
      "_mc": "Ohm",
      "rank_in_day": 3,
      "rounds_in_day": 4,
-     "vs_self": -71,
-     "vs_team": -71,
+     "vs_self": -72,
+     "vs_team": -72,
      "vs_band": -72,
      "vs_prev": -64,
      "share_of_day": 17
@@ -5834,8 +5834,8 @@
      "_mc": "Ohm",
      "rank_in_day": 2,
      "rounds_in_day": 4,
-     "vs_self": -33,
-     "vs_team": -33,
+     "vs_self": -34,
+     "vs_team": -34,
      "vs_band": -34,
      "vs_prev": -33,
      "share_of_day": 27
@@ -5995,16 +5995,16 @@
      "start": "21:00",
      "end": "02:00",
      "hours": 5.0,
-     "gmv": 36194,
-     "gmv_per_hour": 7239,
+     "gmv": 38363,
+     "gmv_per_hour": 7673,
      "avg_viewers": 28,
-     "gmv_per_viewer": 254.9,
+     "gmv_per_viewer": 270.2,
      "v_start": 66,
      "v_end": 0,
      "campaign": true,
      "band": "night",
      "peak_hour": "21:00",
-     "peak_gmv": 25741,
+     "peak_gmv": 27283,
      "low_hour": "23:00",
      "low_gmv": 0,
      "live_ctr": 38.03,
@@ -6014,17 +6014,17 @@
      "_mc": "Ohm",
      "rank_in_day": 4,
      "rounds_in_day": 4,
-     "vs_self": -28,
-     "vs_team": -28,
-     "vs_band": -22,
-     "vs_prev": -37,
+     "vs_self": -23,
+     "vs_team": -23,
+     "vs_band": -17,
+     "vs_prev": -33,
      "share_of_day": 14
     }
    ],
    "top_products": [
     {
      "name": "Steapex SURGE รองเท้าผ้าใบชายห…",
-     "gmv": 338478,
+     "gmv": 339188,
      "pct": 34
     },
     {
@@ -6034,8 +6034,8 @@
     },
     {
      "name": "Steapex RUSH รองเท้าวิ่งสำหรับ…",
-     "gmv": 84204,
-     "pct": 8
+     "gmv": 84806,
+     "pct": 9
     }
    ],
    "normal": {
@@ -6047,12 +6047,12 @@
    },
    "campaign": {
     "hours": 38.910556,
-    "gmv": 464287,
-    "gmv_per_hour": 11932,
-    "gmv_per_viewer": 263.8,
+    "gmv": 466455,
+    "gmv_per_hour": 11988,
+    "gmv_per_viewer": 265.0,
     "avg_viewers": 44
    },
-   "camp_roi": 5,
+   "camp_roi": 6,
    "group": "regular",
    "category": "closer",
    "category_label": {
@@ -6070,13 +6070,13 @@
    "score": {
     "total": 89,
     "parts": {
-     "closing": 96,
+     "closing": 97,
      "audience": 80,
      "retention": 100,
      "consistency": 60,
      "improvement": 100
     },
-    "improve_pct": 21,
+    "improve_pct": 24,
     "trend": {
      "icon": "📈",
      "th": "พัฒนาขึ้น",
@@ -6302,7 +6302,7 @@
      "rank_in_day": 3,
      "rounds_in_day": 4,
      "vs_self": 64,
-     "vs_team": 27,
+     "vs_team": 26,
      "vs_band": 33,
      "vs_prev": null,
      "share_of_day": 22
@@ -6362,7 +6362,7 @@
      "rank_in_day": 4,
      "rounds_in_day": 5,
      "vs_self": -7,
-     "vs_team": -28,
+     "vs_team": -29,
      "vs_band": -25,
      "vs_prev": -29,
      "share_of_day": 18
@@ -6452,7 +6452,7 @@
      "rank_in_day": 4,
      "rounds_in_day": 4,
      "vs_self": 47,
-     "vs_team": 14,
+     "vs_team": 13,
      "vs_band": 19,
      "vs_prev": 67,
      "share_of_day": 16
@@ -6865,11 +6865,11 @@
    "insights": {
     "th": [
      "คนดูร่วงระหว่างกะ (ท้ายกะเหลือ 59% ของต้นกะ) — ดึงคนอยู่ไม่ค่อยได้",
-     "ปิดการขายต่ำ (GMV/คนดู ฿134 ต่ำกว่าค่ากลางทีม ฿254) — เน้นรีวิว/เร่งปิดการขาย"
+     "ปิดการขายต่ำ (GMV/คนดู ฿134 ต่ำกว่าค่ากลางทีม ฿255) — เน้นรีวิว/เร่งปิดการขาย"
     ],
     "en": [
      "Viewers drop during shift (ends at 59% of start) — struggles to retain audience",
-     "Low closing (GMV/viewer ฿134 below team median ฿254) — focus on reviews/urgency"
+     "Low closing (GMV/viewer ฿134 below team median ฿255) — focus on reviews/urgency"
     ]
    },
    "score": {

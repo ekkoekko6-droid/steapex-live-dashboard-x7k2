@@ -1,5 +1,5 @@
 {
- "generatedAt": "01/12/2026 06:30",
+ "generatedAt": "02/12/2026 06:30",
  "month": "11/2026",
  "brand": "COROLLA",
  "livesAnalyzed": 37,
@@ -28,23 +28,23 @@
   2
  ],
  "gmvByHour": [
-  151936,
-  184950,
-  183826,
-  195226,
-  229137,
-  199280,
-  210265,
-  166545,
-  187013,
-  177087,
-  156506,
-  157344,
-  185126,
-  229307,
-  284252,
-  245309,
-  231761,
+  152129,
+  185330,
+  184167,
+  195660,
+  229552,
+  199704,
+  210814,
+  166848,
+  187332,
+  177486,
+  156731,
+  157768,
+  185485,
+  229776,
+  284747,
+  245868,
+  232154,
   151372,
   118672,
   71887,
@@ -74,18 +74,18 @@
   8
  ],
  "totals": {
-  "gmv": 3719476,
+  "gmv": 3726158,
   "hours": 587.6,
   "lives": 37,
   "days": 30,
   "avg_viewers": 27,
-  "mc_gmv": 3665545,
-  "unassigned_gmv": 53931,
+  "mc_gmv": 3672226,
+  "unassigned_gmv": 53932,
   "double_counted": 0,
   "live_hours": 597.0,
   "unassigned_hours": 9.4,
   "scaled_lives": 36,
-  "scale_avg": 1.2202,
+  "scale_avg": 1.2211,
   "shared_hours": 0.0,
   "shopee_hours": 261.0,
   "leave_hours": 37.0,
@@ -1104,8 +1104,8 @@
    "rounds": 4,
    "lives": 1,
    "hours": 20.0,
-   "gmv": 230883,
-   "gmv_per_hour": 11544,
+   "gmv": 237564,
+   "gmv_per_hour": 11878,
    "avg_viewers": 39,
    "live_ctr": 46.93,
    "ctor": 2.29,
@@ -1114,10 +1114,10 @@
    "follow_rate": 1.74,
    "comment_rate": 0.7,
    "best_mc": "Fern",
-   "best_gmv": 68892,
+   "best_gmv": 70886,
    "best_time": "11:00-16:00",
    "campaign": true,
-   "vs_prev_day": 17
+   "vs_prev_day": 20
   }
  ],
  "mcs": [
@@ -1131,9 +1131,9 @@
    "leave_kind": "พักร้อน, ลา",
    "shared_hours": 0.0,
    "avg_viewers": 34,
-   "gmv_total": 585524,
-   "gmv_per_hour": 6507,
-   "gmv_per_viewer": 189.7,
+   "gmv_total": 586477,
+   "gmv_per_hour": 6518,
+   "gmv_per_viewer": 190.0,
    "retention": 4.2,
    "hour_dist": [
     4,
@@ -1168,8 +1168,8 @@
    },
    "prime": {
     "hours": 19.0,
-    "gmv_per_hour": 10099,
-    "gmv_per_viewer": 209.5,
+    "gmv_per_hour": 10129,
+    "gmv_per_viewer": 210.1,
     "avg_viewers": 46
    },
    "weekly": [
@@ -1207,9 +1207,9 @@
     },
     {
      "wk": "29+",
-     "gmv": 72087,
-     "gmv_per_hour": 7209,
-     "gmv_per_viewer": 200.2,
+     "gmv": 73040,
+     "gmv_per_hour": 7304,
+     "gmv_per_viewer": 202.9,
      "avg_viewers": 36,
      "hours": 10.0
     }
@@ -1353,9 +1353,9 @@
     },
     {
      "day": 30,
-     "gmv": 32936,
-     "gmv_per_hour": 6587,
-     "gmv_per_viewer": 193.7,
+     "gmv": 33889,
+     "gmv_per_hour": 6778,
+     "gmv_per_viewer": 199.3,
      "avg_viewers": 34,
      "hours": 5.0
     }
@@ -1475,7 +1475,7 @@
      "_mc": "Ice",
      "rank_in_day": 3,
      "rounds_in_day": 4,
-     "vs_self": -19,
+     "vs_self": -20,
      "vs_team": -15,
      "vs_band": -12,
      "vs_prev": 3,
@@ -1565,7 +1565,7 @@
      "_mc": "Ice",
      "rank_in_day": 1,
      "rounds_in_day": 4,
-     "vs_self": 28,
+     "vs_self": 27,
      "vs_team": 34,
      "vs_band": 43,
      "vs_prev": -37,
@@ -1595,7 +1595,7 @@
      "_mc": "Ice",
      "rank_in_day": 2,
      "rounds_in_day": 4,
-     "vs_self": -31,
+     "vs_self": -32,
      "vs_team": -28,
      "vs_band": -25,
      "vs_prev": -46,
@@ -1745,7 +1745,7 @@
      "_mc": "Ice",
      "rank_in_day": 2,
      "rounds_in_day": 4,
-     "vs_self": -31,
+     "vs_self": -32,
      "vs_team": -28,
      "vs_band": -10,
      "vs_prev": -5,
@@ -1775,7 +1775,7 @@
      "_mc": "Ice",
      "rank_in_day": 2,
      "rounds_in_day": 4,
-     "vs_self": -19,
+     "vs_self": -20,
      "vs_team": -15,
      "vs_band": -15,
      "vs_prev": 17,
@@ -1805,7 +1805,7 @@
      "_mc": "Ice",
      "rank_in_day": 1,
      "rounds_in_day": 4,
-     "vs_self": -10,
+     "vs_self": -11,
      "vs_team": -6,
      "vs_band": 0,
      "vs_prev": 11,
@@ -1876,16 +1876,16 @@
      "start": "21:00",
      "end": "02:00",
      "hours": 5.0,
-     "gmv": 32936,
-     "gmv_per_hour": 6587,
+     "gmv": 33889,
+     "gmv_per_hour": 6778,
      "avg_viewers": 34,
-     "gmv_per_viewer": 193.7,
+     "gmv_per_viewer": 199.3,
      "v_start": 82,
      "v_end": 0,
      "campaign": true,
      "band": "night",
      "peak_hour": "21:00",
-     "peak_gmv": 19336,
+     "peak_gmv": 19896,
      "low_hour": "23:00",
      "low_gmv": 0,
      "live_ctr": 46.93,
@@ -1895,10 +1895,10 @@
      "_mc": "Ice",
      "rank_in_day": 4,
      "rounds_in_day": 4,
-     "vs_self": 1,
-     "vs_team": 7,
-     "vs_band": 32,
-     "vs_prev": -16,
+     "vs_self": 4,
+     "vs_team": 10,
+     "vs_band": 36,
+     "vs_prev": -13,
      "share_of_day": 14
     }
    ],
@@ -1906,11 +1906,11 @@
     {
      "name": "Corolla Shoes รองเท้าผ้าใบลำลอ…",
      "gmv": 143612,
-     "pct": 25
+     "pct": 24
     },
     {
      "name": "Corolla 1990s รองเท้าผ้าใบแบบ …",
-     "gmv": 112018,
+     "gmv": 112523,
      "pct": 19
     },
     {
@@ -1928,12 +1928,12 @@
    },
    "campaign": {
     "hours": 34.995278,
-    "gmv": 262602,
-    "gmv_per_hour": 7504,
-    "gmv_per_viewer": 190.2,
+    "gmv": 263555,
+    "gmv_per_hour": 7531,
+    "gmv_per_viewer": 190.8,
     "avg_viewers": 39
    },
-   "camp_roi": 0,
+   "camp_roi": 1,
    "group": "regular",
    "category": "traffic",
    "category_label": {
@@ -1942,22 +1942,22 @@
    },
    "insights": {
     "th": [
-     "ปิดการขายต่ำ (GMV/คนดู ฿190 ต่ำกว่าค่ากลางทีม ฿207) — เน้นรีวิว/เร่งปิดการขาย"
+     "ปิดการขายต่ำ (GMV/คนดู ฿190 ต่ำกว่าค่ากลางทีม ฿208) — เน้นรีวิว/เร่งปิดการขาย"
     ],
     "en": [
-     "Low closing (GMV/viewer ฿190 below team median ฿207) — focus on reviews/urgency"
+     "Low closing (GMV/viewer ฿190 below team median ฿208) — focus on reviews/urgency"
     ]
    },
    "score": {
-    "total": 79,
+    "total": 80,
     "parts": {
      "closing": 69,
      "audience": 100,
      "retention": 100,
      "consistency": 66,
-     "improvement": 75
+     "improvement": 78
     },
-    "improve_pct": 10,
+    "improve_pct": 11,
     "trend": {
      "icon": "📈",
      "th": "พัฒนาขึ้น",
@@ -1976,9 +1976,9 @@
    "leave_kind": "ลา, หยุด",
    "shared_hours": 0.0,
    "avg_viewers": 30,
-   "gmv_total": 554028,
-   "gmv_per_hour": 6157,
-   "gmv_per_viewer": 206.9,
+   "gmv_total": 556022,
+   "gmv_per_hour": 6179,
+   "gmv_per_viewer": 207.6,
    "retention": 1.2,
    "hour_dist": [
     3,
@@ -2052,9 +2052,9 @@
     },
     {
      "wk": "29+",
-     "gmv": 120225,
-     "gmv_per_hour": 12022,
-     "gmv_per_viewer": 260.2,
+     "gmv": 122219,
+     "gmv_per_hour": 12222,
+     "gmv_per_viewer": 264.5,
      "avg_viewers": 46,
      "hours": 10.0
     }
@@ -2198,9 +2198,9 @@
     },
     {
      "day": 30,
-     "gmv": 68892,
-     "gmv_per_hour": 13778,
-     "gmv_per_viewer": 331.2,
+     "gmv": 70886,
+     "gmv_per_hour": 14177,
+     "gmv_per_viewer": 340.8,
      "avg_viewers": 42,
      "hours": 5.0
     }
@@ -2260,8 +2260,8 @@
      "_mc": "Fern",
      "rank_in_day": 2,
      "rounds_in_day": 4,
-     "vs_self": -35,
-     "vs_team": -35,
+     "vs_self": -36,
+     "vs_team": -36,
      "vs_band": -35,
      "vs_prev": 34,
      "share_of_day": 24
@@ -2350,7 +2350,7 @@
      "_mc": "Fern",
      "rank_in_day": 4,
      "rounds_in_day": 4,
-     "vs_self": 9,
+     "vs_self": 8,
      "vs_team": 8,
      "vs_band": 35,
      "vs_prev": 6,
@@ -2380,7 +2380,7 @@
      "_mc": "Fern",
      "rank_in_day": 1,
      "rounds_in_day": 4,
-     "vs_self": 42,
+     "vs_self": 41,
      "vs_team": 41,
      "vs_band": 42,
      "vs_prev": 30,
@@ -2560,7 +2560,7 @@
      "_mc": "Fern",
      "rank_in_day": 4,
      "rounds_in_day": 4,
-     "vs_self": -42,
+     "vs_self": -43,
      "vs_team": -43,
      "vs_band": -42,
      "vs_prev": 22,
@@ -2590,7 +2590,7 @@
      "_mc": "Fern",
      "rank_in_day": 3,
      "rounds_in_day": 4,
-     "vs_self": -30,
+     "vs_self": -31,
      "vs_team": -31,
      "vs_band": -26,
      "vs_prev": 21,
@@ -2650,7 +2650,7 @@
      "_mc": "Fern",
      "rank_in_day": 4,
      "rounds_in_day": 4,
-     "vs_self": -9,
+     "vs_self": -10,
      "vs_team": -10,
      "vs_band": 12,
      "vs_prev": -12,
@@ -2710,7 +2710,7 @@
      "_mc": "Fern",
      "rank_in_day": 3,
      "rounds_in_day": 4,
-     "vs_self": 67,
+     "vs_self": 66,
      "vs_team": 66,
      "vs_band": 76,
      "vs_prev": 18,
@@ -2721,18 +2721,18 @@
      "start": "11:00",
      "end": "16:00",
      "hours": 5.0,
-     "gmv": 68892,
-     "gmv_per_hour": 13778,
+     "gmv": 70886,
+     "gmv_per_hour": 14177,
      "avg_viewers": 42,
-     "gmv_per_viewer": 331.2,
+     "gmv_per_viewer": 340.8,
      "v_start": 42,
      "v_end": 42,
      "campaign": true,
      "band": "midday",
      "peak_hour": "12:00",
-     "peak_gmv": 18939,
+     "peak_gmv": 19487,
      "low_hour": "13:00",
-     "low_gmv": 10475,
+     "low_gmv": 10779,
      "live_ctr": 46.93,
      "ctor": 2.29,
      "live_gpm": 185,
@@ -2740,27 +2740,27 @@
      "_mc": "Fern",
      "rank_in_day": 1,
      "rounds_in_day": 4,
-     "vs_self": 124,
-     "vs_team": 123,
-     "vs_band": 137,
-     "vs_prev": 34,
+     "vs_self": 129,
+     "vs_team": 129,
+     "vs_band": 144,
+     "vs_prev": 38,
      "share_of_day": 30
     }
    ],
    "top_products": [
     {
      "name": "Corolla Shoes รองเท้าผ้าใบลำลอ…",
-     "gmv": 167185,
+     "gmv": 167728,
      "pct": 30
     },
     {
      "name": "Corolla 1990s รองเท้าผ้าใบแบบ …",
-     "gmv": 106869,
+     "gmv": 107476,
      "pct": 19
     },
     {
      "name": "【มีไซส์ใหญ่】Corolla Ace Shoes …",
-     "gmv": 87384,
+     "gmv": 87573,
      "pct": 16
     }
    ],
@@ -2773,12 +2773,12 @@
    },
    "campaign": {
     "hours": 44.996389,
-    "gmv": 367747,
-    "gmv_per_hour": 8173,
-    "gmv_per_viewer": 216.7,
+    "gmv": 369741,
+    "gmv_per_hour": 8217,
+    "gmv_per_viewer": 217.9,
     "avg_viewers": 38
    },
-   "camp_roi": 14,
+   "camp_roi": 15,
    "group": "regular",
    "category": "strong",
    "category_label": {
@@ -2802,7 +2802,7 @@
      "consistency": 54,
      "improvement": 100
     },
-    "improve_pct": 24,
+    "improve_pct": 26,
     "trend": {
      "icon": "📈",
      "th": "พัฒนาขึ้น",
@@ -2821,9 +2821,9 @@
    "leave_kind": "",
    "shared_hours": 0.0,
    "avg_viewers": 27,
-   "gmv_total": 545511,
-   "gmv_per_hour": 6432,
-   "gmv_per_viewer": 229.6,
+   "gmv_total": 547483,
+   "gmv_per_hour": 6456,
+   "gmv_per_viewer": 230.4,
    "retention": 1.25,
    "hour_dist": [
     4,
@@ -2858,8 +2858,8 @@
    },
    "prime": {
     "hours": 23.0,
-    "gmv_per_hour": 8850,
-    "gmv_per_viewer": 232.4,
+    "gmv_per_hour": 8907,
+    "gmv_per_viewer": 233.9,
     "avg_viewers": 38
    },
    "weekly": [
@@ -2897,9 +2897,9 @@
     },
     {
      "wk": "29+",
-     "gmv": 123816,
-     "gmv_per_hour": 12382,
-     "gmv_per_viewer": 261.8,
+     "gmv": 125788,
+     "gmv_per_hour": 12579,
+     "gmv_per_viewer": 265.9,
      "avg_viewers": 47,
      "hours": 10.0
     }
@@ -3035,9 +3035,9 @@
     },
     {
      "day": 30,
-     "gmv": 68155,
-     "gmv_per_hour": 13631,
-     "gmv_per_viewer": 282.8,
+     "gmv": 70127,
+     "gmv_per_hour": 14025,
+     "gmv_per_viewer": 291.0,
      "avg_viewers": 48,
      "hours": 5.0
     }
@@ -3127,7 +3127,7 @@
      "_mc": "Amy",
      "rank_in_day": 1,
      "rounds_in_day": 4,
-     "vs_self": -27,
+     "vs_self": -28,
      "vs_team": -24,
      "vs_band": -20,
      "vs_prev": -30,
@@ -3217,7 +3217,7 @@
      "_mc": "Amy",
      "rank_in_day": 2,
      "rounds_in_day": 4,
-     "vs_self": 56,
+     "vs_self": 55,
      "vs_team": 62,
      "vs_band": 62,
      "vs_prev": 13,
@@ -3517,7 +3517,7 @@
      "_mc": "Amy",
      "rank_in_day": 1,
      "rounds_in_day": 4,
-     "vs_self": 73,
+     "vs_self": 72,
      "vs_team": 80,
      "vs_band": 81,
      "vs_prev": 65,
@@ -3528,18 +3528,18 @@
      "start": "16:00",
      "end": "21:00",
      "hours": 5.0,
-     "gmv": 68155,
-     "gmv_per_hour": 13631,
+     "gmv": 70127,
+     "gmv_per_hour": 14025,
      "avg_viewers": 48,
-     "gmv_per_viewer": 282.8,
+     "gmv_per_viewer": 291.0,
      "v_start": 28,
      "v_end": 81,
      "campaign": true,
      "band": "evening",
      "peak_hour": "20:00",
-     "peak_gmv": 17126,
+     "peak_gmv": 17622,
      "low_hour": "16:00",
-     "low_gmv": 7760,
+     "low_gmv": 7984,
      "live_ctr": 46.93,
      "ctor": 2.29,
      "live_gpm": 185,
@@ -3547,27 +3547,27 @@
      "_mc": "Amy",
      "rank_in_day": 2,
      "rounds_in_day": 4,
-     "vs_self": 112,
-     "vs_team": 121,
-     "vs_band": 121,
-     "vs_prev": 22,
+     "vs_self": 117,
+     "vs_team": 127,
+     "vs_band": 127,
+     "vs_prev": 26,
      "share_of_day": 30
     }
    ],
    "top_products": [
     {
      "name": "Corolla Shoes รองเท้าผ้าใบลำลอ…",
-     "gmv": 125704,
+     "gmv": 126021,
      "pct": 23
     },
     {
      "name": "Corolla 1990s รองเท้าผ้าใบแบบ …",
-     "gmv": 121218,
+     "gmv": 122050,
      "pct": 22
     },
     {
      "name": "【มีไซส์ใหญ่】Corolla Ace Shoes …",
-     "gmv": 104729,
+     "gmv": 104926,
      "pct": 19
     }
    ],
@@ -3580,12 +3580,12 @@
    },
    "campaign": {
     "hours": 24.996667000000002,
-    "gmv": 224656,
-    "gmv_per_hour": 8987,
-    "gmv_per_viewer": 230.2,
+    "gmv": 226629,
+    "gmv_per_hour": 9066,
+    "gmv_per_viewer": 232.2,
     "avg_viewers": 39
    },
-   "camp_roi": 0,
+   "camp_roi": 1,
    "group": "regular",
    "category": "closer",
    "category_label": {
@@ -3601,15 +3601,15 @@
     ]
    },
    "score": {
-    "total": 56,
+    "total": 57,
     "parts": {
      "closing": 83,
      "audience": 81,
      "retention": 100,
      "consistency": 33,
-     "improvement": 0
+     "improvement": 2
     },
-    "improve_pct": -21,
+    "improve_pct": -19,
     "trend": {
      "icon": "📉",
      "th": "ตกลง",
@@ -3628,9 +3628,9 @@
    "leave_kind": "ลา",
    "shared_hours": 0.0,
    "avg_viewers": 25,
-   "gmv_total": 518899,
-   "gmv_per_hour": 6110,
-   "gmv_per_viewer": 235.2,
+   "gmv_total": 520661,
+   "gmv_per_hour": 6130,
+   "gmv_per_viewer": 236.0,
    "retention": 1.13,
    "hour_dist": [
     6,
@@ -3704,9 +3704,9 @@
     },
     {
      "wk": "29+",
-     "gmv": 112431,
-     "gmv_per_hour": 11250,
-     "gmv_per_viewer": 279.7,
+     "gmv": 114194,
+     "gmv_per_hour": 11426,
+     "gmv_per_viewer": 284.1,
      "avg_viewers": 40,
      "hours": 10.0
     }
@@ -3842,9 +3842,9 @@
     },
     {
      "day": 30,
-     "gmv": 60900,
-     "gmv_per_hour": 12183,
-     "gmv_per_viewer": 373.6,
+     "gmv": 62662,
+     "gmv_per_hour": 12535,
+     "gmv_per_viewer": 384.4,
      "avg_viewers": 33,
      "hours": 5.0
     }
@@ -3874,8 +3874,8 @@
      "_mc": "Platu",
      "rank_in_day": 4,
      "rounds_in_day": 4,
-     "vs_self": -6,
-     "vs_team": -7,
+     "vs_self": -7,
+     "vs_team": -8,
      "vs_band": -4,
      "vs_prev": null,
      "share_of_day": 19
@@ -3934,7 +3934,7 @@
      "_mc": "Platu",
      "rank_in_day": 4,
      "rounds_in_day": 4,
-     "vs_self": -33,
+     "vs_self": -34,
      "vs_team": -34,
      "vs_band": -34,
      "vs_prev": -2,
@@ -3964,7 +3964,7 @@
      "_mc": "Platu",
      "rank_in_day": 1,
      "rounds_in_day": 4,
-     "vs_self": 89,
+     "vs_self": 88,
      "vs_team": 87,
      "vs_band": 98,
      "vs_prev": 183,
@@ -3994,7 +3994,7 @@
      "_mc": "Platu",
      "rank_in_day": 4,
      "rounds_in_day": 4,
-     "vs_self": 22,
+     "vs_self": 21,
      "vs_team": 21,
      "vs_band": 25,
      "vs_prev": -36,
@@ -4234,7 +4234,7 @@
      "_mc": "Platu",
      "rank_in_day": 3,
      "rounds_in_day": 4,
-     "vs_self": -25,
+     "vs_self": -26,
      "vs_team": -26,
      "vs_band": -24,
      "vs_prev": 17,
@@ -4324,7 +4324,7 @@
      "_mc": "Platu",
      "rank_in_day": 2,
      "rounds_in_day": 4,
-     "vs_self": 69,
+     "vs_self": 68,
      "vs_team": 67,
      "vs_band": 73,
      "vs_prev": 23,
@@ -4335,18 +4335,18 @@
      "start": "06:00",
      "end": "11:00",
      "hours": 5.0,
-     "gmv": 60900,
-     "gmv_per_hour": 12183,
+     "gmv": 62662,
+     "gmv_per_hour": 12535,
      "avg_viewers": 33,
-     "gmv_per_viewer": 373.6,
+     "gmv_per_viewer": 384.4,
      "v_start": 40,
      "v_end": 36,
      "campaign": true,
      "band": "morning",
      "peak_hour": "09:00",
-     "peak_gmv": 15007,
+     "peak_gmv": 15441,
      "low_hour": "06:00",
-     "low_gmv": 6681,
+     "low_gmv": 6875,
      "live_ctr": 46.93,
      "ctor": 2.29,
      "live_gpm": 185,
@@ -4354,27 +4354,27 @@
      "_mc": "Platu",
      "rank_in_day": 3,
      "rounds_in_day": 4,
-     "vs_self": 99,
-     "vs_team": 97,
-     "vs_band": 104,
-     "vs_prev": 18,
+     "vs_self": 104,
+     "vs_team": 103,
+     "vs_band": 110,
+     "vs_prev": 22,
      "share_of_day": 26
     }
    ],
    "top_products": [
     {
      "name": "Corolla Shoes รองเท้าผ้าใบลำลอ…",
-     "gmv": 141762,
+     "gmv": 142428,
      "pct": 28
     },
     {
      "name": "Corolla 1990s รองเท้าผ้าใบแบบ …",
-     "gmv": 113393,
+     "gmv": 113793,
      "pct": 22
     },
     {
      "name": "【มีไซส์ใหญ่】Corolla Ace Shoes …",
-     "gmv": 79316,
+     "gmv": 79633,
      "pct": 15
     }
    ],
@@ -4387,12 +4387,12 @@
    },
    "campaign": {
     "hours": 39.989166999999995,
-    "gmv": 325872,
-    "gmv_per_hour": 8149,
-    "gmv_per_viewer": 253.0,
+    "gmv": 327634,
+    "gmv_per_hour": 8193,
+    "gmv_per_viewer": 254.4,
     "avg_viewers": 32
    },
-   "camp_roi": 20,
+   "camp_roi": 21,
    "group": "regular",
    "category": "closer",
    "category_label": {
@@ -4408,19 +4408,19 @@
     ]
    },
    "score": {
-    "total": 73,
+    "total": 75,
     "parts": {
-     "closing": 85,
+     "closing": 86,
      "audience": 80,
      "retention": 94,
      "consistency": 53,
-     "improvement": 58
+     "improvement": 62
     },
-    "improve_pct": 3,
+    "improve_pct": 5,
     "trend": {
-     "icon": "➡️",
-     "th": "ทรงตัว",
-     "en": "Steady"
+     "icon": "📈",
+     "th": "พัฒนาขึ้น",
+     "en": "Improving"
     },
     "rank": 4
    }
@@ -4726,7 +4726,7 @@
      "rank_in_day": 2,
      "rounds_in_day": 4,
      "vs_self": 40,
-     "vs_team": 40,
+     "vs_team": 39,
      "vs_band": 73,
      "vs_prev": 56,
      "share_of_day": 26
@@ -4906,7 +4906,7 @@
      "rank_in_day": 1,
      "rounds_in_day": 4,
      "vs_self": 15,
-     "vs_team": 15,
+     "vs_team": 14,
      "vs_band": 15,
      "vs_prev": 18,
      "share_of_day": 35
@@ -5162,10 +5162,10 @@
    },
    "insights": {
     "th": [
-     "ปิดการขายต่ำ (GMV/คนดู ฿203 ต่ำกว่าค่ากลางทีม ฿207) — เน้นรีวิว/เร่งปิดการขาย"
+     "ปิดการขายต่ำ (GMV/คนดู ฿203 ต่ำกว่าค่ากลางทีม ฿208) — เน้นรีวิว/เร่งปิดการขาย"
     ],
     "en": [
-     "Low closing (GMV/viewer ฿203 below team median ฿207) — focus on reviews/urgency"
+     "Low closing (GMV/viewer ฿203 below team median ฿208) — focus on reviews/urgency"
     ]
    },
    "score": {
@@ -6316,7 +6316,7 @@
      "rank_in_day": 1,
      "rounds_in_day": 4,
      "vs_self": 221,
-     "vs_team": 204,
+     "vs_team": 203,
      "vs_band": 277,
      "vs_prev": 98,
      "share_of_day": 31
@@ -6496,7 +6496,7 @@
      "rank_in_day": 3,
      "rounds_in_day": 4,
      "vs_self": -28,
-     "vs_team": -31,
+     "vs_team": -32,
      "vs_band": -31,
      "vs_prev": -40,
      "share_of_day": 20
@@ -6676,7 +6676,7 @@
      "rank_in_day": 3,
      "rounds_in_day": 4,
      "vs_self": 2,
-     "vs_team": -3,
+     "vs_team": -4,
      "vs_band": 0,
      "vs_prev": 2,
      "share_of_day": 23
@@ -6722,10 +6722,10 @@
    },
    "insights": {
     "th": [
-     "ปิดการขายต่ำ (GMV/คนดู ฿207 ต่ำกว่าค่ากลางทีม ฿207) — เน้นรีวิว/เร่งปิดการขาย"
+     "ปิดการขายต่ำ (GMV/คนดู ฿207 ต่ำกว่าค่ากลางทีม ฿208) — เน้นรีวิว/เร่งปิดการขาย"
     ],
     "en": [
-     "Low closing (GMV/viewer ฿207 below team median ฿207) — focus on reviews/urgency"
+     "Low closing (GMV/viewer ฿207 below team median ฿208) — focus on reviews/urgency"
     ]
    },
    "score": {
