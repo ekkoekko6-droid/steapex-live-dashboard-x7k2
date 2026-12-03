@@ -390,17 +390,19 @@
         const nowMark = now >= d0 && now < d1 ? `<div class="now" style="left:${(now-d0)/864e3}%"></div>` : "";
         const mv = !reg && movedOut(r.id, state.date);
         const regChip = reg ? `<div class="chip"><b>${esc(reg.brand)}</b><span class="tag reg">ห้องประจำ</span><small>ทั้งวัน · ${esc(reg.days_th)}${reg.note ? ` · ${esc(reg.note)}` : ""}</small></div>`
-          : mv ? `<div class="chip"><small>ห้องประจำ ${esc(mv.brand)} ย้ายไป ${esc(mv.room)} วันนี้ · ว่างให้จอง</small></div>` : "";
+          : mv ? `<div class="chip"><small>ย้ายห้องประจำไป ${esc(mv.room)} แล้ว · วันนี้ว่างให้จอง</small></div>` : "";
+        const mvIn = bs.find(b => b.kind === "move" && b.date === state.date);
+        const rname = mv ? "ห้องว่าง (ย้ายออก)" : mvIn ? `${mvIn.brand} · ย้ายมาจาก ${mvIn.move_from}` : (r.name || "");
         const chips = bs.map(b => {
           const fromPrev = b.date !== state.date;
           const when = b.kind === "move" ? "ทั้งวัน" : fromPrev ? `ต่อจากเมื่อวาน ถึง ${b.end}` : `${b.start}–${b.end}${b.overnight ? " (+1 วัน)" : ""}`;
           const tag = b.status === "pending" ? `<span class="tag wait">รออนุมัติ</span>` : b.status === "approved" ? '<span class="tag ok">อนุมัติแล้ว</span>' : "";
-          return `<div class="chip"${b.note ? ` title="${esc(b.note)}"` : ""}><b>${esc(when)}</b>${tag}<small>${esc(b.brand)}${b.kind === "move" ? ` · ย้ายมาจาก ${esc(b.move_from)}` : ""} · ${esc(b.booker)}${b.status === "pending" && b.approver ? ` · รอ ${esc(b.approver)}` : ""}</small></div>`;
+          return `<div class="chip"${b.note ? ` title="${esc(b.note)}"` : ""}><b>${esc(when)}</b>${tag}<small>${b.kind === "move" && b.date === state.date ? "" : `${esc(b.brand)}${b.kind === "move" ? ` · ย้ายมาจาก ${esc(b.move_from)}` : ""} · `}${esc(b.booker)}${b.status === "pending" && b.approver ? ` · รอ ${esc(b.approver)}` : ""}</small></div>`;
         }).join("");
         const label = {free: "ว่างทั้งวัน", busy: `จองแล้ว ${bs.length} ช่วง`, wait: "รออนุมัติ", reg: "ห้องประจำ"}[st];
         html += `<div class="room st-${st}" data-room="${esc(r.id)}" role="button" tabindex="0" aria-label="ห้อง ${esc(r.id)} ${esc(label)} แตะเพื่อจอง">
           <div class="rtop"><span class="rid">${esc(r.id)}</span><span class="rstate">${esc(label)}</span></div>
-          <div class="rname">${esc(r.name || "")}</div>
+          <div class="rname">${esc(rname)}</div>
           <div class="bar">${segs}${nowMark}</div>
           ${regChip || chips ? `<div class="chips">${regChip}${chips}</div>` : ""}
           <div class="rgo">${st === "reg" ? `เฉพาะ ${esc(reg.brand)} ›` : st === "free" ? "จองห้องนี้ ›" : "จองช่วงอื่น ›"}</div>
@@ -443,8 +445,19 @@
       for (const r of rules){
         const range = r.from || r.to ? ` · ${r.from ? "ตั้งแต่ " + thShort(r.from) : ""}${r.to ? " ถึง " + thShort(r.to) : ""}` : "";
         const off = (r.off || []).filter(d => d >= todayTH());
-        html += `<div class="room regrow" style="margin-top:8px"><div class="rhead"><div class="rname"><b>${esc(r.room)}</b><span>${esc(r.room_name || names[r.room] || "")}</span></div><div class="rstate reg">ชั้น ${esc(r.floor)}</div></div>
-          <div class="chip"><span class="tag reg" style="margin-left:0">ห้องประจำ</span> · <b>${esc(r.brand)}</b> · ${esc(r.days_th)} ทั้งวัน${esc(range)}${off.length ? ` · งดวันที่ ${esc(off.map(thShort).join(", "))}` : ""}${r.note ? ` · ${esc(r.note)}` : ""}</div></div>`;
+        // รวมวันที่ย้ายติดกันเป็นช่วง เช่น "ย้ายไป E8 12–13 ธ.ค."
+        const mvs = (state.moves || []).filter(m => m.move_from === r.room && m.brand.toLowerCase() === r.brand.toLowerCase() && m.date >= todayTH())
+          .sort((a, b) => a.date < b.date ? -1 : 1);
+        const runs = [];
+        for (const m of mvs){
+          const last = runs[runs.length-1];
+          if (last && last.room === m.room && addDays(last.to, 1) === m.date){ last.to = m.date; last.wait = last.wait || m.status === "pending"; }
+          else runs.push({room: m.room, from: m.date, to: m.date, wait: m.status === "pending"});
+        }
+        const movedToday = mvs.some(m => m.date === todayTH());
+        const mvLine = runs.map(x => `<div class="chip" style="margin-top:4px">➜ ย้ายไป <b>${esc(x.room)}</b> ${esc(thShort(x.from))}${x.to !== x.from ? "–" + esc(thShort(x.to)) : ""}${x.wait ? '<span class="tag wait">รออนุมัติ</span>' : '<span class="tag ok">อนุมัติแล้ว</span>'} · ห้องเดิมว่างให้จอง</div>`).join("");
+        html += `<div class="room regrow" style="margin-top:8px"><div class="rhead"><div class="rname"><b>${esc(r.room)}</b><span>${movedToday ? "ห้องว่าง (ย้ายออกวันนี้)" : esc(r.room_name || names[r.room] || "")}</span></div><div class="rstate reg">ชั้น ${esc(r.floor)}</div></div>
+          <div class="chip"><span class="tag reg" style="margin-left:0">ห้องประจำ</span> · <b>${esc(r.brand)}</b> · ${esc(r.days_th)} ทั้งวัน${esc(range)}${off.length ? ` · งดวันที่ ${esc(off.map(thShort).join(", "))}` : ""}${r.note ? ` · ${esc(r.note)}` : ""}</div>${mvLine}</div>`;
       }
       html += `<div class="fhead"><div style="font-weight:700">การจองที่กำลังจะถึง (${state.upcoming.length})</div></div>`;
     }
@@ -455,7 +468,7 @@
       const tag = b.status === "pending" ? `<span class="tag wait">รออนุมัติ${b.approver ? " · " + esc(b.approver) : ""}</span>`
                 : b.status === "approved" ? '<span class="tag ok">อนุมัติแล้ว</span>' : "";
       html += `<div class="room up" style="margin-top:8px" data-date="${esc(b.date)}" role="button" tabindex="0" aria-label="ดูวัน ${esc(thLong(b.date))}">
-        <div class="rhead"><div class="rname"><b>${esc(b.room)}</b><span>${esc(b.room_name || names[b.room] || "")}</span></div><div class="rstate busy">ชั้น ${esc(b.floor)}</div></div>
+        <div class="rhead"><div class="rname"><b>${esc(b.room)}</b><span>${b.kind === "move" ? `ห้องประจำ ${esc(b.brand)} (ย้ายจาก ${esc(b.move_from)})` : esc(b.room_name || names[b.room] || "")}</span></div><div class="rstate busy">ชั้น ${esc(b.floor)}</div></div>
         <div class="chip"><b>${b.kind === "move" ? "ทั้งวัน" : `${esc(b.start)}–${esc(b.end)}${b.overnight ? ` (จบ ${esc(thShort(addDays(b.date,1)))})` : ""}`}</b>${live ? '<span class="tag live">กำลังใช้</span>' : ""}${tag} · ${esc(b.brand)} · ${esc(b.booker)}${b.note ? ` · ${esc(b.note)}` : ""}</div>
       </div>`;
     }
@@ -491,7 +504,7 @@
       const [x,y,w,h] = r.map, reg = regOn(r.id, state.date);
       const names = reg ? [reg.brand] : [...new Set(state.bookings.filter(b => b.room === r.id).map(b => b.brand))];
       const cls = r.id === sel ? "sel" : reg ? "reg" : busy.has(r.id) ? "busy" : wait.has(r.id) ? "wait" : "";
-      const tip = `${r.id} ${r.name}` + (reg ? ` · ห้องประจำ ${reg.brand}` : names.length ? ` · ${names.join(", ")}` : "");
+      const tip = `${r.id} ${movedOut(r.id, state.date) ? "(ย้ายออก)" : r.name}` + (reg ? ` · ห้องประจำ ${reg.brand}` : names.length ? ` · ${names.join(", ")}` : "");
       return `<div class="hl ${cls}" data-pick="${esc(r.id)}" title="${esc(tip)}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%">${names.length ? `<span class="hlt">${esc(names.join(" / "))}</span>` : ""}</div>`;
     }).join("");
     // ใส่ขนาดจริงของรูป → เบราว์เซอร์จองพื้นที่ไว้ก่อนรูปโหลดเสร็จ กรอบห้องไม่แบนเป็น 0 (แตะห้องแล้วกลายเป็นเปิดรูปเต็มจอ)
@@ -697,7 +710,7 @@
         showResult(res, "ok", `${b.status === "pending" ? "ส่งคำขอจองแล้ว" : "จองสำเร็จ"} — ห้อง <b>${esc(b.room)}${b.room_name ? " " + esc(b.room_name) : ""}</b> (ชั้น ${esc(b.floor)})<br>${when}${b.overnight ? " (ข้ามเที่ยงคืน)" : ""}${wait}<div class="code">${esc(d.code)}</div><button type="button" id="copy">คัดลอกรหัส</button>${dayCodes}`);
         const cp = $("copy"); if (cp) cp.onclick = async () => { try { await navigator.clipboard.writeText(d.code); cp.textContent = "คัดลอกแล้ว"; } catch(e){ cp.textContent = "คัดลอกไม่ได้ จดไว้นะ"; } };
         $("fnote").value = "";
-        load(b.date);
+        load(b.date); loadUpcoming();
         setTimeout(() => res.scrollIntoView({behavior: "smooth", block: "center"}), 50);
       } else {
         showResult(res, "err", esc(d.error || "จองไม่สำเร็จ ลองใหม่อีกครั้ง"));
