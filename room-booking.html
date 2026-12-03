@@ -224,16 +224,16 @@
   <section class="sheetpanel" id="formCard" role="dialog" aria-modal="true" aria-labelledby="formTitle">
     <div class="sheethead"><h2 id="formTitle">จองห้อง</h2><button type="button" id="sheetClose" aria-label="ปิด">✕</button></div>
     <form id="form" novalidate>
-      <label class="check movebox" id="fmoveRow" style="display:none"><input type="checkbox" id="fmove"> ย้ายห้องไลฟ์ประจำ (กันห้องใหม่ทั้งวัน)</label>
+      <label class="check movebox" id="fmoveRow" style="display:none"><input type="checkbox" id="fmove"> ย้ายห้องไลฟ์ประจำ (ย้ายถาวร)</label>
       <div id="fmoveWrap" style="display:none">
         <label for="fmoveFrom">ย้ายจากห้องประจำ <span class="req">*</span></label>
         <select id="fmoveFrom"></select>
-        <div class="hint">ย้ายหลายวันให้ติ๊ก "จองหลายวันติดกัน" · ห้องใหม่ถูกกันไว้ทั้งวันทุกวันติดกัน ไม่มีใครจองแทรกได้ · ห้องเดิมจะว่างให้แบรนด์อื่นจองในวันเหล่านั้น · ยกเลิกการย้าย = ห้องเดิมกลับเป็นห้องประจำตามเดิม</div>
+        <div class="hint">ย้ายถาวรตั้งแต่วันที่เลือก ไม่ต้องกำหนดวันจบ · ห้องใหม่เป็นห้องประจำทุกวันทั้งวัน จนกว่าจะย้ายอีกครั้ง · ห้องเดิมว่างให้แบรนด์อื่นจอง · อยากกลับห้องเดิม = ย้ายกลับ</div>
       </div>
       <div class="step"><span>1</span><b id="fstep1">วันและเวลา</b></div>
       <label for="fdate">วันที่ <span class="req">*</span></label>
       <input type="date" id="fdate" required>
-      <label class="check"><input type="checkbox" id="fmulti"> จองหลายวันติดกัน (เวลาเดียวกันทุกวัน)</label>
+      <label class="check" id="fmultiRow"><input type="checkbox" id="fmulti"> จองหลายวันติดกัน (เวลาเดียวกันทุกวัน)</label>
       <div id="fmultiWrap" style="display:none">
         <label for="fdateTo">ถึงวันที่ <span class="req">*</span></label>
         <input type="date" id="fdateTo">
@@ -254,7 +254,7 @@
       </div>
       <div class="hint" id="spanHint"></div>
       </div>
-      <div class="hint" id="fwholeDay" style="display:none"><b>ทั้งวัน 00:00–24:00</b> ทุกวันที่เลือก</div>
+      <div class="hint" id="fwholeDay" style="display:none"><b>ทุกวัน ทั้งวัน</b> ตั้งแต่วันที่เลือกเป็นต้นไป</div>
 
       <div class="step"><span>2</span><b id="fstep2">ห้อง</b></div>
       <label for="froom" id="froomLbl">ห้อง <span class="req">*</span></label>
@@ -315,16 +315,32 @@
   const toMs = iso => new Date(iso).getTime();
   const dayStartMs = s => new Date(s + "T00:00:00+07:00").getTime();
   // ห้องไลฟ์ประจำ (ตั้งใน config บน VPS) — กันห้องทั้งวันให้แบรนด์นั้น · wd: 0=จันทร์ … 6=อาทิตย์
+  // ย้ายห้องประจำ = ถาวรตั้งแต่วันที่ย้าย จนกว่าจะย้ายอีก (ย้ายต่อกันได้) · คืนรายการห้องที่เคยอยู่ ตัวสุดท้าย = ห้องปัจจุบัน
+  const roomPath = (r, date) => {
+    const path = [{room: r.room, since: "", status: ""}];
+    for (const m of state.moves || []) if (m.date <= date && m.move_from === path[path.length-1].room
+      && m.brand.toLowerCase() === r.brand.toLowerCase()) path.push({room: m.room, since: m.date, status: m.status});
+    return path;
+  };
+  const ruleActive = (r, date) => { const wd = (new Date(date + "T00:00:00Z").getUTCDay() + 6) % 7;
+    return r.wd.includes(wd) && (!r.from || date >= r.from) && (!r.to || date <= r.to) && !(r.off || []).includes(date); };
   const regOn = (room, date) => {
     if (!date) return null;
-    const wd = (new Date(date + "T00:00:00Z").getUTCDay() + 6) % 7;
-    const r = (state.regRules || []).find(r => r.room === room && r.wd.includes(wd) && (!r.from || date >= r.from)
-      && (!r.to || date <= r.to) && !(r.off || []).includes(date));
-    return r && !movedOut(room, date, r.brand) ? r : null;
+    for (const r of state.regRules || []){
+      if (!ruleActive(r, date)) continue;
+      const path = roomPath(r, date), cur = path[path.length-1];
+      if (cur.room === room) return cur.room === r.room ? r : {...r, room, home: r.room, moved_since: cur.since, move_status: cur.status};
+    }
+    return null;
   };
-  // แบรนด์ย้ายห้องประจำออกไปวันนั้น → ห้องเดิมว่างให้คนอื่นจอง
-  const movedOut = (room, date, brand) => (state.moves || []).find(m => m.move_from === room && m.date === date
-    && (!brand || m.brand.toLowerCase() === brand.toLowerCase())) || null;
+  // ห้องที่ห้องประจำย้ายออกไปแล้ว → ว่างให้คนอื่นจอง
+  const movedOut = (room, date) => {
+    for (const r of state.regRules || []){
+      const path = roomPath(r, date), cur = path[path.length-1];
+      if (cur.room !== room && path.some(p => p.room === room)) return {room: cur.room, brand: r.brand};
+    }
+    return null;
+  };
 
   function fillTimes(){
     const opts = [];
@@ -358,7 +374,7 @@
   }
 
   function roomInfo(r){
-    const bs = state.bookings.filter(b => b.room === r.id), reg = regOn(r.id, state.date);
+    const bs = state.bookings.filter(b => b.room === r.id && b.kind !== "move"), reg = regOn(r.id, state.date);
     const st = reg ? "reg" : bs.some(b => b.status !== "pending") ? "busy" : bs.length ? "wait" : "free";
     return {bs, reg, st};
   }
@@ -390,9 +406,8 @@
         const nowMark = now >= d0 && now < d1 ? `<div class="now" style="left:${(now-d0)/864e3}%"></div>` : "";
         const mv = !reg && movedOut(r.id, state.date);
         const regChip = reg ? `<div class="chip"><b>${esc(reg.brand)}</b><span class="tag reg">ห้องประจำ</span><small>ทั้งวัน · ${esc(reg.days_th)}${reg.note ? ` · ${esc(reg.note)}` : ""}</small></div>`
-          : mv ? `<div class="chip"><small>ย้ายห้องประจำไป ${esc(mv.room)} แล้ว · วันนี้ว่างให้จอง</small></div>` : "";
-        const mvIn = bs.find(b => b.kind === "move" && b.date === state.date);
-        const rname = mv ? "ห้องว่าง (ย้ายออก)" : mvIn ? `${mvIn.brand} · ย้ายมาจาก ${mvIn.move_from}` : (r.name || "");
+          : mv ? `<div class="chip"><small>ห้องประจำ ${esc(mv.brand)} ย้ายไป ${esc(mv.room)} แล้ว · ว่างให้จอง</small></div>` : "";
+        const rname = mv ? "ห้องว่าง (ย้ายออก)" : reg && reg.home ? `${reg.brand} · ย้ายมาจาก ${reg.home}` : (r.name || "");
         const chips = bs.map(b => {
           const fromPrev = b.date !== state.date;
           const when = b.kind === "move" ? "ทั้งวัน" : fromPrev ? `ต่อจากเมื่อวาน ถึง ${b.end}` : `${b.start}–${b.end}${b.overnight ? " (+1 วัน)" : ""}`;
@@ -425,7 +440,7 @@
       const r = await fetch(`${API}/upcoming`, {cache:"no-store"});
       const d = await r.json();
       if (!r.ok) throw new Error(d.error || `HTTP ${r.status}`);
-      state.upcoming = d.bookings || []; state.upErr = "";
+      state.upcoming = (d.bookings || []).filter(b => b.kind !== "move"); state.upErr = "";
       if (d.regular_rules) state.regRules = d.regular_rules;
       if (d.moves) state.moves = d.moves;
     } catch(e){ state.upErr = e.message; }
@@ -445,22 +460,14 @@
       for (const r of rules){
         const range = r.from || r.to ? ` · ${r.from ? "ตั้งแต่ " + thShort(r.from) : ""}${r.to ? " ถึง " + thShort(r.to) : ""}` : "";
         const off = (r.off || []).filter(d => d >= todayTH());
-        // รวมวันที่ย้ายติดกันเป็นช่วง เช่น "ย้ายไป E8 12–13 ธ.ค."
-        const mvs = (state.moves || []).filter(m => m.move_from === r.room && m.brand.toLowerCase() === r.brand.toLowerCase() && m.date >= todayTH())
-          .sort((a, b) => a.date < b.date ? -1 : 1);
-        const runs = [];
-        for (const m of mvs){
-          const last = runs[runs.length-1];
-          if (last && last.room === m.room && addDays(last.to, 1) === m.date){ last.to = m.date; last.wait = last.wait || m.status === "pending"; }
-          else runs.push({room: m.room, from: m.date, to: m.date, wait: m.status === "pending"});
-        }
-        // ย้ายอยู่วันนี้ → แสดงห้องใหม่ (เลขห้อง+ชั้นใหม่) แทนห้องเดิมไปเลย
-        const cur = runs.length && runs[0].from === todayTH() ? runs.shift() : null;
-        const curF = cur && floorOf(cur.room);
-        const tagOf = x => x.wait ? '<span class="tag wait">รออนุมัติ</span>' : '<span class="tag ok">อนุมัติแล้ว</span>';
-        const mvLine = (cur ? `<div class="chip" style="margin-top:4px">ย้ายมาจาก <b>${esc(r.room)}</b> ชั้น ${esc(r.floor)} · ถึง ${esc(thShort(cur.to))}${tagOf(cur)} · จากนั้นกลับห้อง ${esc(r.room)}</div>` : "")
-          + runs.map(x => `<div class="chip" style="margin-top:4px">➜ ย้ายไป <b>${esc(x.room)}</b> ${esc(thShort(x.from))}${x.to !== x.from ? "–" + esc(thShort(x.to)) : ""}${tagOf(x)}</div>`).join("");
-        html += `<div class="room regrow" style="margin-top:8px"><div class="rhead"><div class="rname"><b>${esc(cur ? cur.room : r.room)}</b><span>${cur ? `${esc(r.brand)} · ย้ายมาจาก ${esc(r.room)}` : esc(r.room_name || names[r.room] || "")}</span></div><div class="rstate reg">ชั้น ${esc(cur ? (curF ? curF.floor : "") : r.floor)}</div></div>
+        // ย้ายถาวร → แสดงห้องปัจจุบัน (เลขห้อง+ชั้นใหม่) · การย้ายที่ตั้งไว้วันข้างหน้าบอกเป็นบรรทัดล่าง
+        const tagOf = s => s === "pending" ? '<span class="tag wait">รออนุมัติ</span>' : '<span class="tag ok">อนุมัติแล้ว</span>';
+        const path = roomPath(r, todayTH()), cur = path[path.length-1], curF = floorOf(cur.room);
+        const moved = cur.room !== r.room;
+        const future = roomPath(r, "9999-12-31").slice(path.length);
+        const mvLine = (moved ? `<div class="chip" style="margin-top:4px">ย้ายถาวรมาจาก <b>${esc(path[path.length-2].room)}</b> ตั้งแต่ ${esc(thShort(cur.since))}${tagOf(cur.status)}</div>` : "")
+          + future.map(x => `<div class="chip" style="margin-top:4px">➜ จะย้ายไป <b>${esc(x.room)}</b> ตั้งแต่ ${esc(thShort(x.since))}${tagOf(x.status)}</div>`).join("");
+        html += `<div class="room regrow" style="margin-top:8px"><div class="rhead"><div class="rname"><b>${esc(cur.room)}</b><span>${moved ? `${esc(r.brand)} · ย้ายมาจาก ${esc(path[path.length-2].room)}` : esc(r.room_name || names[r.room] || "")}</span></div><div class="rstate reg">ชั้น ${esc(moved ? (curF ? curF.floor : "") : r.floor)}</div></div>
           <div class="chip"><span class="tag reg" style="margin-left:0">ห้องประจำ</span> · <b>${esc(r.brand)}</b> · ${esc(r.days_th)} ทั้งวัน${esc(range)}${off.length ? ` · งดวันที่ ${esc(off.map(thShort).join(", "))}` : ""}${r.note ? ` · ${esc(r.note)}` : ""}</div>${mvLine}</div>`;
       }
       html += `<div class="fhead"><div style="font-weight:700">การจองที่กำลังจะถึง (${state.upcoming.length})</div></div>`;
@@ -549,7 +556,9 @@
   function fillMoveFrom(){
     const rules = state.regRules || [], cur = $("fmoveFrom").value, seen = new Set();
     $("fmoveRow").style.display = rules.length ? "" : "none";
-    $("fmoveFrom").innerHTML = '<option value="">— เลือกห้องประจำเดิม —</option>' + rules.filter(r => !seen.has(r.room) && seen.add(r.room))
+    const d = $("fdate").value || todayTH();
+    $("fmoveFrom").innerHTML = '<option value="">— เลือกห้องประจำปัจจุบัน —</option>' + rules.map(r => ({...r, room: roomPath(r, d).slice(-1)[0].room}))
+      .filter(r => !seen.has(r.room) && seen.add(r.room))
       .map(r => `<option value="${esc(r.room)}" data-brand="${esc(r.brand)}">${esc(r.room)} · ${esc(r.brand)} (${esc(r.days_th)})</option>`).join("");
     if (cur) $("fmoveFrom").value = cur;
   }
@@ -558,7 +567,9 @@
     $("fmoveWrap").style.display = on ? "" : "none";
     $("ftimeWrap").style.display = on ? "none" : "";
     $("fwholeDay").style.display = on ? "" : "none";
-    $("fstep1").textContent = on ? "วันที่ย้าย" : "วันและเวลา";
+    $("fmultiRow").style.display = on ? "none" : "";
+    if (on && $("fmulti").checked){ $("fmulti").checked = false; $("fmultiWrap").style.display = "none"; updateHint(); }
+    $("fstep1").textContent = on ? "เริ่มใช้ห้องใหม่วันที่" : "วันและเวลา";
     $("fstep2").textContent = on ? "ห้องใหม่" : "ห้อง";
     $("froomLbl").firstChild.textContent = on ? "ห้องใหม่ที่จะย้ายไป " : "ห้อง ";
     const opt = $("fmoveFrom").selectedOptions[0], brand = on && opt ? opt.dataset.brand : "";
@@ -680,7 +691,7 @@
     const body = {date: $("fdate").value, room: $("froom").value, start: $("fstart").value, end: $("fend").value,
                   brand, booker: $("fbooker").value.trim(), note: $("fnote").value.trim(), approver: $("fappr").value};
     if (!body.date) return showResult(res, "err", "กรุณาเลือกวันที่");
-    if ($("fmulti").checked){
+    if ($("fmulti").checked && !$("fmove").checked){
       if (!$("fdateTo").value) return showResult(res, "err", "กรุณาเลือกวันสุดท้าย (ถึงวันที่)");
       if ($("fdateTo").value < body.date) return showResult(res, "err", "วันสุดท้ายต้องไม่ก่อนวันแรก");
       body.date_to = $("fdateTo").value;
@@ -704,7 +715,7 @@
         const wait = b.status === "pending"
           ? `<br><b>รออนุมัติจาก ${esc(b.approver)}</b> — ห้องกันไว้ให้แล้ว ผลอนุมัติจะแจ้งในกลุ่ม Feishu "จองห้องไลฟ์"` : "";
         const days = d.days || [];
-        const tm = b.kind === "move" ? `ทั้งวัน · ย้ายห้องประจำจาก ${esc(b.move_from)}` : `${esc(b.start)}–${esc(b.end)}`;
+        const tm = b.kind === "move" ? `เป็นต้นไป (ย้ายห้องประจำถาวรจาก ${esc(b.move_from)})` : `${esc(b.start)}–${esc(b.end)}`;
         const when = days.length > 1
           ? `${esc(thLong(days[0].date))} ถึง ${esc(thLong(days[days.length-1].date))} (${days.length} วัน) ${tm}${b.kind === "move" ? "" : " ทุกวัน"}`
           : `${esc(thLong(b.date))} ${tm}`;
@@ -751,7 +762,7 @@
   $("fbrand").onchange = () => { $("fbrandOther").style.display = $("fbrand").value === "__other" ? "block" : "none"; regWarn(); };
   $("fbrandOther").oninput = regWarn;
   $("froom").onchange = () => { renderFormMap(); if (Object.values(state.maps).some(Boolean)) renderRooms(); };
-  $("fdate").onchange = () => { updateHint(); renderFormMap(); }; $("fdate").oninput = updateHint;
+  $("fdate").onchange = () => { updateHint(); renderFormMap(); fillMoveFrom(); }; $("fdate").oninput = updateHint;
   $("fdateTo").onchange = updateHint; $("fdateTo").oninput = updateHint;
   $("fmulti").onchange = () => {
     const on = $("fmulti").checked; $("fmultiWrap").style.display = on ? "" : "none";
