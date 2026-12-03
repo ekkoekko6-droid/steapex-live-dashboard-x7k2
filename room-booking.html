@@ -454,9 +454,13 @@
           if (last && last.room === m.room && addDays(last.to, 1) === m.date){ last.to = m.date; last.wait = last.wait || m.status === "pending"; }
           else runs.push({room: m.room, from: m.date, to: m.date, wait: m.status === "pending"});
         }
-        const movedToday = mvs.some(m => m.date === todayTH());
-        const mvLine = runs.map(x => `<div class="chip" style="margin-top:4px">➜ ย้ายไป <b>${esc(x.room)}</b> ${esc(thShort(x.from))}${x.to !== x.from ? "–" + esc(thShort(x.to)) : ""}${x.wait ? '<span class="tag wait">รออนุมัติ</span>' : '<span class="tag ok">อนุมัติแล้ว</span>'} · ห้องเดิมว่างให้จอง</div>`).join("");
-        html += `<div class="room regrow" style="margin-top:8px"><div class="rhead"><div class="rname"><b>${esc(r.room)}</b><span>${movedToday ? "ห้องว่าง (ย้ายออกวันนี้)" : esc(r.room_name || names[r.room] || "")}</span></div><div class="rstate reg">ชั้น ${esc(r.floor)}</div></div>
+        // ย้ายอยู่วันนี้ → แสดงห้องใหม่ (เลขห้อง+ชั้นใหม่) แทนห้องเดิมไปเลย
+        const cur = runs.length && runs[0].from === todayTH() ? runs.shift() : null;
+        const curF = cur && floorOf(cur.room);
+        const tagOf = x => x.wait ? '<span class="tag wait">รออนุมัติ</span>' : '<span class="tag ok">อนุมัติแล้ว</span>';
+        const mvLine = (cur ? `<div class="chip" style="margin-top:4px">ย้ายมาจาก <b>${esc(r.room)}</b> ชั้น ${esc(r.floor)} · ถึง ${esc(thShort(cur.to))}${tagOf(cur)} · จากนั้นกลับห้อง ${esc(r.room)}</div>` : "")
+          + runs.map(x => `<div class="chip" style="margin-top:4px">➜ ย้ายไป <b>${esc(x.room)}</b> ${esc(thShort(x.from))}${x.to !== x.from ? "–" + esc(thShort(x.to)) : ""}${tagOf(x)}</div>`).join("");
+        html += `<div class="room regrow" style="margin-top:8px"><div class="rhead"><div class="rname"><b>${esc(cur ? cur.room : r.room)}</b><span>${cur ? `${esc(r.brand)} · ย้ายมาจาก ${esc(r.room)}` : esc(r.room_name || names[r.room] || "")}</span></div><div class="rstate reg">ชั้น ${esc(cur ? (curF ? curF.floor : "") : r.floor)}</div></div>
           <div class="chip"><span class="tag reg" style="margin-left:0">ห้องประจำ</span> · <b>${esc(r.brand)}</b> · ${esc(r.days_th)} ทั้งวัน${esc(range)}${off.length ? ` · งดวันที่ ${esc(off.map(thShort).join(", "))}` : ""}${r.note ? ` · ${esc(r.note)}` : ""}</div>${mvLine}</div>`;
       }
       html += `<div class="fhead"><div style="font-weight:700">การจองที่กำลังจะถึง (${state.upcoming.length})</div></div>`;
