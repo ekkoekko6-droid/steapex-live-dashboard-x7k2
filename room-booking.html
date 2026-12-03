@@ -152,6 +152,8 @@
     .fday{margin-top:6px;font-size:15px;font-weight:750}
     .warnc{color:var(--orange)}
     .check{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:650;cursor:pointer;color:var(--text);font-size:14px}
+    .movebox{background:var(--orange-soft);border:1px solid var(--orange);border-radius:12px;padding:10px 12px;margin-top:4px}
+    .step b{font-weight:800}
     .check input{width:20px;height:20px;margin:0;flex:none;min-height:0;accent-color:var(--orange)}
     .sheetfoot{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom));background:var(--card);padding:12px 0 calc(16px + env(safe-area-inset-bottom));margin-top:14px;z-index:2}
     .msg{border-radius:12px;padding:12px 14px;margin-top:12px;font-size:14px}
@@ -222,7 +224,13 @@
   <section class="sheetpanel" id="formCard" role="dialog" aria-modal="true" aria-labelledby="formTitle">
     <div class="sheethead"><h2 id="formTitle">จองห้อง</h2><button type="button" id="sheetClose" aria-label="ปิด">✕</button></div>
     <form id="form" novalidate>
-      <div class="step"><span>1</span>วันและเวลา</div>
+      <label class="check movebox" id="fmoveRow" style="display:none"><input type="checkbox" id="fmove"> ย้ายห้องไลฟ์ประจำ (กันห้องใหม่ทั้งวัน)</label>
+      <div id="fmoveWrap" style="display:none">
+        <label for="fmoveFrom">ย้ายจากห้องประจำ <span class="req">*</span></label>
+        <select id="fmoveFrom"></select>
+        <div class="hint">ย้ายหลายวันให้ติ๊ก "จองหลายวันติดกัน" · ห้องใหม่ถูกกันไว้ทั้งวันทุกวันติดกัน ไม่มีใครจองแทรกได้ · ห้องเดิมจะว่างให้แบรนด์อื่นจองในวันเหล่านั้น · ยกเลิกการย้าย = ห้องเดิมกลับเป็นห้องประจำตามเดิม</div>
+      </div>
+      <div class="step"><span>1</span><b id="fstep1">วันและเวลา</b></div>
       <label for="fdate">วันที่ <span class="req">*</span></label>
       <input type="date" id="fdate" required>
       <label class="check"><input type="checkbox" id="fmulti"> จองหลายวันติดกัน (เวลาเดียวกันทุกวัน)</label>
@@ -232,6 +240,7 @@
         <div class="hint">จองได้ไม่เกิน 31 วันต่อครั้ง · ทุกวันต้องว่าง ถ้าวันไหนชน จะยังไม่จองให้เลยสักวัน · คนอนุมัติกดครั้งเดียวทั้งชุด</div>
       </div>
       <div class="fday" id="fdateLabel"></div>
+      <div id="ftimeWrap">
       <div class="row2">
         <div><label for="fstart">เวลาเริ่ม <span class="req">*</span></label><select id="fstart" required></select></div>
         <div><label for="fend">เวลาจบ <span class="req">*</span></label><select id="fend" required></select></div>
@@ -244,9 +253,11 @@
         <button type="button" data-s="19:00" data-e="23:00">19–23</button>
       </div>
       <div class="hint" id="spanHint"></div>
+      </div>
+      <div class="hint" id="fwholeDay" style="display:none"><b>ทั้งวัน 00:00–24:00</b> ทุกวันที่เลือก</div>
 
-      <div class="step"><span>2</span>ห้อง</div>
-      <label for="froom">ห้อง <span class="req">*</span></label>
+      <div class="step"><span>2</span><b id="fstep2">ห้อง</b></div>
+      <label for="froom" id="froomLbl">ห้อง <span class="req">*</span></label>
       <select id="froom" required></select>
       <div class="fday" id="froomLabel"></div>
       <div class="hint warn" id="fregWarn" style="display:none"></div>
@@ -283,7 +294,7 @@
   const API = "https://66-42-59-215.sslip.io/room-booking";
   const $ = id => document.getElementById(id);
   const DAYS = ["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"];
-  let state = {date: "", floors: [], brands: [], bookings: [], floor: "all", loadedFor: "", maps: {}, regRules: [], freeOnly: false};
+  let state = {date: "", floors: [], brands: [], bookings: [], floor: "all", loadedFor: "", maps: {}, regRules: [], moves: [], freeOnly: false};
 
   const store = {
     get(k){ try { return localStorage.getItem(k) || ""; } catch(e){ return ""; } },
@@ -307,9 +318,13 @@
   const regOn = (room, date) => {
     if (!date) return null;
     const wd = (new Date(date + "T00:00:00Z").getUTCDay() + 6) % 7;
-    return (state.regRules || []).find(r => r.room === room && r.wd.includes(wd) && (!r.from || date >= r.from)
-      && (!r.to || date <= r.to) && !(r.off || []).includes(date)) || null;
+    const r = (state.regRules || []).find(r => r.room === room && r.wd.includes(wd) && (!r.from || date >= r.from)
+      && (!r.to || date <= r.to) && !(r.off || []).includes(date));
+    return r && !movedOut(room, date, r.brand) ? r : null;
   };
+  // แบรนด์ย้ายห้องประจำออกไปวันนั้น → ห้องเดิมว่างให้คนอื่นจอง
+  const movedOut = (room, date, brand) => (state.moves || []).find(m => m.move_from === room && m.date === date
+    && (!brand || m.brand.toLowerCase() === brand.toLowerCase())) || null;
 
   function fillTimes(){
     const opts = [];
@@ -328,8 +343,8 @@
       const d = await r.json();
       if (!r.ok) throw new Error(d.error || `HTTP ${r.status}`);
       if (state.date !== date) return;            // ผู้ใช้เปลี่ยนวันไปแล้วระหว่างรอ
-      Object.assign(state, {floors: d.floors, brands: d.brands, bookings: d.bookings, approvers: d.approvers || [], regRules: d.regular_rules || [], loadedFor: date});
-      renderTabs(); renderRooms(); fillFormLists(); loadUpcoming();
+      Object.assign(state, {floors: d.floors, brands: d.brands, bookings: d.bookings, approvers: d.approvers || [], regRules: d.regular_rules || [], moves: d.moves || [], loadedFor: date});
+      renderTabs(); renderRooms(); fillFormLists(); fillMoveFrom(); loadUpcoming();
     } catch(e){
       $("rooms").innerHTML = `<div class="msg err">โหลดข้อมูลไม่ได้: ${esc(e.message)} — ลองรีเฟรชอีกครั้ง</div>`;
     }
@@ -373,12 +388,14 @@
           return `<div class="seg${b.status === "pending" ? " wait" : ""}" style="left:${(s-d0)/864e3}%;width:${Math.max(.6,(e-s)/864e3)}%"></div>`;
         }).join("");
         const nowMark = now >= d0 && now < d1 ? `<div class="now" style="left:${(now-d0)/864e3}%"></div>` : "";
-        const regChip = reg ? `<div class="chip"><b>${esc(reg.brand)}</b><span class="tag reg">ห้องประจำ</span><small>ทั้งวัน · ${esc(reg.days_th)}${reg.note ? ` · ${esc(reg.note)}` : ""}</small></div>` : "";
+        const mv = !reg && movedOut(r.id, state.date);
+        const regChip = reg ? `<div class="chip"><b>${esc(reg.brand)}</b><span class="tag reg">ห้องประจำ</span><small>ทั้งวัน · ${esc(reg.days_th)}${reg.note ? ` · ${esc(reg.note)}` : ""}</small></div>`
+          : mv ? `<div class="chip"><small>ห้องประจำ ${esc(mv.brand)} ย้ายไป ${esc(mv.room)} วันนี้ · ว่างให้จอง</small></div>` : "";
         const chips = bs.map(b => {
           const fromPrev = b.date !== state.date;
-          const when = fromPrev ? `ต่อจากเมื่อวาน ถึง ${b.end}` : `${b.start}–${b.end}${b.overnight ? " (+1 วัน)" : ""}`;
+          const when = b.kind === "move" ? "ทั้งวัน" : fromPrev ? `ต่อจากเมื่อวาน ถึง ${b.end}` : `${b.start}–${b.end}${b.overnight ? " (+1 วัน)" : ""}`;
           const tag = b.status === "pending" ? `<span class="tag wait">รออนุมัติ</span>` : b.status === "approved" ? '<span class="tag ok">อนุมัติแล้ว</span>' : "";
-          return `<div class="chip"${b.note ? ` title="${esc(b.note)}"` : ""}><b>${esc(when)}</b>${tag}<small>${esc(b.brand)} · ${esc(b.booker)}${b.status === "pending" && b.approver ? ` · รอ ${esc(b.approver)}` : ""}</small></div>`;
+          return `<div class="chip"${b.note ? ` title="${esc(b.note)}"` : ""}><b>${esc(when)}</b>${tag}<small>${esc(b.brand)}${b.kind === "move" ? ` · ย้ายมาจาก ${esc(b.move_from)}` : ""} · ${esc(b.booker)}${b.status === "pending" && b.approver ? ` · รอ ${esc(b.approver)}` : ""}</small></div>`;
         }).join("");
         const label = {free: "ว่างทั้งวัน", busy: `จองแล้ว ${bs.length} ช่วง`, wait: "รออนุมัติ", reg: "ห้องประจำ"}[st];
         html += `<div class="room st-${st}" data-room="${esc(r.id)}" role="button" tabindex="0" aria-label="ห้อง ${esc(r.id)} ${esc(label)} แตะเพื่อจอง">
@@ -408,6 +425,7 @@
       if (!r.ok) throw new Error(d.error || `HTTP ${r.status}`);
       state.upcoming = d.bookings || []; state.upErr = "";
       if (d.regular_rules) state.regRules = d.regular_rules;
+      if (d.moves) state.moves = d.moves;
     } catch(e){ state.upErr = e.message; }
     if (state.floors.length) renderTabs();
     if (state.floor === "booked") renderRooms();
@@ -438,7 +456,7 @@
                 : b.status === "approved" ? '<span class="tag ok">อนุมัติแล้ว</span>' : "";
       html += `<div class="room up" style="margin-top:8px" data-date="${esc(b.date)}" role="button" tabindex="0" aria-label="ดูวัน ${esc(thLong(b.date))}">
         <div class="rhead"><div class="rname"><b>${esc(b.room)}</b><span>${esc(b.room_name || names[b.room] || "")}</span></div><div class="rstate busy">ชั้น ${esc(b.floor)}</div></div>
-        <div class="chip"><b>${esc(b.start)}–${esc(b.end)}${b.overnight ? ` (จบ ${esc(thShort(addDays(b.date,1)))})` : ""}</b>${live ? '<span class="tag live">กำลังใช้</span>' : ""}${tag} · ${esc(b.brand)} · ${esc(b.booker)}${b.note ? ` · ${esc(b.note)}` : ""}</div>
+        <div class="chip"><b>${b.kind === "move" ? "ทั้งวัน" : `${esc(b.start)}–${esc(b.end)}${b.overnight ? ` (จบ ${esc(thShort(addDays(b.date,1)))})` : ""}`}</b>${live ? '<span class="tag live">กำลังใช้</span>' : ""}${tag} · ${esc(b.brand)} · ${esc(b.booker)}${b.note ? ` · ${esc(b.note)}` : ""}</div>
       </div>`;
     }
     $("rooms").innerHTML = html + '<div class="maphint" style="margin-top:10px">แตะรายการเพื่อดูตารางห้องของวันนั้น</div>';
@@ -510,6 +528,30 @@
   function markPreset(){
     const s = $("fstart").value, e = $("fend").value;
     $("presets").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.s === s && b.dataset.e === e));
+  }
+  function fillMoveFrom(){
+    const rules = state.regRules || [], cur = $("fmoveFrom").value, seen = new Set();
+    $("fmoveRow").style.display = rules.length ? "" : "none";
+    $("fmoveFrom").innerHTML = '<option value="">— เลือกห้องประจำเดิม —</option>' + rules.filter(r => !seen.has(r.room) && seen.add(r.room))
+      .map(r => `<option value="${esc(r.room)}" data-brand="${esc(r.brand)}">${esc(r.room)} · ${esc(r.brand)} (${esc(r.days_th)})</option>`).join("");
+    if (cur) $("fmoveFrom").value = cur;
+  }
+  function moveMode(){
+    const on = $("fmove").checked;
+    $("fmoveWrap").style.display = on ? "" : "none";
+    $("ftimeWrap").style.display = on ? "none" : "";
+    $("fwholeDay").style.display = on ? "" : "none";
+    $("fstep1").textContent = on ? "วันที่ย้าย" : "วันและเวลา";
+    $("fstep2").textContent = on ? "ห้องใหม่" : "ห้อง";
+    $("froomLbl").firstChild.textContent = on ? "ห้องใหม่ที่จะย้ายไป " : "ห้อง ";
+    const opt = $("fmoveFrom").selectedOptions[0], brand = on && opt ? opt.dataset.brand : "";
+    if (brand){
+      if ([...$("fbrand").options].some(o => o.value === brand)) $("fbrand").value = brand;
+      else { $("fbrand").value = "__other"; $("fbrandOther").value = brand; }
+      $("fbrandOther").style.display = $("fbrand").value === "__other" ? "block" : "none";
+    }
+    $("submit").textContent = on ? "ย้ายห้องประจำ" : "จองห้อง";
+    regWarn();
   }
   function regWarn(){
     const room = $("froom").value, fd = $("fdate").value, el = $("fregWarn");
@@ -626,12 +668,17 @@
       if ($("fdateTo").value < body.date) return showResult(res, "err", "วันสุดท้ายต้องไม่ก่อนวันแรก");
       body.date_to = $("fdateTo").value;
     }
+    if ($("fmove").checked){
+      if (!$("fmoveFrom").value) return showResult(res, "err", "กรุณาเลือกห้องประจำเดิมที่จะย้ายออก");
+      body.move_from = $("fmoveFrom").value;
+      if (body.room === body.move_from) return showResult(res, "err", "ห้องใหม่ต้องไม่ใช่ห้องประจำเดิม");
+    }
     if (!body.room) return showResult(res, "err", "กรุณาเลือกห้อง");
     if (!brand) return showResult(res, "err", "กรุณาเลือกหรือพิมพ์ชื่อแบรนด์");
     if ((state.approvers || []).length && !body.approver) return showResult(res, "err", "กรุณาเลือกคนอนุมัติ");
     if (!body.booker) return showResult(res, "err", "กรุณากรอกชื่อคนจอง");
-    if (body.start === body.end) return showResult(res, "err", "เวลาเริ่มกับเวลาจบต้องไม่เท่ากัน");
-    $("submit").disabled = true; $("submit").textContent = "กำลังจอง…";
+    if (!body.move_from && body.start === body.end) return showResult(res, "err", "เวลาเริ่มกับเวลาจบต้องไม่เท่ากัน");
+    $("submit").disabled = true; $("submit").textContent = body.move_from ? "กำลังย้าย…" : "กำลังจอง…";
     try {
       const {ok, d} = await post("book", body);
       if (ok){
@@ -640,9 +687,10 @@
         const wait = b.status === "pending"
           ? `<br><b>รออนุมัติจาก ${esc(b.approver)}</b> — ห้องกันไว้ให้แล้ว ผลอนุมัติจะแจ้งในกลุ่ม Feishu "จองห้องไลฟ์"` : "";
         const days = d.days || [];
+        const tm = b.kind === "move" ? `ทั้งวัน · ย้ายห้องประจำจาก ${esc(b.move_from)}` : `${esc(b.start)}–${esc(b.end)}`;
         const when = days.length > 1
-          ? `${esc(thLong(days[0].date))} ถึง ${esc(thLong(days[days.length-1].date))} (${days.length} วัน) เวลา ${esc(b.start)}–${esc(b.end)} ทุกวัน`
-          : `${esc(thLong(b.date))} ${esc(b.start)}–${esc(b.end)}`;
+          ? `${esc(thLong(days[0].date))} ถึง ${esc(thLong(days[days.length-1].date))} (${days.length} วัน) ${tm}${b.kind === "move" ? "" : " ทุกวัน"}`
+          : `${esc(thLong(b.date))} ${tm}`;
         const dayCodes = days.length > 1
           ? `<br>รหัสนี้ยกเลิกทั้งชุดได้ (ติ๊ก "ยกเลิกทุกวันในชุดนี้") · ยกเลิกทีละวันใช้รหัสของวันนั้น<details class="daylist"><summary>ดูรหัสรายวัน</summary><ul>${days.map(x => `<li>${esc(thLong(x.date))} — <b>${esc(x.code)}</b></li>`).join("")}</ul></details>`
           : "<br>เก็บรหัสนี้ไว้ ใช้ตอนยกเลิก";
@@ -659,7 +707,7 @@
     } catch(e){
       showResult(res, "err", "ติดต่อระบบไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่");
     } finally {
-      $("submit").disabled = false; $("submit").textContent = "จองห้อง";
+      $("submit").disabled = false; $("submit").textContent = $("fmove").checked ? "ย้ายห้องประจำ" : "จองห้อง";
     }
   };
 
@@ -697,6 +745,7 @@
   $("presets").querySelectorAll("button").forEach(b => b.onclick = () => { $("fstart").value = b.dataset.s; $("fend").value = b.dataset.e; updateHint(); });
   $("fab").onclick = () => { if (state.date >= $("fdate").min) $("fdate").value = state.date; updateHint(); openSheet(); };
   $("sheetClose").onclick = closeSheet; $("sheetBg").onclick = closeSheet;
+  $("fmove").onchange = moveMode; $("fmoveFrom").onchange = moveMode;
   $("freeOnly").onchange = () => { state.freeOnly = $("freeOnly").checked; store.set("rb_free", state.freeOnly ? "1" : ""); renderRooms(); };
   $("date").onchange = () => $("date").value && load($("date").value);
   $("prev").onclick = () => load(addDays(state.date, -1));
