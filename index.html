@@ -652,6 +652,7 @@
       <select id="bdUnit">
         <option value="day"></option>
         <option value="week"></option>
+        <option value="month"></option>
       </select>
       <label for="bdDaySelect" id="bdDayLbl"></label>
       <select id="bdDaySelect"></select>
@@ -844,7 +845,7 @@ const T = {
     bdDayLbl: 'ดูข้อมูล:', bdAllPeriod: 'ทั้งช่วง (ตามแท็บที่เลือก)',
     bdShowAll: 'แสดงทุกแบรนด์', bdHint: 'กดชื่อแบรนด์เพื่อซ่อน/แสดง',
     bdOnly: (b) => `ดูเฉพาะ ${b}`, bdHiddenNote: (n) => `ซ่อนอยู่ ${n} แบรนด์`,
-    bdUnitLbl: 'เทียบเป็น:', bdUnitDay: 'รายวัน', bdUnitWeek: 'รายสัปดาห์',
+    bdUnitLbl: 'เทียบเป็น:', bdUnitDay: 'รายวัน', bdUnitWeek: 'รายสัปดาห์', bdUnitMonth: 'รายเดือน', bdMonthLoading: 'กำลังโหลดข้อมูลรายเดือน…',
     bdCmpLbl: 'เทียบกับ:', bdNoCompare: '— ไม่เทียบ —',
     bdCmpTitle: 'เทียบ A กับ B — GMV ทุกแบรนด์',
     bdDrillTitle: 'เจาะรายแบรนด์ — เทียบทุกตัวชี้วัด',
@@ -967,7 +968,7 @@ const T = {
     bdDayLbl: 'Show data for:', bdAllPeriod: 'Whole period (per selected tab)',
     bdShowAll: 'Show all brands', bdHint: 'Click a brand to hide / show it',
     bdOnly: (b) => `Only ${b}`, bdHiddenNote: (n) => `${n} brand(s) hidden`,
-    bdUnitLbl: 'Compare by:', bdUnitDay: 'Day', bdUnitWeek: 'Week',
+    bdUnitLbl: 'Compare by:', bdUnitDay: 'Day', bdUnitWeek: 'Week', bdUnitMonth: 'Month', bdMonthLoading: 'Loading monthly data…',
     bdCmpLbl: 'Compare with:', bdNoCompare: '— no comparison —',
     bdCmpTitle: 'A vs B — GMV across brands',
     bdDrillTitle: 'Single brand — all metrics compared',
@@ -1203,25 +1204,50 @@ function renderBrandChips() {
 // ปกติเปลี่ยนตามแท็บให้เอง แต่ผู้ใช้กดเปลี่ยนเองได้
 let BD_UNIT = 'week';
 
+// รายเดือน: โหลดไฟล์เดือนย้อนหลังทั้งหมดครั้งเดียว แล้วแปลงให้หน้าตาเหมือนช่วงรายวัน/รายสัปดาห์
+// ({label, brands: {แบรนด์: ตัวเลขรวมทั้งเดือน + meta + insights}}) เรียงเดือนล่าสุดก่อน
+let BD_MONTHS = null, BD_MONTHS_LOADING = false;
+function bdLoadMonths() {
+  if (BD_MONTHS || BD_MONTHS_LOADING) return;
+  BD_MONTHS_LOADING = true;
+  const list = (MONTHS.monthly || [CUR_YM]).slice().sort().reverse();
+  Promise.all(list.map(ym => (ym === CUR_YM ? Promise.resolve(MONTHLY_CUR) : fetchMonthFile(`monthly_${ym}.json`))
+      .then(m => ({ ym, m })).catch(() => null)))
+    .then(rows => {
+      BD_MONTHS = rows.filter(Boolean).map(({ ym, m }) => {
+        const brands = {};
+        Object.entries(m.brands || {}).forEach(([b, v]) => {
+          brands[b] = Object.assign({}, v.monthTotal || {}, { meta: v.meta, insights: v.insights, first_start: null });   // เวลาเริ่มไลฟ์ไม่มีความหมายเมื่อดูทั้งเดือน
+        });
+        return { ym, label: ymLabel(ym), brands };
+      });
+      BD_MONTHS_LOADING = false;
+      if (BD_UNIT === 'month') { populateBrandDaySelect(); renderBrandDetailForDay(); }
+    });
+}
+
 function bdPeriods() {
   if (BD_UNIT === 'day') return (DAILY && DAILY.days) || [];
+  if (BD_UNIT === 'month') {
+    if (!BD_MONTHS) { bdLoadMonths(); return []; }
+    return BD_MONTHS.map(m => Object.assign(m, { label: ymLabel(m.ym) }));   // ป้ายตามภาษาปัจจุบัน
+  }
   return (WEEKLY && WEEKLY.weeks) || [];
 }
 
 function bdPeriodTag(i) {
+  if (BD_UNIT === 'month') return '';   // ymLabel ใส่ (เดือนนี้) ให้แล้ว
   if (BD_UNIT !== 'day') return i === 0 ? ` (${t('thisWeekTag')})` : i === 1 ? ` (${t('lastWeekTag')})` : '';
   return i === 0 ? ` (${t('today')})` : i === 1 ? ` (${t('yesterday')})` : '';
 }
 
-// ตั้งหน่วยเริ่มต้นตามแท็บ — รายวันใช้วัน ที่เหลือใช้สัปดาห์
-// (แท็บรายเดือนไม่มีชุดเดือนย้อนหลังฝังมาในหน้า จึงเทียบเป็นสัปดาห์แทน)
+// ตั้งหน่วยเริ่มต้นตามแท็บ — รายวันใช้วัน · รายเดือนใช้เดือน · ที่เหลือใช้สัปดาห์
 function bdSetUnitForTab(tab) {
-  const want = tab === 'btnDaily' ? 'day' : 'week';
+  const want = tab === 'btnDaily' ? 'day' : tab === 'btnMonthly' ? 'month' : 'week';
   if (BD_UNIT !== want) { BD_UNIT = want; resetBdSelections(); }
   const note = document.getElementById('bdUnitNote');
   if (note) {
-    note.hidden = tab !== 'btnMonthly';
-    note.textContent = t('bdNoMonthUnit');
+    note.hidden = true;   // รายเดือนเทียบเป็นเดือนได้แล้ว ไม่ต้องขึ้นโน้ต
   }
   const u = document.getElementById('bdUnit');
   if (u) u.value = BD_UNIT;
@@ -1242,7 +1268,8 @@ function populateBrandDaySelect() {
   const list = bdPeriods();
   const opts = list.map((d, i) => `<option value="${i}">${d.label}${bdPeriodTag(i)}</option>`).join('');
   const prevA = selA.value, prevB = selB.value;
-  selA.innerHTML = `<option value="">${t('bdAllPeriod')}</option>` + opts;
+  const loadingOpt = (BD_UNIT === 'month' && !BD_MONTHS) ? `<option value="" disabled>${t('bdMonthLoading')}</option>` : '';
+  selA.innerHTML = `<option value="">${t('bdAllPeriod')}</option>` + loadingOpt + opts;
   selB.innerHTML = `<option value="">${t('bdNoCompare')}</option>` + opts;
   selA.value = prevA || '';
   selB.value = prevB || '';
@@ -1251,6 +1278,7 @@ function populateBrandDaySelect() {
   if (u) {
     u.options[0].textContent = t('bdUnitDay');
     u.options[1].textContent = t('bdUnitWeek');
+    u.options[2].textContent = t('bdUnitMonth');
     u.value = BD_UNIT;
     if (!u.dataset.wired) {
       u.addEventListener('change', () => {
