@@ -520,6 +520,11 @@
   .traffic-num { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
   .traffic-note { margin-top: 16px; padding: 11px 13px; border-radius: 9px; background: color-mix(in srgb, var(--bad) 8%, var(--surface)); border: 1px solid color-mix(in srgb, var(--bad) 22%, var(--border)); font-size: 12px; line-height: 1.55; }
   .btr-wrap { overflow-x: auto; margin-top: 4px; }
+  .tr-pick { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); flex-wrap: wrap; }
+  .tr-pick select { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px;
+    padding: 6px 10px; font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer; }
+  .tr-pick select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tr-empty { font-size: 12.5px; color: var(--text-muted); padding: 10px 0; }
   .btr { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; min-width: 760px; }
   .btr th { text-align: right; font-size: 10.5px; font-weight: 700; color: var(--text-muted); padding: 6px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
   .btr th:first-child, .btr td:first-child { text-align: left; }
@@ -1419,7 +1424,7 @@ function renderDailyCards(day, prevDay) {
 function renderDaily() {
   showMonthBar(null);
   setMCMode(false);
-  document.getElementById('monthlyTrafficWrap').hidden = true;
+  renderTraffic('daily');
   document.getElementById('metaLine').textContent = t('metaDaily');
   document.getElementById('footTime').textContent = DAILY.generatedAt;
   document.getElementById('rankLabel').textContent = t('gmvByBrand');
@@ -1438,7 +1443,7 @@ function pctChange(a, b) {
 function renderWeekly() {
   showMonthBar(null);
   setMCMode(false);
-  document.getElementById('monthlyTrafficWrap').hidden = true;
+  renderTraffic('weekly');
   const sorted = Object.entries(WEEKLY.brands).sort((a,b) => b[1].thisWeek.gmv - a[1].thisWeek.gmv);
   document.getElementById('metaLine').textContent = t('metaWeekly')(WEEKLY.thisWeekLabel, WEEKLY.lastWeekLabel);
   document.getElementById('footTime').textContent = WEEKLY.generatedAt;
@@ -1463,36 +1468,34 @@ function renderWeekly() {
   renderBrandDetailForDay();   // ถ้าค้างเลือกวันไว้ ให้คงวันนั้นต่อ
 }
 
-function renderMonthlyTraffic() {
-  const wrap = document.getElementById('monthlyTrafficWrap');
-  const th = LANG === 'th';
-  const html = brandTrafficHtml(th);   // กล่อง STEAPEX ส.ค./ก.ย. (ตัวเลขฝังตายตัว) เอาออกแล้ว เหลือตารางรายแบรนด์
-  wrap.hidden = !html;
-  wrap.innerHTML = html;
-}
 
-// ── ทราฟฟิกรายแบรนด์ เทียบช่วงวันเดียวกัน (คำนวณจาก DAILY ทุกครั้งที่บอทอัปเดต) ──
-// ไม่นับวันนี้ (ไลฟ์ยังไม่จบ) · ช่วงล่าสุด = เมื่อวานย้อนไป K วัน · ช่วงก่อน = วันเดียวกันของสัปดาห์ก่อน (เลื่อน 7 วัน)
-function brandTrafficHtml(th) {
-  const byAgo = {};
-  (DAILY.days || []).forEach(d => { byAgo[d.daysAgo] = d; });
-  let K = 0;
-  while (K < 7 && byAgo[K + 1] && byAgo[K + 8]) K++;
-  if (!K) return '';
-  const sum = (from) => {
-    const out = {};
-    for (let k = from; k < from + K; k++) {
-      Object.entries(byAgo[k].brands || {}).forEach(([b, v]) => {
-        const o = out[b] || (out[b] = { impressions: 0, views: 0, hours: 0, meta: v.meta });
-        o.impressions += v.impressions || 0; o.views += v.views || 0; o.hours += v.live_hours || 0;
-      });
-    }
-    return out;
-  };
-  const cur = sum(1), prev = sum(8);
-  const short = lbl => lbl.slice(0, 5);
-  const curLbl = `${short(byAgo[K].label)}–${short(byAgo[1].label)}`;
-  const prevLbl = `${short(byAgo[K + 7].label)}–${short(byAgo[8].label)}`;
+// ── ทราฟฟิกรายแบรนด์ เทียบช่วงเวลาเดียวกัน (ทุกแท็บ เลือกช่วงได้) ──────────────
+// รายวัน: วันที่เลือก เทียบวันเดียวกันของสัปดาห์ก่อน (−7 วัน)
+// รายสัปดาห์: สัปดาห์ที่เลือก เทียบสัปดาห์ก่อนหน้า (สัปดาห์ที่ยังไม่จบ เทียบเฉพาะวันที่ผ่านมาแล้วเท่ากัน)
+// รายเดือน: เดือนที่เลือก เทียบเดือนก่อนหน้า แบบเฉลี่ยต่อวัน (จำนวนวันในเดือนไม่เท่ากัน)
+const TR_SEL = { daily: null, weekly: null, monthly: null };
+let TR_TOKEN = 0;
+
+function trSum(dayList) {
+  const out = {};
+  dayList.forEach(day => Object.entries(day.brands || {}).forEach(([b, v]) => {
+    const o = out[b] || (out[b] = { impressions: 0, views: 0, hours: 0, meta: v.meta });
+    o.impressions += v.impressions || 0; o.views += v.views || 0; o.hours += v.live_hours || 0;
+  }));
+  return out;
+}
+function trFromTotals(brands, pick, div = 1) {
+  const out = {};
+  Object.entries(brands || {}).forEach(([b, v]) => {
+    const x = pick(v) || {};
+    out[b] = { impressions: (x.impressions || 0) / div, views: (x.views || 0) / div, hours: (x.live_hours || 0) / div, meta: v.meta };
+  });
+  return out;
+}
+function trDate(lbl) { const [d, m, y] = lbl.split('/').map(Number); return new Date(y, m - 1, d); }
+function trShort(lbl) { return lbl.slice(0, 5); }
+
+function brandTrafficTable(cur, prev, th, perDay) {
   const fmtN = v => v >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : v >= 1e3 ? (v / 1e3).toFixed(1) + 'K' : Math.round(v).toString();
   const pct = (a, b) => b > 0 ? (a - b) / b * 100 : null;
   const cls = v => v === null ? 'flat' : v > 0.5 ? 'up' : v < -0.5 ? 'dn' : 'flat';
@@ -1502,12 +1505,12 @@ function brandTrafficHtml(th) {
   const why = (p, c) => {
     if (!p.views && !c.views) return th ? 'ไม่มีไลฟ์ทั้งสองช่วง' : 'No live in either period';
     if (!p.views) return th ? 'ช่วงก่อนไม่มีไลฟ์ เทียบไม่ได้' : 'No live in the earlier period';
-    if (!c.views) return th ? 'ช่วงล่าสุดไม่มีไลฟ์' : 'No live in the latest period';
+    if (!c.views) return th ? 'ช่วงที่เลือกไม่มีไลฟ์' : 'No live in the selected period';
     const vR = c.views / p.views, iR = c.impressions / p.impressions;
-    const rR = (c.views / c.impressions) / (p.views / p.impressions), hR = c.hours / p.hours;
+    const rR = (c.views / c.impressions) / (p.views / p.impressions), hR = p.hours ? c.hours / p.hours : 1;
     const dir = vR >= 1 ? (th ? 'วิวเพิ่ม' : 'Views up') : (th ? 'วิวลด' : 'Views down');
     if (Math.abs(Math.log(vR)) < 0.03) return th ? 'วิวใกล้เคียงเดิม' : 'Views roughly flat';
-    // แยกว่าวิวเปลี่ยนเพราะการแสดงผล (reach) หรืออัตราเข้าดู — views = impressions × view rate
+    // views = impressions × view rate → แยกว่าวิวเปลี่ยนเพราะคนเห็นไลฟ์ หรือเพราะคนกดเข้าดู
     const lv = Math.log(vR), li = Math.log(iR), lr = Math.log(rR);
     let txt;
     if (Math.sign(li) === Math.sign(lr)) {
@@ -1527,6 +1530,7 @@ function brandTrafficHtml(th) {
   const brands = Array.from(new Set([...Object.keys(cur), ...Object.keys(prev)]))
     .filter(b => (cur[b]?.views || 0) + (prev[b]?.views || 0) > 0)
     .sort((x, y) => (cur[y]?.impressions || 0) - (cur[x]?.impressions || 0));
+  if (!brands.length) return `<div class="tr-empty">${th ? 'ไม่มีข้อมูลทราฟฟิกในช่วงนี้' : 'No traffic data for this period'}</div>`;
   const Z = { impressions: 0, views: 0, hours: 0 };
   const rows = brands.map(b => {
     const c = cur[b] || Z, p = prev[b] || Z, meta = (cur[b] || prev[b]).meta || {};
@@ -1544,34 +1548,129 @@ function brandTrafficHtml(th) {
       <td class="why">${why(p, c)}</td>
     </tr>`;
   }).join('');
+  const u = perDay ? (th ? ' /วัน' : ' /day') : '';
+  return `<div class="btr-wrap"><table class="btr">
+      <thead><tr>
+        <th>${th ? 'แบรนด์' : 'Brand'}</th>
+        <th>${th ? 'การแสดงผล' : 'Impressions'}${u}</th>
+        <th>${th ? 'คนเข้าดู' : 'Views'}${u}</th>
+        <th>${th ? 'อัตราเข้าดู' : 'View rate'}</th>
+        <th>${th ? 'ชั่วโมงไลฟ์' : 'Live hours'}${u}</th>
+        <th>${th ? 'วิวเปลี่ยนเพราะอะไร' : 'What moved views'}</th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>`;
+}
 
-  return `<div class="section-label">${th ? 'ทราฟฟิกรายแบรนด์ เทียบช่วงวันเดียวกัน' : 'Traffic by brand, same-period comparison'}</div>
+function trPanel(th, kind, options, selected, periodTxt, body, caveat) {
+  const pickLbl = { daily: th ? 'เลือกวันที่:' : 'Date:', weekly: th ? 'เลือกสัปดาห์:' : 'Week:', monthly: th ? 'เลือกเดือน:' : 'Month:' }[kind];
+  const title = {
+    daily: th ? 'ทราฟฟิกรายแบรนด์ เทียบวันเดียวกันของสัปดาห์ก่อน' : 'Traffic by brand vs the same weekday last week',
+    weekly: th ? 'ทราฟฟิกรายแบรนด์ เทียบสัปดาห์ก่อนหน้า' : 'Traffic by brand vs the previous week',
+    monthly: th ? 'ทราฟฟิกรายแบรนด์ เทียบเดือนก่อนหน้า' : 'Traffic by brand vs the previous month',
+  }[kind];
+  return `<div class="section-label">${title}</div>
     <div class="traffic-panel">
       <div class="traffic-head">
-        <div class="traffic-title">${th ? 'แต่ละแบรนด์ได้คนเห็นและคนเข้าดูต่างจากสัปดาห์ก่อนไหม?' : 'Did each brand get more or fewer impressions and viewers than last week?'}</div>
-        <div class="traffic-period">${th ? `เทียบ ${K} วันเท่ากัน: ${prevLbl} → ${curLbl}` : `Equal ${K}-day periods: ${prevLbl} → ${curLbl}`}</div>
+        <label class="tr-pick">${pickLbl}
+          <select id="trSelect" data-kind="${kind}">${options.map(([v, l]) => `<option value="${v}" ${String(v) === String(selected) ? 'selected' : ''}>${l}</option>`).join('')}</select>
+        </label>
+        <div class="traffic-period">${periodTxt}</div>
       </div>
-      <div class="btr-wrap"><table class="btr">
-        <thead><tr>
-          <th>${th ? 'แบรนด์' : 'Brand'}</th>
-          <th>${th ? 'การแสดงผล' : 'Impressions'}</th>
-          <th>${th ? 'คนเข้าดู' : 'Views'}</th>
-          <th>${th ? 'อัตราเข้าดู' : 'View rate'}</th>
-          <th>${th ? 'ชั่วโมงไลฟ์' : 'Live hours'}</th>
-          <th>${th ? 'วิวเปลี่ยนเพราะอะไร' : 'What moved views'}</th>
-        </tr></thead>
-        <tbody>${rows}</tbody>
-      </table></div>
-      <div class="traffic-caveat">${th
-        ? `ไม่นับวันนี้เพราะไลฟ์ยังไม่จบ · ช่วงก่อนคือวันเดียวกันของสัปดาห์ก่อน (เลื่อน 7 วัน) วันในสัปดาห์จึงตรงกัน · อัตราเข้าดู = คนเข้าดู ÷ การแสดงผล · เรียงตามการแสดงผลช่วงล่าสุด`
-        : `Today excluded (lives still running) · earlier period is the same weekdays one week before · view rate = views ÷ impressions · sorted by latest impressions`}</div>
+      ${body}
+      <div class="traffic-caveat">${caveat}</div>
     </div>`;
+}
+
+function trBind(kind) {
+  const sel = document.getElementById('trSelect');
+  if (sel) sel.onchange = () => { TR_SEL[kind] = sel.value; renderTraffic(kind); };
+}
+
+function renderTraffic(kind) {
+  const wrap = document.getElementById('monthlyTrafficWrap');
+  const th = LANG === 'th';
+  const token = ++TR_TOKEN;
+  const show = html => { if (token !== TR_TOKEN) return; wrap.hidden = !html; wrap.innerHTML = html || ''; trBind(kind); };
+  const baseCaveat = th ? 'อัตราเข้าดู = คนเข้าดู ÷ การแสดงผล · เรียงตามการแสดงผลของช่วงที่เลือก'
+                        : 'View rate = views ÷ impressions · sorted by impressions in the selected period';
+  const wd = d => d.toLocaleDateString(th ? 'th-TH' : 'en-GB', { weekday: 'short' });
+
+  if (kind === 'daily') {
+    const byAgo = {}; (DAILY.days || []).forEach(d => { byAgo[d.daysAgo] = d; });
+    const avail = (DAILY.days || []).filter(d => byAgo[d.daysAgo + 7]).sort((a, b) => a.daysAgo - b.daysAgo);
+    if (!avail.length) return show('');
+    let ago = TR_SEL.daily !== null ? +TR_SEL.daily : (byAgo[1] && byAgo[8] ? 1 : avail[0].daysAgo);
+    if (!byAgo[ago] || !byAgo[ago + 7]) ago = avail[0].daysAgo;
+    const c = byAgo[ago], p = byAgo[ago + 7];
+    const opts = avail.map(d => [d.daysAgo, `${d.label} (${wd(trDate(d.label))})${d.daysAgo === 0 ? (th ? ' · วันนี้' : ' · today') : ''}`]);
+    const period = th ? `${p.label} → ${c.label} (${wd(trDate(c.label))} เหมือนกัน)` : `${p.label} → ${c.label} (same weekday)`;
+    const cav = (ago === 0 ? (th ? '⚠️ วันนี้ไลฟ์ยังไม่จบ ตัวเลขจะต่ำกว่าวันเต็ม · ' : '⚠️ Today is still running, so totals are partial · ') : '')
+      + (th ? 'เลือกได้เฉพาะวันที่มีข้อมูลวันเดียวกันของสัปดาห์ก่อน · ' : 'Only dates with data for the same weekday a week earlier · ') + baseCaveat;
+    return show(trPanel(th, kind, opts, ago, period, brandTrafficTable(trSum([c]), trSum([p]), th, false), cav));
+  }
+
+  if (kind === 'weekly') {
+    const weeks = WEEKLY.weeks || [];
+    const byW = {}; weeks.forEach(w => { byW[w.weeksAgo] = w; });
+    const avail = weeks.filter(w => byW[w.weeksAgo + 1]).sort((a, b) => a.weeksAgo - b.weeksAgo);
+    if (!avail.length) return show('');
+    let wa = TR_SEL.weekly !== null ? +TR_SEL.weekly : (byW[1] && byW[2] ? 1 : avail[0].weeksAgo);
+    if (!byW[wa] || !byW[wa + 1]) wa = avail[0].weeksAgo;
+    const w = byW[wa], pw = byW[wa + 1];
+    const opts = avail.map(x => [x.weeksAgo, x.label + (x.weeksAgo === 0 ? (th ? ' (สัปดาห์นี้)' : ' (this week)') : '')]);
+    let cur, prev, period, partial = '';
+    // สัปดาห์ที่ยังไม่จบ: เทียบเฉพาะวันที่ผ่านมาแล้ว กับวันเดียวกันของสัปดาห์ก่อน (จากข้อมูลรายวัน)
+    const byAgo = {}; (DAILY.days || []).forEach(d => { byAgo[d.daysAgo] = d; });
+    let n = 0;
+    if (wa === 0 && byAgo[0]) {
+      const [s, e] = w.label.split(' - ');
+      const endY = +e.split('/')[2];
+      const sm = +s.split('/')[1], em = +e.split('/')[1];
+      const start = new Date(sm > em ? endY - 1 : endY, sm - 1, +s.split('/')[0]);
+      n = Math.round((trDate(byAgo[0].label) - start) / 864e5) + 1;
+    }
+    const daysOk = n > 0 && n < 7 && Array.from({ length: n }, (_, k) => byAgo[k] && byAgo[k + 7]).every(Boolean);
+    if (daysOk) {
+      const cd = Array.from({ length: n }, (_, k) => byAgo[k]), pd = Array.from({ length: n }, (_, k) => byAgo[k + 7]);
+      cur = trSum(cd); prev = trSum(pd);
+      period = `${trShort(pd[n - 1].label)}–${trShort(pd[0].label)} → ${trShort(cd[n - 1].label)}–${trShort(cd[0].label)}`;
+      partial = th ? `⚠️ สัปดาห์นี้ยังไม่จบ เทียบเฉพาะ ${n} วันแรกกับ ${n} วันเดียวกันของสัปดาห์ก่อน (รวมวันนี้ที่ไลฟ์ยังไม่จบ) · `
+                   : `⚠️ Week in progress: first ${n} day(s) vs the same days last week (today still running) · `;
+    } else {
+      const pick = x => x;
+      cur = trFromTotals(w.brands, pick); prev = trFromTotals(pw.brands, pick);
+      period = `${pw.label} → ${w.label}`;
+      if (wa === 0) partial = th ? '⚠️ สัปดาห์นี้ยังไม่จบ ตัวเลขยังไม่เต็มสัปดาห์ · ' : '⚠️ Week in progress, totals are partial · ';
+    }
+    return show(trPanel(th, kind, opts, wa, period, brandTrafficTable(cur, prev, th, false), partial + baseCaveat));
+  }
+
+  if (kind === 'monthly') {
+    const list = (MONTHS.monthly || [CUR_YM]).slice().sort().reverse();
+    const avail = list.filter((ym, i) => list[i + 1]);
+    if (!avail.length) return show('');
+    let ym = TR_SEL.monthly || monthlyYM;
+    if (!avail.includes(ym)) ym = avail[0];
+    const pym = list[list.indexOf(ym) + 1];
+    const opts = avail.map(x => [x, ymLabel(x)]);
+    const load = x => x === CUR_YM ? Promise.resolve(MONTHLY_CUR) : fetchMonthFile(`monthly_${x}.json`);
+    show(trPanel(th, kind, opts, ym, ymLabel(pym) + ' → ' + ymLabel(ym), `<div class="tr-empty">${t('monthLoading')}</div>`, baseCaveat));
+    Promise.all([load(ym), load(pym)]).then(([c, p]) => {
+      const dc = c.daysElapsed || c.daysInMonth || 1, dp = p.daysElapsed || p.daysInMonth || 1;
+      const pick = v => v.monthTotal;
+      const period = th ? `${ymLabel(pym)} · ${dp} วัน → ${ymLabel(ym)} · ${dc} วัน` : `${ymLabel(pym)} · ${dp} days → ${ymLabel(ym)} · ${dc} days`;
+      const cav = (ym === CUR_YM ? (th ? '⚠️ เดือนนี้ยังไม่จบ (นับถึงวันนี้ที่ไลฟ์ยังไม่จบ) · ' : '⚠️ Month in progress (includes today, still running) · ') : '')
+        + (th ? 'ใช้ค่าเฉลี่ยต่อวัน เพราะจำนวนวันของแต่ละเดือนไม่เท่ากัน · ' : 'Per-day averages, since months differ in length · ') + baseCaveat;
+      show(trPanel(th, kind, opts, ym, period, brandTrafficTable(trFromTotals(c.brands, pick, dc), trFromTotals(p.brands, pick, dp), th, true), cav));
+    }).catch(() => show(trPanel(th, kind, opts, ym, '', `<div class="tr-empty">${th ? 'โหลดข้อมูลเดือนไม่สำเร็จ' : 'Could not load month data'}</div>`, baseCaveat)));
+  }
 }
 
 function renderMonthly() {
   setMCMode(false);
   showMonthBar('monthly');
-  renderMonthlyTraffic();
+  renderTraffic('monthly');
   const sorted = Object.entries(MONTHLY.brands).sort((a,b) => b[1].monthTotal.gmv - a[1].monthTotal.gmv);
   document.getElementById('metaLine').textContent = t('metaMonthly')(MONTHLY.monthLabel, MONTHLY.daysElapsed);
   document.getElementById('footTime').textContent = MONTHLY.generatedAt;
@@ -2152,6 +2251,7 @@ function escHtml(x) {
 function renderMC() {
   setMCMode(true);
   showMonthBar('mc');
+  TR_TOKEN++;   // ยกเลิกตารางทราฟฟิกที่กำลังโหลดค้าง
   document.getElementById('monthlyTrafficWrap').hidden = true;
   const mcs = (MC && MC.mcs) || [];
   renderBrandBar();
@@ -2298,6 +2398,7 @@ async function pickMonth(kind, ym) {
     if (kind === 'monthly') {
       MONTHLY = ym === CUR_YM ? MONTHLY_CUR : await fetchMonthFile(`monthly_${ym}.json`);
       monthlyYM = ym;
+      TR_SEL.monthly = null;   // เปลี่ยนเดือนด้านบน → ตารางทราฟฟิกตามเดือนนั้น
       renderMonthly();
     } else {
       MC_BRANDS[mcBrand] = ym === CUR_YM ? MC_CUR[mcBrand] : await fetchMonthFile(`mc_${mcBrand}_${ym}.json`);
