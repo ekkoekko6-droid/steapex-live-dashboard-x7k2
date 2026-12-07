@@ -365,12 +365,13 @@ function renderHome(){
   $("#view").innerHTML = `<div class="page">
     <p class="hello">${hi} ${esc(me ? me.name : "")}</p><div class="muted">เลือกเมนูทางซ้ายเพื่อเปิดแต่ละระบบในหน้านี้ ไม่ต้องสลับแท็บ</div>
     <div class="sec">ยอดไลฟ์ตอนนี้ <span class="tag">ดึงผ่าน API</span><span class="muted" id="apiAt" style="font-weight:400;font-size:12px"></span></div>
+    <div id="importBox"></div>
     <div id="apiBox"><div class="note">กำลังโหลด…</div></div>
     <div class="sec">ระบบทั้งหมด</div>
     <div class="cards">${items.map(m =>
       `<button class="card" onclick="go('${esc(m.id)}')"><div class="t">${esc(m.ic || "•")} ${esc(m.name)}</div><div class="d">${esc(m.sub || m.grp)}</div><div class="m">${m.mode === "tab" ? "เปิดแท็บใหม่ ↗" : m.mode === "soon" ? "ยังไม่มีระบบ" : "เปิดในหน้านี้"}</div></button>`).join("")}</div>
   </div>`;
-  loadApi(); apiTimer = setInterval(loadApi, 60000);
+  renderImport(); loadApi(); apiTimer = setInterval(loadApi, 60000);
 }
 
 async function loadApi(){
@@ -566,6 +567,50 @@ async function resetMenu(){
   if (!confirm("คืนเมนูเป็นแบบเริ่มต้น? เมนูที่ทุกคนเพิ่ม/แก้/ลบไว้จะหายทั้งหมด (ระบบเก็บรายการเดิมไว้ในประวัติ)")) return;
   try { afterMenu(await papi("/menu/reset", {method:"POST"}), "home"); }
   catch(e) { if (e.message !== "login") alert(e.message); }
+}
+
+/* ---- นำเมนูที่เคยแก้ไว้ในเครื่องนี้ (Portal แบบเดิม เก็บใน localStorage) ขึ้นเซิร์ฟเวอร์ ---- */
+const DEF_IDS = ["dash","rt","kpi","shS","shC","room","car","survey"];
+const FIELDS = ["name","url","grp","sub","mode"];
+function localPlan(){
+  if (localStorage.getItem("portal_local_imported")) return null;
+  let list = null, full = true;
+  try { list = JSON.parse(localStorage.getItem("portal_menu") || "null"); } catch(e) {}
+  if (!Array.isArray(list)) { full = false; try { list = JSON.parse(localStorage.getItem("portal_custom") || "[]"); } catch(e) { list = []; } }
+  const same = (a, b) => FIELDS.every(k => (a[k] || "") === (b[k] || ""));
+  const adds = [], edits = [], dels = [];
+  for (const m of list) {
+    const s = items.find(x => x.id === m.id);
+    if (s) { if (!same(s, m)) edits.push(m); }
+    else if (!DEF_IDS.includes(m.id) && !items.some(x => x.name === m.name && (x.url || "") === (m.url || ""))) adds.push(m);
+  }
+  if (full) for (const id of DEF_IDS) if (!list.some(m => m.id === id) && items.some(x => x.id === id)) dels.push(items.find(x => x.id === id));
+  return (adds.length + edits.length + dels.length) ? {adds, edits, dels} : null;
+}
+function renderImport(){
+  const box = $("#importBox"); if (!box) return;
+  const plan = me && me.role !== "view" ? localPlan() : null;
+  if (!plan) { box.innerHTML = ""; return; }
+  const ls = [];
+  if (plan.adds.length) ls.push("เพิ่ม: " + plan.adds.map(m => esc(m.name)).join(", "));
+  if (plan.edits.length) ls.push("แก้: " + plan.edits.map(m => esc(m.name)).join(", "));
+  if (plan.dels.length) ls.push("ลบ: " + plan.dels.map(m => esc(m.name)).join(", "));
+  box.innerHTML = `<div class="note" style="border-color:var(--accent);color:var(--ink);margin-bottom:14px">
+    <b>เจอเมนูที่คุณเคยแก้ไว้ในเครื่องนี้ (Portal แบบเดิม)</b><div style="margin:6px 0 10px">${ls.join("<br>")}</div>
+    <button class="btn" style="background:var(--accent);color:#fff;border-color:var(--accent)" onclick="doImport()">นำขึ้นให้ทุกคนเห็น</button>
+    <button class="btn" onclick="localStorage.setItem('portal_local_imported','skip');renderImport()">ไม่ต้อง</button></div>`;
+}
+async function doImport(){
+  const plan = localPlan(); if (!plan) return;
+  let j = null, fail = 0;
+  const pick = m => JSON.stringify({name:m.name, url:m.url || "", grp:m.grp || "ระบบอื่นๆ", sub:m.sub || "", mode:m.mode || "iframe"});
+  for (const m of plan.adds) { try { j = await papi("/menu", {method:"POST", body:pick(m)}); } catch(e) { fail++; } }
+  for (const m of plan.edits) { try { j = await papi("/menu/" + encodeURIComponent(m.id), {method:"PUT", body:pick(m)}); } catch(e) { fail++; } }
+  for (const m of plan.dels) { try { j = await papi("/menu/" + encodeURIComponent(m.id), {method:"DELETE"}); } catch(e) { fail++; } }
+  if (j) items = j.menu;
+  if (!fail) localStorage.setItem("portal_local_imported", "1");
+  renderNav(); renderHome();
+  if (fail) alert("นำขึ้นไม่สำเร็จ " + fail + " รายการ ลองกดใหม่อีกครั้ง");
 }
 
 boot();
