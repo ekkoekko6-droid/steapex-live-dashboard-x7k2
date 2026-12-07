@@ -1495,7 +1495,7 @@ function trFromTotals(brands, pick, div = 1) {
 function trDate(lbl) { const [d, m, y] = lbl.split('/').map(Number); return new Date(y, m - 1, d); }
 function trShort(lbl) { return lbl.slice(0, 5); }
 
-function brandTrafficTable(cur, prev, th, perDay) {
+function brandTrafficTable(cur, prev, th, perDay, partial) {
   const fmtN = v => v >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : v >= 1e3 ? (v / 1e3).toFixed(1) + 'K' : Math.round(v).toString();
   const pct = (a, b) => b > 0 ? (a - b) / b * 100 : null;
   const cls = v => v === null ? 'flat' : v > 0.5 ? 'up' : v < -0.5 ? 'dn' : 'flat';
@@ -1506,6 +1506,12 @@ function brandTrafficTable(cur, prev, th, perDay) {
     if (!p.views && !c.views) return th ? 'ไม่มีไลฟ์ทั้งสองช่วง' : 'No live in either period';
     if (!p.views) return th ? 'ช่วงก่อนไม่มีไลฟ์ เทียบไม่ได้' : 'No live in the earlier period';
     if (!c.views) return th ? 'ช่วงที่เลือกไม่มีไลฟ์' : 'No live in the selected period';
+    if (partial) {   // ยอดรวมยังไม่ครบช่วง → ยังสรุปจากยอดรวมไม่ได้ ดูได้แค่อัตราเข้าดู
+      const d = (c.views / c.impressions - p.views / p.impressions) * 100;
+      const r = Math.abs(d) < 0.05 ? (th ? 'อัตราเข้าดูใกล้เคียงเดิม' : 'view rate about the same')
+              : d > 0 ? (th ? 'อัตราเข้าดูดีขึ้น' : 'view rate better') : (th ? 'อัตราเข้าดูแย่ลง' : 'view rate worse');
+      return th ? `ยังไม่จบเดือน ยอดรวมยังเทียบไม่ได้ · ${r}` : `Month in progress, totals not comparable yet · ${r}`;
+    }
     const vR = c.views / p.views, iR = c.impressions / p.impressions;
     const rR = (c.views / c.impressions) / (p.views / p.impressions), hR = p.hours ? c.hours / p.hours : 1;
     const dir = vR >= 1 ? (th ? 'วิวเพิ่ม' : 'Views up') : (th ? 'วิวลด' : 'Views down');
@@ -1665,7 +1671,7 @@ function renderTraffic(kind) {
                 : `⚠️ Month in progress: ${dc} day(s) of totals vs a full ${dp}-day month, so totals run lower; rely on view rate until month end · `)
           : (dc !== dp ? (th ? `ยอดรวมทั้งเดือน (${dp} วัน กับ ${dc} วัน) · ` : `Monthly totals (${dp} vs ${dc} days) · `) : (th ? 'ยอดรวมทั้งเดือน · ' : 'Monthly totals · ')))
         + baseCaveat;
-      show(trPanel(th, kind, opts, ym, period, brandTrafficTable(trFromTotals(c.brands, pick), trFromTotals(p.brands, pick), th, true), cav));
+      show(trPanel(th, kind, opts, ym, period, brandTrafficTable(trFromTotals(c.brands, pick), trFromTotals(p.brands, pick), th, true, ym === CUR_YM), cav));
     }).catch(() => show(trPanel(th, kind, opts, ym, '', `<div class="tr-empty">${th ? 'โหลดข้อมูลเดือนไม่สำเร็จ' : 'Could not load month data'}</div>`, baseCaveat)));
   }
 }
