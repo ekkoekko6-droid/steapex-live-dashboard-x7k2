@@ -521,9 +521,10 @@
   .traffic-note { margin-top: 16px; padding: 11px 13px; border-radius: 9px; background: color-mix(in srgb, var(--bad) 8%, var(--surface)); border: 1px solid color-mix(in srgb, var(--bad) 22%, var(--border)); font-size: 12px; line-height: 1.55; }
   .btr-wrap { overflow-x: auto; margin-top: 4px; }
   .tr-pick { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); flex-wrap: wrap; }
-  .tr-pick select { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px;
+  .tr-pick select, .tr-pick input[type=date] { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px;
     padding: 6px 10px; font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer; }
-  .tr-pick select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tr-pick input[type=date] { color-scheme: light dark; }
+  .tr-pick select:focus-visible, .tr-pick input[type=date]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .tr-empty { font-size: 12.5px; color: var(--text-muted); padding: 10px 0; }
   .btr { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; min-width: 1000px; }
   .btr th { text-align: right; font-size: 10.5px; font-weight: 700; color: var(--text-muted); padding: 6px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
@@ -1494,6 +1495,7 @@ function trFromTotals(brands, pick, div = 1) {
 }
 function trDate(lbl) { const [d, m, y] = lbl.split('/').map(Number); return new Date(y, m - 1, d); }
 function trShort(lbl) { return lbl.slice(0, 5); }
+function trIso(lbl) { const [d, m, y] = lbl.split('/'); return `${y}-${m}-${d}`; }
 
 function brandTrafficTable(cur, prev, th, perDay, partial) {
   const fmtN = v => v >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : v >= 1e3 ? (v / 1e3).toFixed(1) + 'K' : Math.round(v).toString();
@@ -1586,7 +1588,9 @@ function trPanel(th, kind, options, selected, periodTxt, body, caveat) {
     <div class="traffic-panel">
       <div class="traffic-head">
         <label class="tr-pick">${pickLbl}
-          <select id="trSelect" data-kind="${kind}">${options.map(([v, l]) => `<option value="${v}" ${String(v) === String(selected) ? 'selected' : ''}>${l}</option>`).join('')}</select>
+          ${options.date
+            ? `<input type="date" id="trSelect" data-kind="${kind}" min="${options.date.min}" max="${options.date.max}" value="${options.date.value}">`
+            : `<select id="trSelect" data-kind="${kind}">${options.map(([v, l]) => `<option value="${v}" ${String(v) === String(selected) ? 'selected' : ''}>${l}</option>`).join('')}</select>`}
         </label>
         <div class="traffic-period">${periodTxt}</div>
       </div>
@@ -1597,7 +1601,15 @@ function trPanel(th, kind, options, selected, periodTxt, body, caveat) {
 
 function trBind(kind) {
   const sel = document.getElementById('trSelect');
-  if (sel) sel.onchange = () => { TR_SEL[kind] = sel.value; renderTraffic(kind); };
+  if (!sel) return;
+  if (kind === 'daily') {
+    // ปฏิทิน: แปลงวันที่ (yyyy-mm-dd) เป็น daysAgo ของข้อมูลรายวัน
+    sel.onchange = () => {
+      const hit = (DAILY.days || []).find(d => trIso(d.label) === sel.value);
+      if (hit) { TR_SEL.daily = hit.daysAgo; renderTraffic(kind); }
+      else { sel.value = sel.defaultValue; alert(LANG === 'th' ? 'ไม่มีข้อมูลของวันที่เลือก (ต้องมีข้อมูลวันเดียวกันของสัปดาห์ก่อนด้วย)' : 'No data for that date (needs the same weekday a week earlier too)'); }
+    };
+  } else sel.onchange = () => { TR_SEL[kind] = sel.value; renderTraffic(kind); };
 }
 
 function renderTraffic(kind) {
@@ -1616,10 +1628,11 @@ function renderTraffic(kind) {
     let ago = TR_SEL.daily !== null ? +TR_SEL.daily : (byAgo[1] && byAgo[8] ? 1 : avail[0].daysAgo);
     if (!byAgo[ago] || !byAgo[ago + 7]) ago = avail[0].daysAgo;
     const c = byAgo[ago], p = byAgo[ago + 7];
-    const opts = avail.map(d => [d.daysAgo, `${d.label} (${wd(trDate(d.label))})${d.daysAgo === 0 ? (th ? ' · วันนี้' : ' · today') : ''}`]);
+    // avail เรียง daysAgo น้อย→มาก: ตัวแรก = วันล่าสุด, ตัวท้าย = วันเก่าสุดที่ยังเทียบได้
+    const opts = { date: { min: trIso(avail[avail.length - 1].label), max: trIso(avail[0].label), value: trIso(c.label) } };
     const period = th ? `${p.label} → ${c.label} (${wd(trDate(c.label))} เหมือนกัน)` : `${p.label} → ${c.label} (same weekday)`;
     const cav = (ago === 0 ? (th ? '⚠️ วันนี้ไลฟ์ยังไม่จบ ตัวเลขจะต่ำกว่าวันเต็ม · ' : '⚠️ Today is still running, so totals are partial · ') : '')
-      + (th ? 'เลือกได้เฉพาะวันที่มีข้อมูลวันเดียวกันของสัปดาห์ก่อน · ' : 'Only dates with data for the same weekday a week earlier · ') + baseCaveat;
+      + (th ? `เลือกได้ ${avail[avail.length - 1].label} – ${avail[0].label} (ต้องมีข้อมูลวันเดียวกันของสัปดาห์ก่อนไว้เทียบ) · ` : `Selectable ${avail[avail.length - 1].label} – ${avail[0].label} (needs the same weekday a week earlier) · `) + baseCaveat;
     return show(trPanel(th, kind, opts, ago, period, brandTrafficTable(trSum([c]), trSum([p]), th, false), cav));
   }
 
