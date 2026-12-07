@@ -267,6 +267,29 @@
   .chip.bad { background: var(--bad-bg); color: var(--bad); }
   .chip.neutral { background: var(--surface-2); color: var(--text-muted); }
 
+  .ktiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 14px; }
+  .ktile { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; min-width: 0; }
+  .ktile .kk { font-size: 10.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ktile .kv { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 1px; white-space: nowrap; }
+  .csec { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; color: var(--text-muted); margin: 2px 0 8px; display: flex; justify-content: space-between; gap: 8px; }
+  .csec-n { font-weight: 500; letter-spacing: 0; font-size: 10px; }
+  .buls { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+  .bul { display: grid; grid-template-columns: 1fr auto; grid-template-areas: 'l v' 'b b'; align-items: center; gap: 4px 8px; font-size: 11.5px; cursor: default; }
+  .bul .bl { grid-area: l; } .bul .bv { grid-area: v; } .bul .bt { grid-area: b; }
+  .bul .bl { color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bul .bt { position: relative; height: 7px; border-radius: 4px; background: var(--border); }
+  .bul .bf { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
+  .bul .bf.good { background: var(--good); }
+  .bul .bf.warn { background: var(--bad); }
+  .bul .bg { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--text); box-shadow: 0 0 0 2px var(--surface); }
+  .bul .bv { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bul .bi { display: inline-block; width: 14px; height: 14px; line-height: 14px; border-radius: 50%; font-size: 9px; font-weight: 900; text-align: center; margin-right: 4px; vertical-align: 1px; color: var(--surface); }
+  .bul .bi.good { background: var(--good); }
+  .bul .bi.warn { background: var(--bad); }
+  .bul:hover .bl { color: var(--text); }
+  .engs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; text-align: center; }
+  .engs .ev { font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .engs .ek { font-size: 10px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
   .metric { display: flex; justify-content: space-between; font-size: 12.5px; }
   .metric .k { color: var(--text-muted); }
@@ -2482,21 +2505,58 @@ function renderSchedule() {
     `<span><i class="sched-sw" style="background:var(--surface-2)"></i>${t('schedOff')}</span>`;
 }
 
+// การ์ดแบรนด์แบบกราฟ: ตัวเลขรวม (ช่องเล็ก) + bullet chart เทียบเป้า (แถบ = ค่าจริง, ขีด = เป้า) + การมีส่วนร่วม
+// เอาจุดแข็ง/จุดอ่อน/คำแนะนำออกแล้วตามที่ขอ
+function fmtCompact(v) {
+  v = v || 0;
+  return v >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : v >= 1e4 ? (v / 1e3).toFixed(1) + 'K' : Math.round(v).toLocaleString('en-US');
+}
 function cardHtml(brand, d, rail, metrics, chip, subLine) {
-  const ins = d.insights || {strengths:[], weaknesses:[], recommendations:[]};
-  const metricRows = CARD_METRICS.map(([key, lk, fmt]) => {
-    const st = metricStatus(key, metrics[key] || 0, brand);
-    return `<div class="metric"><span class="k">${t(lk)}</span><span class="v ${st}">${fmt(metrics[key] || 0)}</span></div>`;
+  const th = LANG === 'th';
+  const m = k => metrics[k] || 0;
+  const tile = (lk, v) => `<div class="ktile"><div class="kk">${t(lk)}</div><div class="kv">${v}</div></div>`;
+  const tiles = [
+    tile('m_orders', fmtInt(m('orders'))), tile('m_customers', fmtInt(m('customers'))),
+    tile('m_gmvhr', fmtMoney(m('gmv_per_hour'))), tile('m_ordershr', m('orders_per_hour').toFixed(1)),
+    tile('m_views', fmtCompact(m('views'))), tile('m_impr', fmtCompact(m('impressions'))),
+  ];
+  if (m('ad_spend') > 0) tiles.push(tile('m_adspend', fmtMoney(m('ad_spend'))), tile('m_roas', m('roas').toFixed(2) + 'x'));
+
+  // [key, labelKey, เป้า, formatter] — เรียงตามเส้นทางลูกค้า: เห็น → เข้าดู → คลิก → ซื้อ แล้วตามด้วยคุณภาพ
+  const aovT = brand === 'STEAPEX' ? 660 : 500;
+  const pf = v => v.toFixed(2) + '%';
+  const bullets = [
+    ['tap_through_rate', 'm_tap', 5, pf],
+    ['live_ctr', 'm_livectr', 50, pf],
+    ['ctr', 'm_ctr', 6, pf],
+    ['ctor', 'm_ctor', 2, pf],
+    ['aov', 'm_aov', aovT, fmtMoney],
+    ['follow_rate', 'm_follow', 0.6, pf],
+    ['avg_view_duration', 'm_avgdur', 40, fmtDur],
+  ].map(([k, lk, tgt, f]) => {
+    const v = m(k), ok = v >= tgt;
+    const max = Math.max(tgt * 2, v * 1.05);
+    const w = Math.min(100, v / max * 100), tp = tgt / max * 100;
+    const tip = `${t(lk)} ${f(v)} · ${th ? 'เป้า' : 'target'} ≥ ${f(tgt)} · ${ok ? (th ? 'ผ่านเป้า' : 'on target') : (th ? 'ต่ำกว่าเป้า' : 'below target')}`;
+    return `<div class="bul" title="${tip}">
+      <div class="bl">${t(lk)}</div>
+      <div class="bt"><span class="bf ${ok ? 'good' : 'warn'}" style="width:${w.toFixed(1)}%"></span><span class="bg" style="left:${tp.toFixed(1)}%"></span></div>
+      <div class="bv"><span class="bi ${ok ? 'good' : 'warn'}" aria-label="${ok ? 'ok' : 'below'}">${ok ? '✓' : '!'}</span>${f(v)}</div>
+    </div>`;
   }).join('');
+
+  const eng = [['m_newf', 'new_followers'], ['m_comments', 'comments'], ['m_shares', 'shares'], ['m_likes', 'likes']]
+    .map(([lk, k]) => `<div class="eg"><div class="ev">${fmtCompact(m(k))}</div><div class="ek">${t(lk)}</div></div>`).join('');
+
   return `<div class="card" data-brand="${brand}" data-label="${d.meta.label || brand}" style="--rail:${rail}">
     <div class="card-head"><div class="name">${d.meta.emoji} ${d.meta.label || brand}</div></div>
     <div class="card-sub">${subLine}</div>
     <div class="hero"><span class="num">${fmtMoney(metrics.gmv)}</span>${chip}</div>
-    <div class="metrics">${metricRows}</div>
-    ${ins.strengths.length ? `<div class="insight-block"><div class="insight-head good">${t('strengths')}</div><ul class="insight-list">${insBullets(ins.strengths)}</ul></div>` : ''}
-    ${ins.weaknesses.length ? `<div class="insight-block"><div class="insight-head bad">${t('weaknesses')}</div><ul class="insight-list">${insBullets(ins.weaknesses)}</ul></div>` : ''}
-    ${(ins.recommendations && ins.recommendations.length) ? `<div class="rec-block"><div class="insight-head rec">${t('recs')}</div><ul class="rec-list">${insBullets(ins.recommendations)}</ul></div>` : ''}
-    ${metricGuideHtml(metrics, brand)}
+    <div class="ktiles">${tiles.join('')}</div>
+    <div class="csec">${th ? 'เทียบเป้า' : 'Vs target'} <span class="csec-n">${th ? 'แถบ = ค่าจริง · ขีด = เป้า' : 'bar = actual · tick = target'}</span></div>
+    <div class="buls">${bullets}</div>
+    <div class="csec">${th ? 'การมีส่วนร่วม' : 'Engagement'}</div>
+    <div class="engs">${eng}</div>
   </div>`;
 }
 
