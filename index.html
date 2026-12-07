@@ -1465,37 +1465,10 @@ function renderWeekly() {
 
 function renderMonthlyTraffic() {
   const wrap = document.getElementById('monthlyTrafficWrap');
-  const d = STEAPEX_TRAFFIC_COMPARE, a = d.aug, s = d.sep;
   const th = LANG === 'th';
-  const fmtM = v => (v / 1e6).toFixed(3) + 'M';
-  const fmtK = v => (v / 1e3).toFixed(1) + 'K';
-  const delta = v => `${v > 0 ? '+' : ''}${v.toFixed(1)}%`;
-  const rows = [
-    [th ? '10–21 ส.ค.' : 'Aug 10–21', a.impressions, 'aug'],
-    [th ? '10–21 ก.ย.' : 'Sep 10–21', s.impressions, 'sep'],
-  ];
-  wrap.hidden = false;
-  wrap.innerHTML = `<div class="section-label">${th ? 'ทราฟฟิก STEAPEX เทียบช่วงวันเดียวกัน' : 'STEAPEX same-period traffic'}</div>
-    <div class="traffic-panel">
-      <div class="traffic-head">
-        <div class="traffic-title">${th ? 'การแสดงผลเปลี่ยนเป็นคนเข้าดูต่างกันไหม?' : 'Did impressions convert into viewers differently?'}</div>
-        <div class="traffic-period">${th ? 'เทียบ 12 วันเท่ากัน: 10–21 ส.ค. กับ 10–21 ก.ย. 2026' : 'Equal 12-day periods: Aug 10–21 vs Sep 10–21, 2026'}</div>
-      </div>
-      <div class="traffic-kpis">
-        <div class="traffic-kpi"><div class="traffic-k">${th ? 'การแสดงผล' : 'Impressions'}</div><div class="traffic-v">${fmtM(a.impressions)} → ${fmtM(s.impressions)}</div><div class="traffic-d">${delta(d.change.impressions)}</div></div>
-        <div class="traffic-kpi"><div class="traffic-k">${th ? 'คนเข้าดู' : 'Views'}</div><div class="traffic-v">${fmtK(a.views)} → ${fmtK(s.views)}</div><div class="traffic-d">${delta(d.change.views)}</div></div>
-        <div class="traffic-kpi"><div class="traffic-k">${th ? 'อัตราเข้าดู (Views ÷ Impressions)' : 'View rate (Views ÷ Impressions)'}</div><div class="traffic-v">${a.viewRate.toFixed(2)}% → ${s.viewRate.toFixed(2)}%</div><div class="traffic-d">${d.change.viewRatePp.toFixed(2)} ${th ? 'จุดเปอร์เซ็นต์' : 'pp'} (${delta(d.change.viewRateRel)})</div></div>
-        <div class="traffic-kpi"><div class="traffic-k">${th ? 'ชั่วโมงไลฟ์' : 'Live hours'}</div><div class="traffic-v">${a.liveHours.toFixed(1)} → ${s.liveHours.toFixed(1)}</div><div class="traffic-d" style="color:var(--good)">${delta(d.change.liveHours)}</div></div>
-      </div>
-      <div class="traffic-bars">
-        ${rows.map(([label, value, cls]) => `<div>${label}</div><div class="traffic-track"><span class="traffic-fill ${cls}" style="width:${(value / a.impressions * 100).toFixed(1)}%"></span></div><div class="traffic-num">${fmtM(value)}</div>`).join('')}
-      </div>
-      <div class="traffic-note"><b>${th ? 'ข้อสรุป:' : 'Conclusion:'}</b> ${th
-        ? `วิวที่หายไป 96.6K คน มาจากการแสดงผลลดลงประมาณ ${d.lossShare.reach.toFixed(0)}% และจากอัตราเข้าดูลดลงอีก ${d.lossShare.entryRate.toFixed(0)}% ขณะที่ชั่วโมงไลฟ์เพิ่มเล็กน้อย จึงมีหลักฐานว่าการส่งคนเห็นไลฟ์ของบัญชีนี้อ่อนลงจริง ไม่ใช่เพราะไลฟ์สั้นลง`
-        : `The 96.6K-view loss is about ${d.lossShare.reach.toFixed(0)}% from lower reach and ${d.lossShare.entryRate.toFixed(0)}% from a lower view rate. Live hours rose slightly, so this account did receive weaker LIVE distribution; shorter airtime was not the cause.`}</div>
-      <div class="traffic-caveat">${th ? 'ข้อจำกัด: ข้อมูลนี้พิสูจน์ได้เฉพาะบัญชี STEAPEX ยังไม่พอจะฟันธงว่า TikTok ทั้งแพลตฟอร์มมีปัญหา' : 'Limitation: this proves weaker delivery for STEAPEX only; one account cannot establish a platform-wide TikTok issue.'}</div>
-    </div>`;
-  wrap.innerHTML += brandTrafficHtml(th);
+  const html = brandTrafficHtml(th);   // กล่อง STEAPEX ส.ค./ก.ย. (ตัวเลขฝังตายตัว) เอาออกแล้ว เหลือตารางรายแบรนด์
+  wrap.hidden = !html;
+  wrap.innerHTML = html;
 }
 
 // ── ทราฟฟิกรายแบรนด์ เทียบช่วงวันเดียวกัน (คำนวณจาก DAILY ทุกครั้งที่บอทอัปเดต) ──
