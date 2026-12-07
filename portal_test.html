@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LS Team</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f3f0; --panel:#ffffff; --ink:#1b1b1f; --muted:#6b6b75; --line:#e6e2dc;
+  --side:#16161a; --side-ink:#d9d6d0; --side-muted:#8a8780; --accent:#ff6a13; --accent-soft:#fff0e6;
+  --ok:#1f9d55; --bad:#d64545;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:"IBM Plex Sans Thai",system-ui,sans-serif;background:var(--bg);color:var(--ink);display:flex;overflow:hidden}
+a{color:inherit}
+/* sidebar */
+#side{width:248px;flex:none;background:var(--side);color:var(--side-ink);display:flex;flex-direction:column;height:100vh}
+.brand{padding:20px 20px 14px;display:flex;align-items:center;gap:10px}
+.logo{width:34px;height:34px;border-radius:9px;background:var(--accent);display:grid;place-items:center;font-weight:700;color:#fff;font-size:14px}
+.brand b{display:block;font-size:16px;letter-spacing:.3px}
+.brand small{color:var(--side-muted);font-size:12px}
+nav{flex:1;overflow:auto;padding:6px 10px 16px}
+.grp{font-size:11px;color:var(--side-muted);text-transform:uppercase;letter-spacing:1px;margin:16px 10px 6px}
+.item{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:inherit;font:inherit;font-size:14px;text-align:left;padding:9px 10px;border-radius:8px;cursor:pointer}
+.item:hover{background:#25252b}
+.item.on{background:var(--accent);color:#fff}
+.item .ic{width:20px;text-align:center;flex:none}
+.item .ext{margin-left:auto;font-size:11px;opacity:.6}
+.side-foot{padding:12px 20px;font-size:12px;color:var(--side-muted);border-top:1px solid #26262c}
+.side-foot button{background:none;border:1px solid #3a3a42;color:var(--side-ink);border-radius:7px;padding:5px 9px;font:inherit;font-size:12px;cursor:pointer}
+/* main */
+main{flex:1;display:flex;flex-direction:column;min-width:0;height:100vh}
+header{height:56px;flex:none;display:flex;align-items:center;gap:12px;padding:0 20px;background:var(--panel);border-bottom:1px solid var(--line)}
+header h1{font-size:17px;margin:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .sub{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .sp{flex:1}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+#menuBtn{display:none}
+#view{flex:1;position:relative;overflow:auto}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.page{padding:24px;max-width:1200px}
+.hello{font-size:22px;font-weight:600;margin:0 0 4px}
+.muted{color:var(--muted);font-size:14px}
+.sec{margin:26px 0 10px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+.tag{font-size:11px;font-weight:500;padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi small{color:var(--muted);font-size:12px}
+.kpi b{display:block;font-size:22px;margin-top:4px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+th{font-weight:500;color:var(--muted);font-size:12px;background:#faf9f7}
+th:first-child,td:first-child{text-align:left}
+tr:last-child td{border-bottom:0}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#bbb}
+.dot.live{background:var(--bad);box-shadow:0 0 0 3px #d6454522}
+.tblwrap{overflow:auto;border-radius:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.card:hover{border-color:var(--accent)}
+.card .t{font-weight:600;display:flex;gap:8px;align-items:center}
+.card .d{color:var(--muted);font-size:13px;margin-top:4px}
+.card .m{font-size:11px;color:var(--accent);margin-top:8px}
+.note{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:18px;color:var(--muted);font-size:14px}
+.empty{display:grid;place-items:center;height:100%;padding:24px;text-align:center}
+.empty .box{max-width:420px}
+.empty .big{font-size:40px}
+dialog{border:1px solid var(--line);border-radius:14px;padding:20px;width:min(420px,92vw);font:inherit}
+dialog label{display:block;font-size:13px;margin:10px 0 4px;color:var(--muted)}
+dialog input,dialog select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit}
+dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.acts{margin-left:auto;display:none;gap:4px;flex:none}
+body.editing .acts{display:flex}
+body.editing .item .ext{display:none}
+.acts span{font-size:12px;padding:2px 7px;border-radius:6px;border:1px solid #3a3a42;color:var(--side-ink)}
+.acts span:hover{border-color:var(--accent);color:#fff;background:var(--accent)}
+.acts .x:hover{background:var(--bad);border-color:var(--bad)}
+.item.on .acts span{border-color:#ffffff88;color:#fff}
+.side-foot{display:flex;flex-wrap:wrap;gap:6px}
+body.editing #editBtn{background:var(--accent);border-color:var(--accent);color:#fff}
+.edit-hint{display:none;font-size:11px;color:var(--side-muted);width:100%}
+body.editing .edit-hint{display:block}
+@media (max-width:820px){
+  #side{position:fixed;left:0;top:0;z-index:20;transform:translateX(-100%);transition:transform .2s}
+  body.open #side{transform:none}
+  #menuBtn{display:inline-block}
+  header .sub{display:none}
+  .page{padding:16px}
+}
+/* ---- ล็อกอิน / ผู้ใช้ / หน้าแอดมิน (07/12/2026) ---- */
+body.locked #side,body.locked main{display:none}
+#gate{display:none;position:fixed;inset:0;place-items:center;background:var(--bg);padding:24px}
+body.locked #gate{display:grid}
+#gate .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;max-width:380px;width:100%;text-align:center}
+#gate .logo{margin:0 auto 12px;width:48px;height:48px;font-size:18px;border-radius:12px}
+#gate h2{margin:0 0 6px;font-size:20px}
+#gate .go{display:inline-block;margin-top:18px;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px 22px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+#gate .err{color:var(--bad);font-size:13px;margin-top:12px;min-height:1em}
+.who{display:flex;align-items:center;gap:8px;width:100%;margin-bottom:4px;color:var(--side-ink);font-size:13px}
+.who img,.av{width:26px;height:26px;border-radius:50%;object-fit:cover;background:#33333a;flex:none}
+.who .r{font-size:11px;color:var(--side-muted)}
+.who .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.can-edit,.can-admin{display:none !important}
+body.r-edit .can-edit,body.r-admin .can-edit{display:inline-block !important}
+body.r-admin .can-admin{display:inline-block !important}
+body.r-admin .item.can-admin{display:flex !important}
+#resetBtn{display:none !important}
+body.r-admin.editing #resetBtn{display:inline-block !important}
+td.l,th.l{text-align:left}
+.pill{font-size:11px;padding:2px 8px;border-radius:99px;background:#eee;color:var(--muted)}
+.pill.on{background:#e6f6ed;color:var(--ok)}
+.uname{display:flex;align-items:center;gap:8px}
+.uname .av{background:#ddd}
+select.role{padding:4px 6px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:13px}
+.adm td{white-space:normal}
+</style>
+</head>
+<body class="locked">
+<!-- ทุกคนต้องล็อกอิน Feishu ก่อน: ไฟล์นี้อยู่บน GitHub Pages ซึ่งเปิดสาธารณะ จึงไม่มีรายการเมนู/ลิงก์ฝังไว้เลย
+     เมนูทั้งหมดดึงจาก /portal-api/me หลังล็อกอิน (หลังบ้าน portal_api.py บน VPS) -->
+<div id="gate"><div class="box">
+  <div class="logo">LS</div><h2>LS Team</h2>
+  <div class="muted" id="gateMsg">กำลังตรวจสอบการเข้าสู่ระบบ…</div>
+  <a class="go" id="loginBtn" style="display:none">เข้าสู่ระบบด้วย Feishu</a>
+  <div class="err" id="gateErr"></div>
+</div></div>
+
+<aside id="side">
+  <div class="brand"><div class="logo">LS</div><div><b>LS Team</b><small>ทุกระบบในที่เดียว</small></div></div>
+  <nav id="nav"></nav>
+  <div class="side-foot">
+    <div class="who" id="who"></div>
+    <button class="can-edit" onclick="openAdd()">+ เพิ่มเมนู</button><button class="can-edit" id="editBtn" onclick="toggleEdit()">แก้ไขเมนู</button><button id="resetBtn" onclick="resetMenu()">คืนค่าเริ่มต้น</button><button onclick="logout()">ออกจากระบบ</button>
+    <div class="edit-hint">กด แก้ หรือ ลบ ข้างชื่อเมนู · ทุกคนในทีมเห็นทันที · กดปุ่มแก้ไขเมนูอีกครั้งเพื่อเสร็จ</div>
+  </div>
+</aside>
+<main>
+  <header>
+    <button class="btn" id="menuBtn" onclick="document.body.classList.toggle('open')">☰</button>
+    <h1 id="title">หน้าแรก</h1><span class="sub" id="sub"></span>
+    <span class="sp"></span>
+    <button class="btn" id="reloadBtn" onclick="reloadView()">รีเฟรช</button>
+    <a class="btn" id="extBtn" target="_blank" rel="noopener">เปิดแท็บใหม่ ↗</a>
+  </header>
+  <div id="view"></div>
+</main>
+
+<dialog id="addDlg">
+  <b id="dlgTitle">เพิ่มเมนู</b>
+  <div class="muted" style="font-size:12px;margin-top:4px">บันทึกที่เซิร์ฟเวอร์ ทุกคนในทีมเห็นเมนูนี้</div>
+  <label>ชื่อเมนู</label><input id="aName" placeholder="เช่น ตารางจองห้องประชุม">
+  <label>คำอธิบายสั้น (ไม่ใส่ก็ได้)</label><input id="aSub" placeholder="เช่น Google Sheets · ทุกคนแก้ได้">
+  <label>ลิงก์</label><input id="aUrl" placeholder="https://...">
+  <label>กลุ่ม (เลือกจากรายการ หรือพิมพ์ชื่อกลุ่มใหม่)</label><input id="aGrp" list="grpList"><datalist id="grpList"></datalist>
+  <label>วิธีเปิด</label><select id="aMode"><option value="iframe">ฝังในหน้านี้</option><option value="tab">เปิดแท็บใหม่ (เว็บที่ไม่ให้ฝัง)</option><option value="soon">ยังไม่มีระบบ (ไม่ต้องใส่ลิงก์)</option></select>
+  <div class="row"><button class="btn" onclick="addDlg.close()">ยกเลิก</button><button class="btn" id="dlgSave" style="background:var(--accent);color:#fff;border-color:var(--accent)" onclick="saveAdd()">เพิ่ม</button></div>
+</dialog>
+
+<script>
+/* mode: "home" = หน้าแรก (ดึงข้อมูลผ่าน API) · "iframe" = ฝังหน้าเว็บ · "tab" = เปิดแท็บใหม่ · "soon" = ยังไม่มีระบบ · "admin" = จัดการสิทธิ์
+   รายการเมนูอยู่ที่เซิร์ฟเวอร์ (portal_api.py → DEFAULT_MENU) ไม่ได้อยู่ในไฟล์นี้แล้ว */
+const API = "https://66-42-59-215.sslip.io/live-test?brand=all";
+let PAPI = "https://66-42-59-215.sslip.io/portal-api";
+// ทดสอบในเครื่องเท่านั้น: ?api=http://127.0.0.1:8789/portal-api — ไม่ยอมบนโดเมนจริง
+// เพราะถ้ายอม ใครส่งลิงก์ ?api=เว็บตัวเอง มา token ในเครื่องเราจะถูกส่งไปให้เขา
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+  const a = new URLSearchParams(location.search).get("api"); if (a) PAPI = a;
+}
+const TKEY = "portal_token";
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const HOME = {grp:"หลัก", id:"home", ic:"⌂", name:"หน้าแรก", mode:"home"};
+const ADMIN = {grp:"แอดมิน", id:"admin", ic:"⚙", name:"จัดการสิทธิ์", sub:"ใครออนไลน์ · ให้/ถอนสิทธิ์ · ประวัติการแก้", mode:"admin"};
+const ROLE_TH = {view:"ดูอย่างเดียว", edit:"แก้ไขเมนู", admin:"แอดมิน"};
+let token = localStorage.getItem(TKEY) || "";
+let me = null, items = [], cur = null, apiTimer = null, admTimer = null, hbTimer = null, editId = null;
+const all = () => [HOME].concat(items, me && me.role === "admin" ? [ADMIN] : []);
+
+/* ---- เรียก API หลังบ้าน (แนบ token ทุกครั้ง) ---- */
+async function papi(path, opt = {}){
+  const r = await fetch(PAPI + path, {...opt, cache:"no-store",
+    headers:{"Content-Type":"application/json", "Authorization":"Bearer " + token, ...(opt.headers || {})}});
+  let j = {}; try { j = await r.json(); } catch(e) {}
+  if (r.status === 401) { lock("เซสชันหมดอายุ เข้าสู่ระบบใหม่อีกครั้ง"); throw new Error("login"); }
+  if (!r.ok || j.ok === false) throw new Error(j.error === "forbidden" ? "คุณไม่มีสิทธิ์ทำสิ่งนี้" : (j.error || ("HTTP " + r.status)));
+  return j;
+}
+
+function lock(msg, err){
+  document.body.classList.add("locked");
+  clearInterval(hbTimer); clearInterval(apiTimer); clearInterval(admTimer);
+  token = ""; localStorage.removeItem(TKEY);
+  $("#gateMsg").textContent = msg || "ต้องเข้าสู่ระบบด้วยบัญชี Feishu ของบริษัทก่อนใช้งาน";
+  $("#gateErr").textContent = err || "";
+  const back = location.href.split("#")[0];
+  $("#loginBtn").href = PAPI + "/auth/login?return=" + encodeURIComponent(back);
+  $("#loginBtn").style.display = "";
+}
+
+async function boot(){
+  const hp = new URLSearchParams(location.hash.slice(1));
+  // กลับมาจากหน้า Feishu: แลกรหัสใช้ครั้งเดียวเป็น token แล้วลบรหัสออกจาก URL ทันที
+  if (hp.get("plogin")) {
+    history.replaceState(null, "", location.pathname + location.search);
+    try {
+      const r = await fetch(PAPI + "/auth/exchange", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({code:hp.get("plogin")})});
+      const j = await r.json();
+      if (j.ok) { token = j.token; localStorage.setItem(TKEY, token); }
+      else return lock(null, "ลิงก์เข้าสู่ระบบหมดอายุ ลองกดใหม่อีกครั้ง");
+    } catch(e) { return lock(null, "ติดต่อเซิร์ฟเวอร์ไม่ได้ ลองใหม่อีกครั้ง"); }
+  } else if (hp.get("plogin_err")) {
+    history.replaceState(null, "", location.pathname + location.search);
+    const m = {denied:"ยังไม่ได้กดยินยอมในหน้า Feishu", tenant:"บัญชีนี้ไม่ใช่บัญชีของบริษัท", feishu:"Feishu ตอบกลับผิดพลาด ลองใหม่ หรือแจ้งหัวหน้า"};
+    return lock(null, m[hp.get("plogin_err")] || "เข้าสู่ระบบไม่สำเร็จ");
+  }
+  if (!token) return lock();
+  try {
+    const j = await papi("/me");
+    me = j.user; items = j.menu;
+  } catch(e) {
+    if (e.message !== "login") lock(null, "ติดต่อเซิร์ฟเวอร์ไม่ได้ (" + e.message + ")");
+    return;
+  }
+  document.body.classList.remove("locked");
+  applyRole();
+  go(location.hash.slice(1) || "home", false);
+  heartbeat(); hbTimer = setInterval(heartbeat, 60000);
+}
+
+function applyRole(){
+  document.body.classList.remove("r-view", "r-edit", "r-admin");
+  document.body.classList.add("r-" + me.role);
+  if (me.role === "view") document.body.classList.remove("editing");
+  $("#who").innerHTML = (me.avatar ? `<img src="${esc(me.avatar)}" alt="" referrerpolicy="no-referrer">` : `<span class="av"></span>`)
+    + `<div style="min-width:0"><div class="nm">${esc(me.name)}</div><div class="r">${ROLE_TH[me.role]}</div></div>`;
+}
+
+/* heartbeat ทุก 60 วิ: บอกเซิร์ฟเวอร์ว่ายังเปิดอยู่ + เปิดเมนูไหน (แอดมินดูได้) · ได้สิทธิ์ล่าสุดกลับมาด้วย */
+async function heartbeat(){
+  if (!token || !cur) return;
+  try {
+    const j = await papi("/heartbeat", {method:"POST", body:JSON.stringify({menu:cur.id, menu_name:cur.name, visible:!document.hidden})});
+    if (j.role && me && j.role !== me.role) { me.role = j.role; applyRole(); renderNav(); }
+  } catch(e) {}
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) heartbeat(); });
+// ปิดแท็บ → บอกเซิร์ฟเวอร์ให้หลุดจากรายชื่อออนไลน์ทันที (sendBeacon ใส่ header ไม่ได้ จึงส่ง token ใน body)
+addEventListener("pagehide", () => { if (token) navigator.sendBeacon(PAPI + "/heartbeat", new Blob([JSON.stringify({token, left:true})], {type:"text/plain"})); });
+
+async function logout(){
+  try { await papi("/auth/logout", {method:"POST"}); } catch(e) {}
+  me = null; lock("ออกจากระบบแล้ว");
+}
+
+function renderNav(){
+  const groups = [...new Set(all().map(m => m.grp))];
+  $("#nav").innerHTML = groups.map(g => `<div class="grp">${esc(g)}</div>` + all().filter(m => m.grp === g).map(m =>
+    `<button class="item${cur && cur.id === m.id ? " on" : ""}" onclick="go('${esc(m.id)}')"><span class="ic">${esc(m.ic || "•")}</span>${esc(m.name)}${m.mode === "tab" ? '<span class="ext">↗</span>' : ""}${m.mode !== "home" && m.mode !== "admin" && me.role !== "view" ? `<span class="acts"><span onclick="event.stopPropagation();openEdit('${esc(m.id)}')">แก้</span><span class="x" onclick="event.stopPropagation();removeItem('${esc(m.id)}')">ลบ</span></span>` : ""}</button>`
+  ).join("")).join("");
+  $("#grpList").innerHTML = groups.filter(g => g !== "หลัก" && g !== "แอดมิน").map(g => `<option value="${esc(g)}">`).join("");
+}
+
+function urlOf(m){ return m.fresh ? m.url + "?u=" + Date.now() : m.url; }
+
+function go(id, push = true){
+  const m = all().find(x => x.id === id) || HOME;
+  if (m.mode === "tab") { window.open(m.url, "_blank", "noopener"); return; }
+  const changed = !cur || cur.id !== m.id;
+  cur = m; clearInterval(apiTimer); clearInterval(admTimer);
+  document.body.classList.remove("open");
+  $("#title").textContent = m.name;
+  $("#sub").textContent = m.sub || "";
+  $("#extBtn").style.display = m.url ? "" : "none";
+  $("#reloadBtn").style.display = m.mode === "soon" ? "none" : "";
+  if (m.url) $("#extBtn").href = m.url;
+  const v = $("#view");
+  if (m.mode === "iframe") v.innerHTML = `<iframe src="${esc(urlOf(m))}" allow="clipboard-write; fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+  else if (m.mode === "soon") v.innerHTML = `<div class="empty"><div class="box"><div class="big">▢</div><h3>${esc(m.name)}</h3><p class="muted">ยังไม่มีระบบนี้ ถ้ามีลิงก์อยู่แล้ว ส่งให้คนที่มีสิทธิ์แก้ไขเมนูใส่ให้ทุกคนเห็น</p></div></div>`;
+  else if (m.mode === "admin") renderAdmin();
+  else renderHome();
+  renderNav();
+  history.replaceState(null, "", "#" + m.id);
+  if (changed && push) heartbeat();
+}
+
+function reloadView(){ if (cur) go(cur.id, false); }
+
+/* ---- หน้าแรก: ดึงยอดเรียลไทม์ผ่าน API ---- */
+const fmt = n => n == null ? "–" : Number(n).toLocaleString("th-TH", {maximumFractionDigits:0});
+function renderHome(){
+  const h = new Date().getHours();
+  const hi = h < 12 ? "สวัสดีตอนเช้า" : h < 17 ? "สวัสดีตอนบ่าย" : "สวัสดีตอนเย็น";
+  $("#view").innerHTML = `<div class="page">
+    <p class="hello">${hi} ${esc(me ? me.name : "")}</p><div class="muted">เลือกเมนูทางซ้ายเพื่อเปิดแต่ละระบบในหน้านี้ ไม่ต้องสลับแท็บ</div>
+    <div class="sec">ยอดไลฟ์ตอนนี้ <span class="tag">ดึงผ่าน API</span><span class="muted" id="apiAt" style="font-weight:400;font-size:12px"></span></div>
+    <div id="apiBox"><div class="note">กำลังโหลด…</div></div>
+    <div class="sec">ระบบทั้งหมด</div>
+    <div class="cards">${items.map(m =>
+      `<button class="card" onclick="go('${esc(m.id)}')"><div class="t">${esc(m.ic || "•")} ${esc(m.name)}</div><div class="d">${esc(m.sub || m.grp)}</div><div class="m">${m.mode === "tab" ? "เปิดแท็บใหม่ ↗" : m.mode === "soon" ? "ยังไม่มีระบบ" : "เปิดในหน้านี้"}</div></button>`).join("")}</div>
+  </div>`;
+  loadApi(); apiTimer = setInterval(loadApi, 60000);
+}
+
+async function loadApi(){
+  const box = $("#apiBox"); if (!box) return;
+  try {
+    const r = await fetch(API, {cache:"no-store"});
+    const j = await r.json();
+    const today = new Date().toLocaleDateString("sv-SE", {timeZone:"Asia/Bangkok"});
+    const rows = (j.brands || []).filter(b => (b.collected_at || "").startsWith(today))
+      .sort((a, b) => (b.is_live - a.is_live) || ((b.kpi?.gmv || 0) - (a.kpi?.gmv || 0)));
+    const live = rows.filter(b => b.is_live);
+    const sum = k => rows.reduce((s, b) => s + (b.kpi?.[k] || 0), 0);
+    if (!rows.length) { box.innerHTML = `<div class="note">วันนี้ยังไม่มีช่องไหนไลฟ์</div>`; return; }
+    box.innerHTML = `<div class="kpis">
+      <div class="kpi"><small>ยอดขายรวมวันนี้</small><b>฿${fmt(sum("gmv"))}</b></div>
+      <div class="kpi"><small>ออเดอร์</small><b>${fmt(sum("orders"))}</b></div>
+      <div class="kpi"><small>ช่องที่ไลฟ์อยู่</small><b>${live.length} / ${rows.length}</b></div>
+      <div class="kpi"><small>คนดูตอนนี้ (รวม)</small><b>${fmt(live.reduce((s, b) => s + (b.kpi?.current_viewers || 0), 0))}</b></div>
+    </div>
+    <div class="tblwrap" style="margin-top:12px"><table><tr><th>ช่อง</th><th>ยอดขาย</th><th>ออเดอร์</th><th>AOV</th><th>คนดูตอนนี้</th><th>CTR</th></tr>
+    ${rows.map(b => `<tr><td><span class="dot${b.is_live ? " live" : ""}"></span>${esc(b.brand)}</td><td>฿${fmt(b.kpi?.gmv)}</td><td>${fmt(b.kpi?.orders)}</td><td>฿${fmt(b.kpi?.aov)}</td><td>${b.is_live ? fmt(b.kpi?.current_viewers) : "จบไลฟ์"}</td><td>${b.kpi?.ctr != null ? b.kpi.ctr.toFixed(1) + "%" : "–"}</td></tr>`).join("")}
+    </table></div>`;
+    const at = $("#apiAt"); if (at) at.textContent = "· อัปเดต " + new Date().toLocaleTimeString("th-TH", {hour:"2-digit", minute:"2-digit"});
+  } catch (e) {
+    box.innerHTML = `<div class="note">ดึงยอดเรียลไทม์ไม่ได้จากที่อยู่นี้ ยอดจะขึ้นเมื่อเปิด Portal จากลิงก์บน GitHub Pages</div>`;
+  }
+}
+
+/* ---- หน้าแอดมิน: ใครออนไลน์ / ให้-ถอนสิทธิ์ / ประวัติ ---- */
+const ago = t => { if (!t) return "–"; const s = Date.now() / 1000 - t;
+  return s < 60 ? "เมื่อสักครู่" : s < 3600 ? Math.floor(s / 60) + " นาทีที่แล้ว" : s < 86400 ? Math.floor(s / 3600) + " ชม.ที่แล้ว"
+    : new Date(t * 1000).toLocaleString("th-TH", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}); };
+const when = t => t ? new Date(t * 1000).toLocaleString("th-TH", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}) : "–";
+const avatar = u => u.avatar ? `<img class="av" src="${esc(u.avatar)}" alt="" referrerpolicy="no-referrer">` : `<span class="av"></span>`;
+const ACT_TH = {menu_add:"เพิ่มเมนู", menu_edit:"แก้เมนู", menu_delete:"ลบเมนู", menu_reset:"คืนเมนูเป็นค่าเริ่มต้น", role:"เปลี่ยนสิทธิ์", first_login:"เข้าครั้งแรก"};
+function auditText(a){
+  const d = a.detail || {};
+  if (a.action === "menu_add") return `“${esc(d.after?.name)}”`;
+  if (a.action === "menu_delete") return `“${esc(d.before?.name)}”`;
+  if (a.action === "menu_edit") {
+    const ch = ["name", "url", "grp", "sub", "mode"].filter(k => (d.before?.[k] || "") !== (d.after?.[k] || ""));
+    return `“${esc(d.before?.name)}”` + (ch.length ? ` · เปลี่ยน ${ch.map(k => ({name:"ชื่อ", url:"ลิงก์", grp:"กลุ่ม", sub:"คำอธิบาย", mode:"วิธีเปิด"}[k])).join(", ")}` : " · ไม่มีอะไรเปลี่ยน")
+      + (d.before?.name !== d.after?.name ? ` → “${esc(d.after?.name)}”` : "");
+  }
+  if (a.action === "role") return `${esc(d.name)}: ${ROLE_TH[d.before] || d.before} → ${ROLE_TH[d.after] || d.after}`;
+  if (a.action === "first_login") return ROLE_TH[d.role] || "";
+  if (a.action === "menu_reset") return `(มีเมนูก่อนคืนค่า ${(d.before || []).length} รายการ)`;
+  return "";
+}
+function renderAdmin(){
+  $("#view").innerHTML = `<div class="page adm"><div id="admBox"><div class="note">กำลังโหลด…</div></div></div>`;
+  loadAdmin(); admTimer = setInterval(loadAdmin, 30000);
+}
+async function loadAdmin(){
+  const box = $("#admBox"); if (!box) return;
+  try {
+    const [u, a] = await Promise.all([papi("/admin/users"), papi("/admin/audit?limit=100")]);
+    const on = u.users.filter(x => x.online);
+    box.innerHTML = `
+    <div class="sec">ออนไลน์ตอนนี้ <span class="tag">${on.length} คน</span><span class="muted" style="font-weight:400;font-size:12px">· อัปเดตทุก 30 วินาที</span></div>
+    ${on.length ? `<div class="tblwrap"><table><tr><th class="l">ชื่อ</th><th class="l">กำลังเปิด</th><th class="l">สถานะ</th><th>ล่าสุด</th></tr>
+      ${on.map(x => `<tr><td class="l"><span class="uname">${avatar(x)}${esc(x.name)}</span></td><td class="l">${esc(x.cur_menu_name || "–")}</td><td class="l">${x.visible ? '<span class="pill on">กำลังดู</span>' : '<span class="pill">เปิดทิ้งไว้</span>'}</td><td>${ago(x.last_seen)}</td></tr>`).join("")}
+    </table></div>` : `<div class="note">ตอนนี้ไม่มีใครเปิด Portal อยู่ (นอกจากคุณ)</div>`}
+    <div class="sec">ทุกคนที่เคยเข้า <span class="tag">${u.users.length} คน</span></div>
+    <div class="tblwrap"><table><tr><th class="l">ชื่อ</th><th class="l">สิทธิ์</th><th>เข้าล่าสุด</th><th class="l">เมนูล่าสุด</th><th>เข้าครั้งแรก</th></tr>
+      ${u.users.map(x => `<tr><td class="l"><span class="uname">${avatar(x)}${esc(x.name)}${x.online ? ' <span class="pill on">ออนไลน์</span>' : ""}</span></td>
+        <td class="l"><select class="role" onchange="setRole('${esc(x.open_id)}', this)" ${x.fixed_admin ? "disabled title='กำหนดในตั้งค่าเซิร์ฟเวอร์'" : ""}>${["view", "edit", "admin"].map(r => `<option value="${r}"${r === x.role ? " selected" : ""}>${ROLE_TH[r]}</option>`).join("")}</select></td>
+        <td>${ago(x.last_seen)}</td><td class="l">${esc(x.cur_menu_name || "–")}</td><td>${when(x.first_login)}</td></tr>`).join("")}
+    </table></div>
+    <div class="muted" style="font-size:12px;margin-top:6px">ดูอย่างเดียว = เปิดเมนูได้อย่างเดียว · แก้ไขเมนู = เพิ่ม/แก้/ลบเมนูได้ · แอดมิน = ให้/ถอนสิทธิ์ + คืนเมนูเริ่มต้น · คนเข้าครั้งแรกได้ "ดูอย่างเดียว"</div>
+    <div class="sec">ประวัติการแก้ (100 รายการล่าสุด)</div>
+    ${a.items.length ? `<div class="tblwrap"><table><tr><th class="l">เมื่อ</th><th class="l">ใคร</th><th class="l">ทำอะไร</th><th class="l">รายละเอียด</th></tr>
+      ${a.items.map(x => `<tr><td class="l">${when(x.ts)}</td><td class="l">${esc(x.name)}</td><td class="l">${ACT_TH[x.action] || esc(x.action)}</td><td class="l">${auditText(x)}</td></tr>`).join("")}
+    </table></div>` : `<div class="note">ยังไม่มีประวัติ</div>`}`;
+  } catch(e) { if (e.message !== "login") box.innerHTML = `<div class="note">โหลดข้อมูลไม่ได้: ${esc(e.message)}</div>`; }
+}
+async function setRole(oid, sel){
+  const name = sel.closest("tr").querySelector(".uname").textContent.trim();
+  if (!confirm(`เปลี่ยนสิทธิ์ ${name} เป็น "${ROLE_TH[sel.value]}" ?`)) { loadAdmin(); return; }
+  try { await papi(`/admin/users/${encodeURIComponent(oid)}/role`, {method:"POST", body:JSON.stringify({role:sel.value})}); }
+  catch(e) { if (e.message !== "login") alert(e.message); }
+  if (oid === me.open_id) { const j = await papi("/me"); me = j.user; applyRole(); if (me.role !== "admin") return go("home"); renderNav(); }
+  loadAdmin();
+}
+
+/* ---- เพิ่ม / แก้ / ลบ เมนู (บันทึกที่เซิร์ฟเวอร์ ทุกคนเห็น) ---- */
+function fillDlg(m){
+  $("#aName").value = m?.name || ""; $("#aSub").value = m?.sub || ""; $("#aUrl").value = m?.url || "";
+  $("#aGrp").value = m?.grp || (items[items.length - 1]?.grp || "ระบบอื่นๆ");
+  $("#aMode").value = m?.mode || "iframe";
+  $("#dlgTitle").textContent = m ? "แก้ไขเมนู" : "เพิ่มเมนู";
+  $("#dlgSave").textContent = m ? "บันทึก" : "เพิ่ม";
+}
+function openAdd(){ editId = null; fillDlg(null); addDlg.showModal(); }
+function openEdit(id){
+  const m = items.find(x => x.id === id); if (!m) return;
+  editId = id; fillDlg(m); addDlg.showModal();
+}
+function afterMenu(j, goId){
+  items = j.menu;
+  if (goId) return go(goId);
+  if (cur && !all().some(x => x.id === cur.id)) return go("home");
+  if (cur && cur.id === editId) go(editId, false); else { renderNav(); if (cur?.mode === "home") renderHome(); }
+}
+async function saveAdd(){
+  const name = $("#aName").value.trim(), url = $("#aUrl").value.trim(), mode = $("#aMode").value;
+  const grp = $("#aGrp").value.trim() || "ระบบอื่นๆ", sub = $("#aSub").value.trim();
+  if (!name) { alert("ใส่ชื่อเมนูก่อน"); return; }
+  if (mode !== "soon" && !/^https?:\/\//.test(url)) { alert("ใส่ลิงก์ที่ขึ้นต้นด้วย https://"); return; }
+  const body = JSON.stringify({name, url, grp, sub, mode});
+  $("#dlgSave").disabled = true;
+  try {
+    if (editId) { const j = await papi("/menu/" + encodeURIComponent(editId), {method:"PUT", body}); addDlg.close(); afterMenu(j); }
+    else {
+      const j = await papi("/menu", {method:"POST", body}); addDlg.close();
+      afterMenu(j, document.body.classList.contains("editing") ? null : j.item.id);
+    }
+  } catch(e) { if (e.message !== "login") alert("บันทึกไม่สำเร็จ: " + e.message); }
+  $("#dlgSave").disabled = false;
+}
+async function removeItem(id){
+  const m = items.find(x => x.id === id); if (!m) return;
+  if (!confirm(`ลบเมนู "${m.name}" ? ทุกคนในทีมจะไม่เห็นเมนูนี้อีก`)) return;
+  try { afterMenu(await papi("/menu/" + encodeURIComponent(id), {method:"DELETE"})); }
+  catch(e) { if (e.message !== "login") alert("ลบไม่สำเร็จ: " + e.message); }
+}
+function toggleEdit(){
+  document.body.classList.toggle("editing");
+  $("#editBtn").textContent = document.body.classList.contains("editing") ? "เสร็จแล้ว" : "แก้ไขเมนู";
+}
+async function resetMenu(){
+  if (!confirm("คืนเมนูเป็นแบบเริ่มต้น? เมนูที่ทุกคนเพิ่ม/แก้/ลบไว้จะหายทั้งหมด (ระบบเก็บรายการเดิมไว้ในประวัติ)")) return;
+  try { afterMenu(await papi("/menu/reset", {method:"POST"}), "home"); }
+  catch(e) { if (e.message !== "login") alert(e.message); }
+}
+
+boot();
+</script>
+</body>
+</html>
