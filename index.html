@@ -1645,14 +1645,18 @@ function renderTraffic(kind) {
     const c = byAgo[ago], p = byAgo[cmp];
     const opts = { date: { min: minIso, max: maxIso, value: trIso(c.label) }, date2: { min: minIso, max: maxIso, value: trIso(p.label) } };
     const sameWd = trDate(c.label).getDay() === trDate(p.label).getDay();
-    const period = `${p.label} (${wd(trDate(p.label))}) → ${c.label} (${wd(trDate(c.label))})`;
+    // แสดงตามลำดับเวลาเสมอ: ซ้าย = วันที่เก่ากว่า, ขวา = วันที่ใหม่กว่า (% = เปลี่ยนจากวันเก่าไปวันใหม่)
+    const [older, newer] = ago > cmp ? [c, p] : [p, c];
+    const period = th ? `ซ้าย ${older.label} (${wd(trDate(older.label))}) → ขวา ${newer.label} (${wd(trDate(newer.label))})`
+                      : `left ${older.label} (${wd(trDate(older.label))}) → right ${newer.label} (${wd(trDate(newer.label))})`;
     const warn = [];
     if (ago === cmp) warn.push(th ? '⚠️ เลือกวันเดียวกันทั้งสองช่อง' : '⚠️ Both dates are the same');
     if (ago === 0 || cmp === 0) warn.push(th ? '⚠️ วันนี้ไลฟ์ยังไม่จบ ตัวเลขจะต่ำกว่าวันเต็ม' : '⚠️ Today is still running, so totals are partial');
     if (!sameWd) warn.push(th ? '⚠️ คนละวันในสัปดาห์ ทราฟฟิกต่างกันได้ตามวัน (เช่น เสาร์-อาทิตย์ มักสูงกว่า)' : '⚠️ Different weekdays; traffic varies by day of week');
     const cav = warn.map(w => w + ' · ').join('')
-      + (th ? `เลือกได้ ${all[all.length - 1].label} – ${all[0].label} · ` : `Selectable ${all[all.length - 1].label} – ${all[0].label} · `) + baseCaveat;
-    return show(trPanel(th, kind, opts, ago, period, brandTrafficTable(trSum([c]), trSum([p]), th, false), cav));
+      + (th ? `ตัวเลขเรียงตามเวลาเสมอ (ซ้าย = วันที่เก่ากว่า) ไม่ว่าจะเลือกวันไหนไว้ช่องไหน · เลือกได้ ${all[all.length - 1].label} – ${all[0].label} · `
+            : `Figures always run oldest → newest, whichever box holds which date · Selectable ${all[all.length - 1].label} – ${all[0].label} · `) + baseCaveat;
+    return show(trPanel(th, kind, opts, ago, period, brandTrafficTable(trSum([newer]), trSum([older]), th, false), cav));
   }
 
   if (kind === 'weekly') {
