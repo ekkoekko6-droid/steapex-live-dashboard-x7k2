@@ -1001,7 +1001,8 @@ function railColor(rank, total) {
 
 function renderSummary(lines) {
   const el = document.getElementById('summarySection');
-  el.style.display = lines.length ? '' : 'none';
+  lines = [];   // ซ่อนกล่องสรุปภาพรวมทุกแท็บ (รายวัน/รายสัปดาห์/รายเดือน) ตามที่ขอ
+  el.style.display = 'none';
   el.innerHTML = lines.map(line => {
     let dot = 'neutral';
     if (line.startsWith('✅')) dot = 'good';
