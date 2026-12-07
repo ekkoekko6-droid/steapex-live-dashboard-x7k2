@@ -23,6 +23,11 @@
     .banner{padding:12px 16px;border-radius:14px;margin-bottom:14px;font-size:14px}
     .banner.err{border:1px solid #7f1d1d;background:#2a1115;color:#fecaca}
     .banner.warn{border:1px solid #78350f;background:#2a1d0c;color:#fde68a}
+    /* วันหมดล็อกอิน TikTok ของแต่ละช่อง (session ที่ collector บน Mac mini ใช้) — ≤7 วันเหลือง ≤3 วัน/หมดแล้วแดง */
+    .sess{font-size:14px;font-weight:700;color:var(--muted);margin-top:8px;font-variant-numeric:tabular-nums}
+    .sess small{font-weight:500;font-size:12px;margin-left:4px;opacity:.85}
+    .sess.s-warn{color:var(--amber)}
+    .sess.s-bad{color:var(--red);font-weight:800}
     .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
     .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;min-width:0}
     .card.is-live{border-color:#166534;box-shadow:0 0 0 1px #16653455 inset}
@@ -127,6 +132,7 @@
 </head>
 <body>
 <main>
+  <div id="sessBanner" class="banner" hidden role="alert"></div>
   <div class="top">
     <div>
       <div class="eyebrow" data-i18n="eyebrow">LIVE REALTIME · ทุกช่อง</div>
@@ -208,7 +214,9 @@ const EN={eyebrow:'LIVE REALTIME · ALL CHANNELS',h1:'Live sales right now',
   startedAt:t=>`Started ${t}`,startedApprox:t=>`Live since before ${t}`,roomsToday:n=>`${n} live session${n===1?'':'s'} today`,sessions:"Today's sessions",
   todayL:(d,w,c,n)=>`${c?`Day ${d} · closed`:`Today ${d}`} (${w}) · ${n} live${n===1?'':'s'}`,todayNone:(d,w,c)=>`${c?`Day ${d} · closed`:`Today ${d}`} (${w}) · no live`,
   todayMiss:n=>`Excludes ${n} live${n===1?'':'s'} with no data`,crossDay:d=>`This live counts toward ${d}`,
-  sTGmvD:(d,c)=>c?`GMV ${d} · closed`:`GMV today · all channels`,sTOrdD:(d,c)=>c?`Orders ${d} · closed`:`Orders today · all channels`,tOrders:'Orders',tGmv:'GMV'};
+  sTGmvD:(d,c)=>c?`GMV ${d} · closed`:`GMV today · all channels`,sTOrdD:(d,c)=>c?`Orders ${d} · closed`:`Orders today · all channels`,tOrders:'Orders',tGmv:'GMV',
+  sessLeft:n=>`Scan again in ${n} days`,sessTomorrow:'Scan again tomorrow',sessToday:'Scan again today',sessGone:'Logged out — scan now',sessExp:d=>`(expires ${d})`,
+  sessBan:l=>`TikTok login needs a new scan: ${l}`,sessBanItem:(b,i)=>`${b} (${i.main})`};
 const TH={langBtn:'EN',ago_s:s=>`${s} วิที่แล้ว`,ago_m:m=>`${m} นาทีที่แล้ว`,ago_h:h=>`${h} ชม.ที่แล้ว`,
   viewDetail:'ดูสินค้าขายดีและทราฟฟิก',stale:'ข้อมูลเก่า',ended:'ENDED',endedAt:t=>`ENDED · จบ ${t}`,noData:'ยังไม่มีข้อมูล',
   gmvLast:'GMV ไลฟ์ล่าสุด',gmvLive:'GMV สะสมในไลฟ์',curViewers:'คนดูตอนนี้',collected:(t,a)=>`เก็บ ${t} (${a})`,more:'สินค้าขายดี · ทราฟฟิก ›',
@@ -224,7 +232,9 @@ const TH={langBtn:'EN',ago_s:s=>`${s} วิที่แล้ว`,ago_m:m=>`${m
   startedAt:t=>`เริ่มไลฟ์ ${t}`,startedApprox:t=>`ไลฟ์อยู่ตั้งแต่ก่อน ${t}`,roomsToday:n=>`วันนี้เริ่มไลฟ์ ${n} ครั้ง`,sessions:'รอบวันนี้',
   todayL:(d,w,c,n)=>`${c?`ยอดวันที่ ${d} · ปิดยอดแล้ว`:`ยอดวันนี้ ${d}`} (${w}) · รวม ${n} ไลฟ์`,todayNone:(d,w,c)=>`${c?`ยอดวันที่ ${d} · ปิดยอดแล้ว`:`ยอดวันนี้ ${d}`} (${w}) · ยังไม่มีไลฟ์`,
   todayMiss:n=>`ยังไม่รวม ${n} ไลฟ์ที่ไม่มีข้อมูล`,crossDay:d=>`ไลฟ์นี้นับเป็นยอดของวันที่ ${d}`,
-  sTGmvD:(d,c)=>c?`GMV ${d} · ปิดยอดแล้ว`:'GMV วันนี้ รวมทุกช่อง',sTOrdD:(d,c)=>c?`ออเดอร์ ${d} · ปิดยอด`:'ออเดอร์วันนี้ รวมทุกช่อง',tOrders:'ออเดอร์',tGmv:'GMV'};
+  sTGmvD:(d,c)=>c?`GMV ${d} · ปิดยอดแล้ว`:'GMV วันนี้ รวมทุกช่อง',sTOrdD:(d,c)=>c?`ออเดอร์ ${d} · ปิดยอด`:'ออเดอร์วันนี้ รวมทุกช่อง',tOrders:'ออเดอร์',tGmv:'GMV',
+  sessLeft:n=>`อีก ${n} วันต้องสแกน`,sessTomorrow:'พรุ่งนี้ต้องสแกน',sessToday:'วันนี้ต้องสแกน',sessGone:'หลุดแล้ว — สแกนเลย',sessExp:d=>`(หมด ${d})`,
+  sessBan:l=>`ต้องสแกนล็อกอิน TikTok ใหม่: ${l}`,sessBanItem:(b,i)=>`${b} (${i.main})`};
 const ZH={eyebrow:'LIVE 实时 · 全部频道',h1:'当前直播销售',
   sub:'每 30 秒自动刷新 · 正在直播的频道优先,按 GMV 排序 · 点击卡片查看热销商品和流量',
   sLive:'正在直播',sGmv:'GMV 合计(直播中频道)',sView:'当前观看人数合计',
@@ -247,7 +257,9 @@ const ZH={eyebrow:'LIVE 实时 · 全部频道',h1:'当前直播销售',
   startedAt:t=>`开播 ${t}`,startedApprox:t=>`${t} 前已开播`,roomsToday:n=>`今日开播 ${n} 次`,sessions:'今日场次',
   todayL:(d,w,c,n)=>`${c?`${d}(已结算)`:`今日 ${d}`}(${w})· 共 ${n} 场`,todayNone:(d,w,c)=>`${c?`${d}(已结算)`:`今日 ${d}`}(${w})· 尚未开播`,
   todayMiss:n=>`未含 ${n} 场无数据的直播`,crossDay:d=>`本场计入 ${d}`,
-  sTGmvD:(d,c)=>c?`${d} GMV · 已结算`:'今日 GMV · 全部频道',sTOrdD:(d,c)=>c?`${d} 订单 · 已结算`:'今日订单 · 全部频道',tOrders:'订单',tGmv:'GMV'};
+  sTGmvD:(d,c)=>c?`${d} GMV · 已结算`:'今日 GMV · 全部频道',sTOrdD:(d,c)=>c?`${d} 订单 · 已结算`:'今日订单 · 全部频道',tOrders:'订单',tGmv:'GMV',
+  sessLeft:n=>`${n} 天后需扫码`,sessTomorrow:'明天需扫码',sessToday:'今天需扫码',sessGone:'已掉线 — 请立即扫码',sessExp:d=>`(${d} 到期)`,
+  sessBan:l=>`TikTok 登录需重新扫码:${l}`,sessBanItem:(b,i)=>`${b} (${i.main})`};
 const DICT={en:EN,zh:ZH};
 const T=k=>(DICT[LANG]&&k in DICT[LANG])?DICT[LANG][k]:TH[k];
 const LOC=()=>LANG==='en'?'en-GB':LANG==='zh'?'zh-CN':'th-TH';
@@ -305,6 +317,20 @@ function todayBox(d,st){
   if(cross) box.append(cross);
   return box;
 }
+// วันที่ต้องสแกนล็อกอินใหม่ — นับเป็น "วันตามปฏิทินไทย" (หมด 30/12 ดูวันที่ 07/12 = อีก 23 วัน) · วันที่ dd/mm ค.ศ. ทุกภาษา (th-TH จะออก พ.ศ.)
+// login_lost_at = collector เจอ NOT_LOGGED_IN (session ถูกตัดก่อนวันหมดได้ เช่น BOSTANTENBAG 06/12) → ถือว่าหลุดแล้วเสมอ
+const SESS_WARN_DAYS=7, SESS_BAD_DAYS=3;
+const bkkYmd=t=>new Date(t).toLocaleDateString('en-CA',{timeZone:'Asia/Bangkok'});
+function sessInfo(d){
+  if(!d) return null;
+  const t=d.session_expires?new Date(d.session_expires):null, ok=t&&!isNaN(t);
+  if(!ok&&!d.login_lost_at) return null;
+  const date=ok?t.toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',timeZone:'Asia/Bangkok'}):null;
+  const n=d.login_lost_at||t<=Date.now()?-1:Math.round((Date.parse(bkkYmd(t))-Date.parse(bkkYmd(Date.now())))/86400000);
+  const lvl=n<=SESS_BAD_DAYS?'bad':n<=SESS_WARN_DAYS?'warn':'ok';
+  const main=n<0?T('sessGone'):n===0?T('sessToday'):n===1?T('sessTomorrow'):T('sessLeft')(n);
+  return {date,n,lvl,main,sub:n>=0&&date?T('sessExp')(date):''};
+}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
 
 function card(brand,d){
@@ -323,6 +349,7 @@ function card(brand,d){
   else{badge.className+=' b-none';badge.textContent=T('noData');}
   head.append(badge); c.append(head);
   const ml=metaLine(d,st); if(ml) c.append(el('div','meta',ml));
+  const si=sessInfo(d); if(si){const x=el('div',`sess${si.lvl==='ok'?'':' s-'+si.lvl}`,si.main); if(si.sub) x.append(el('small',null,si.sub)); c.append(x);}
   const g=el('div','gmv'); g.append(el('div','l',st==='ended'?T('gmvLast'):T('gmvLive')),el('div','v',fmt(k.gmv,'money')));
   c.append(g);
   const m=el('div','m');
@@ -368,6 +395,13 @@ async function load(){
       banner.hidden=false;banner.className='banner warn';
       banner.textContent=newest==null?T('noCollector'):T('collectorDown')(ago(newest));
     }else banner.hidden=true;
+    // แถบเตือนบนสุด: ช่องที่ต้องสแกนภายใน 7 วัน/หลุดแล้ว (แดงถ้ามีช่อง ≤3 วัน) เรียงช่องที่ต้องสแกนก่อนขึ้นก่อน
+    const near=brands.map(b=>[b,sessInfo(byBrand[b])]).filter(([,i])=>i&&i.lvl!=='ok').sort((a,b)=>a[1].n-b[1].n);
+    const sb=$('sessBanner');
+    if(near.length){
+      sb.hidden=false; sb.className=`banner ${near.some(([,i])=>i.lvl==='bad')?'err':'warn'}`;
+      sb.textContent=T('sessBan')(near.map(([b,i])=>T('sessBanItem')(label(b),i)).join(' · '));
+    }else sb.hidden=true;
     $('served').textContent=`API: ${new Date(data.served_at).toLocaleTimeString(LOC())}`;
     lastOk=Date.now();
   }catch(e){
