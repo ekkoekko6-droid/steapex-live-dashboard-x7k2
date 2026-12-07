@@ -1001,6 +1001,7 @@ function railColor(rank, total) {
 
 function renderSummary(lines) {
   const el = document.getElementById('summarySection');
+  el.style.display = lines.length ? '' : 'none';
   el.innerHTML = lines.map(line => {
     let dot = 'neutral';
     if (line.startsWith('✅')) dot = 'good';
@@ -1429,7 +1430,7 @@ function renderWeekly() {
   document.getElementById('metaLine').textContent = t('metaWeekly')(WEEKLY.thisWeekLabel, WEEKLY.lastWeekLabel);
   document.getElementById('footTime').textContent = WEEKLY.generatedAt;
   document.getElementById('rankLabel').textContent = t('gmvByBrand');
-  renderSummary(WEEKLY.overallSummary.map(l => typeof l === 'string' ? l : (l[LANG] || l.th)));
+  renderSummary([]);   // ซ่อนกล่องสรุปภาพรวมในหน้ารายสัปดาห์ (ตามที่ขอ)
 
   document.getElementById('singleRankPanel').hidden = true;
   document.getElementById('dayCompareWrap').hidden = true;
