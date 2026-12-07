@@ -519,6 +519,18 @@
   .traffic-fill.sep { background: var(--accent); }
   .traffic-num { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
   .traffic-note { margin-top: 16px; padding: 11px 13px; border-radius: 9px; background: color-mix(in srgb, var(--bad) 8%, var(--surface)); border: 1px solid color-mix(in srgb, var(--bad) 22%, var(--border)); font-size: 12px; line-height: 1.55; }
+  .btr-wrap { overflow-x: auto; margin-top: 4px; }
+  .btr { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; min-width: 760px; }
+  .btr th { text-align: right; font-size: 10.5px; font-weight: 700; color: var(--text-muted); padding: 6px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  .btr th:first-child, .btr td:first-child { text-align: left; }
+  .btr th:last-child, .btr td:last-child { text-align: left; }
+  .btr td { text-align: right; padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .btr tr:last-child td { border-bottom: 0; }
+  .btr .bn { font-weight: 800; white-space: nowrap; }
+  .btr .v { font-weight: 700; white-space: nowrap; }
+  .btr .dd { font-size: 10.5px; font-weight: 700; margin-top: 2px; }
+  .btr .up { color: var(--good); } .btr .dn { color: var(--bad); } .btr .flat { color: var(--text-muted); }
+  .btr .why { font-size: 11.5px; line-height: 1.45; min-width: 190px; }
   .traffic-caveat { margin-top: 8px; font-size: 11px; color: var(--text-muted); line-height: 1.5; }
 
   @media (max-width: 760px) {
@@ -1482,6 +1494,104 @@ function renderMonthlyTraffic() {
         ? `วิวที่หายไป 96.6K คน มาจากการแสดงผลลดลงประมาณ ${d.lossShare.reach.toFixed(0)}% และจากอัตราเข้าดูลดลงอีก ${d.lossShare.entryRate.toFixed(0)}% ขณะที่ชั่วโมงไลฟ์เพิ่มเล็กน้อย จึงมีหลักฐานว่าการส่งคนเห็นไลฟ์ของบัญชีนี้อ่อนลงจริง ไม่ใช่เพราะไลฟ์สั้นลง`
         : `The 96.6K-view loss is about ${d.lossShare.reach.toFixed(0)}% from lower reach and ${d.lossShare.entryRate.toFixed(0)}% from a lower view rate. Live hours rose slightly, so this account did receive weaker LIVE distribution; shorter airtime was not the cause.`}</div>
       <div class="traffic-caveat">${th ? 'ข้อจำกัด: ข้อมูลนี้พิสูจน์ได้เฉพาะบัญชี STEAPEX ยังไม่พอจะฟันธงว่า TikTok ทั้งแพลตฟอร์มมีปัญหา' : 'Limitation: this proves weaker delivery for STEAPEX only; one account cannot establish a platform-wide TikTok issue.'}</div>
+    </div>`;
+  wrap.innerHTML += brandTrafficHtml(th);
+}
+
+// ── ทราฟฟิกรายแบรนด์ เทียบช่วงวันเดียวกัน (คำนวณจาก DAILY ทุกครั้งที่บอทอัปเดต) ──
+// ไม่นับวันนี้ (ไลฟ์ยังไม่จบ) · ช่วงล่าสุด = เมื่อวานย้อนไป K วัน · ช่วงก่อน = วันเดียวกันของสัปดาห์ก่อน (เลื่อน 7 วัน)
+function brandTrafficHtml(th) {
+  const byAgo = {};
+  (DAILY.days || []).forEach(d => { byAgo[d.daysAgo] = d; });
+  let K = 0;
+  while (K < 7 && byAgo[K + 1] && byAgo[K + 8]) K++;
+  if (!K) return '';
+  const sum = (from) => {
+    const out = {};
+    for (let k = from; k < from + K; k++) {
+      Object.entries(byAgo[k].brands || {}).forEach(([b, v]) => {
+        const o = out[b] || (out[b] = { impressions: 0, views: 0, hours: 0, meta: v.meta });
+        o.impressions += v.impressions || 0; o.views += v.views || 0; o.hours += v.live_hours || 0;
+      });
+    }
+    return out;
+  };
+  const cur = sum(1), prev = sum(8);
+  const short = lbl => lbl.slice(0, 5);
+  const curLbl = `${short(byAgo[K].label)}–${short(byAgo[1].label)}`;
+  const prevLbl = `${short(byAgo[K + 7].label)}–${short(byAgo[8].label)}`;
+  const fmtN = v => v >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : v >= 1e3 ? (v / 1e3).toFixed(1) + 'K' : Math.round(v).toString();
+  const pct = (a, b) => b > 0 ? (a - b) / b * 100 : null;
+  const cls = v => v === null ? 'flat' : v > 0.5 ? 'up' : v < -0.5 ? 'dn' : 'flat';
+  const dTxt = v => v === null ? (th ? 'ใหม่' : 'new') : `${v > 0 ? '+' : ''}${v.toFixed(1)}%`;
+  const cell = (b, a, f = fmtN) => { const d = pct(a, b); return `<div class="v">${f(b)} → ${f(a)}</div><div class="dd ${cls(d)}">${dTxt(d)}</div>`; };
+
+  const why = (p, c) => {
+    if (!p.views && !c.views) return th ? 'ไม่มีไลฟ์ทั้งสองช่วง' : 'No live in either period';
+    if (!p.views) return th ? 'ช่วงก่อนไม่มีไลฟ์ เทียบไม่ได้' : 'No live in the earlier period';
+    if (!c.views) return th ? 'ช่วงล่าสุดไม่มีไลฟ์' : 'No live in the latest period';
+    const vR = c.views / p.views, iR = c.impressions / p.impressions;
+    const rR = (c.views / c.impressions) / (p.views / p.impressions), hR = c.hours / p.hours;
+    const dir = vR >= 1 ? (th ? 'วิวเพิ่ม' : 'Views up') : (th ? 'วิวลด' : 'Views down');
+    if (Math.abs(Math.log(vR)) < 0.03) return th ? 'วิวใกล้เคียงเดิม' : 'Views roughly flat';
+    // แยกว่าวิวเปลี่ยนเพราะการแสดงผล (reach) หรืออัตราเข้าดู — views = impressions × view rate
+    const lv = Math.log(vR), li = Math.log(iR), lr = Math.log(rR);
+    let txt;
+    if (Math.sign(li) === Math.sign(lr)) {
+      const shareI = Math.round(li / lv * 100);
+      txt = th ? `${dir}: มาจากการแสดงผล ~${shareI}% อัตราเข้าดู ~${100 - shareI}%`
+               : `${dir}: ~${shareI}% from reach, ~${100 - shareI}% from view rate`;
+    } else if (Math.abs(li) >= Math.abs(lr)) {
+      txt = th ? `${dir}: ตัวหลักคือการแสดงผล (อัตราเข้าดูสวนทางแต่น้อยกว่า)` : `${dir}: driven by reach (view rate moved the other way, less)`;
+    } else {
+      txt = th ? `${dir}: ตัวหลักคืออัตราเข้าดู (การแสดงผลสวนทางแต่น้อยกว่า)` : `${dir}: driven by view rate (reach moved the other way, less)`;
+    }
+    if (hR < 0.85 && vR < 1) txt += th ? ` · ชั่วโมงไลฟ์ลด ${((1 - hR) * 100).toFixed(0)}% ด้วย` : ` · live hours also down ${((1 - hR) * 100).toFixed(0)}%`;
+    if (hR > 1.15 && vR < 1) txt += th ? ' · ไลฟ์นานขึ้นแต่วิวลด' : ' · more airtime yet fewer views';
+    return txt;
+  };
+
+  const brands = Array.from(new Set([...Object.keys(cur), ...Object.keys(prev)]))
+    .filter(b => (cur[b]?.views || 0) + (prev[b]?.views || 0) > 0)
+    .sort((x, y) => (cur[y]?.impressions || 0) - (cur[x]?.impressions || 0));
+  const Z = { impressions: 0, views: 0, hours: 0 };
+  const rows = brands.map(b => {
+    const c = cur[b] || Z, p = prev[b] || Z, meta = (cur[b] || prev[b]).meta || {};
+    const rc = c.impressions ? c.views / c.impressions * 100 : 0, rp = p.impressions ? p.views / p.impressions * 100 : 0;
+    const pp = rc - rp;
+    const rateCell = (rp && rc)
+      ? `<div class="v">${rp.toFixed(2)}% → ${rc.toFixed(2)}%</div><div class="dd ${pp > 0.05 ? 'up' : pp < -0.05 ? 'dn' : 'flat'}">${pp > 0 ? '+' : ''}${pp.toFixed(2)} ${th ? 'จุด' : 'pp'}</div>`
+      : `<div class="v">${rp ? rp.toFixed(2) + '%' : '–'} → ${rc ? rc.toFixed(2) + '%' : '–'}</div>`;
+    return `<tr>
+      <td class="bn">${meta.emoji || ''} ${meta.label || b}</td>
+      <td>${cell(p.impressions, c.impressions)}</td>
+      <td>${cell(p.views, c.views)}</td>
+      <td>${rateCell}</td>
+      <td>${cell(p.hours, c.hours, v => v.toFixed(1))}</td>
+      <td class="why">${why(p, c)}</td>
+    </tr>`;
+  }).join('');
+
+  return `<div class="section-label">${th ? 'ทราฟฟิกรายแบรนด์ เทียบช่วงวันเดียวกัน' : 'Traffic by brand, same-period comparison'}</div>
+    <div class="traffic-panel">
+      <div class="traffic-head">
+        <div class="traffic-title">${th ? 'แต่ละแบรนด์ได้คนเห็นและคนเข้าดูต่างจากสัปดาห์ก่อนไหม?' : 'Did each brand get more or fewer impressions and viewers than last week?'}</div>
+        <div class="traffic-period">${th ? `เทียบ ${K} วันเท่ากัน: ${prevLbl} → ${curLbl}` : `Equal ${K}-day periods: ${prevLbl} → ${curLbl}`}</div>
+      </div>
+      <div class="btr-wrap"><table class="btr">
+        <thead><tr>
+          <th>${th ? 'แบรนด์' : 'Brand'}</th>
+          <th>${th ? 'การแสดงผล' : 'Impressions'}</th>
+          <th>${th ? 'คนเข้าดู' : 'Views'}</th>
+          <th>${th ? 'อัตราเข้าดู' : 'View rate'}</th>
+          <th>${th ? 'ชั่วโมงไลฟ์' : 'Live hours'}</th>
+          <th>${th ? 'วิวเปลี่ยนเพราะอะไร' : 'What moved views'}</th>
+        </tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div>
+      <div class="traffic-caveat">${th
+        ? `ไม่นับวันนี้เพราะไลฟ์ยังไม่จบ · ช่วงก่อนคือวันเดียวกันของสัปดาห์ก่อน (เลื่อน 7 วัน) วันในสัปดาห์จึงตรงกัน · อัตราเข้าดู = คนเข้าดู ÷ การแสดงผล · เรียงตามการแสดงผลช่วงล่าสุด`
+        : `Today excluded (lives still running) · earlier period is the same weekdays one week before · view rate = views ÷ impressions · sorted by latest impressions`}</div>
     </div>`;
 }
 
