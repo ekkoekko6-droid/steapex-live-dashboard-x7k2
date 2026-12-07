@@ -1506,7 +1506,7 @@ function brandTrafficTable(cur, prev, th, perDay, partial) {
   const pct = (a, b) => b > 0 ? (a - b) / b * 100 : null;
   const cls = v => v === null ? 'flat' : v > 0.5 ? 'up' : v < -0.5 ? 'dn' : 'flat';
   const dTxt = v => v === null ? (th ? 'ใหม่' : 'new') : `${v > 0 ? '+' : ''}${v.toFixed(1)}%`;
-  const cell = (b, a, f = fmtN) => { const d = pct(a, b); return `<div class="v">${f(b)} → ${f(a)}</div><div class="dd ${cls(d)}">${dTxt(d)}</div>`; };
+  const cell = (b, a, f = fmtN) => { if (!a && !b) return `<div class="v flat">–</div>`; const d = pct(a, b); return `<div class="v">${f(b)} → ${f(a)}</div><div class="dd ${cls(d)}">${dTxt(d)}</div>`; };
 
   const why = (p, c) => {
     if (!p.views && !c.views) return th ? 'ไม่มีไลฟ์ทั้งสองช่วง' : 'No live in either period';
