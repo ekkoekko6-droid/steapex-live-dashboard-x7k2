@@ -1495,6 +1495,10 @@ function trFromTotals(brands, pick, div = 1) {
 }
 function trDate(lbl) { const [d, m, y] = lbl.split('/').map(Number); return new Date(y, m - 1, d); }
 function trShort(lbl) { return lbl.slice(0, 5); }
+// ลำดับแบรนด์คงที่ (ตามลำดับในข้อมูลของบอท) ไม่สลับตามตัวเลข เพื่อเทียบข้ามวัน/สัปดาห์/เดือนได้ง่าย
+const TR_ORDER = Array.from(new Set([...Object.keys(WEEKLY.brands || {}), ...Object.keys(MONTHLY_CUR.brands || {}),
+  ...((DAILY.days || [])[0] ? Object.keys(DAILY.days[0].brands || {}) : [])]));
+function trOrder(b) { const i = TR_ORDER.indexOf(b); return i < 0 ? 999 : i; }
 function trIso(lbl) { const [d, m, y] = lbl.split('/'); return `${y}-${m}-${d}`; }
 
 function brandTrafficTable(cur, prev, th, perDay, partial) {
@@ -1538,8 +1542,7 @@ function brandTrafficTable(cur, prev, th, perDay, partial) {
   };
 
   const brands = Array.from(new Set([...Object.keys(cur), ...Object.keys(prev)]))
-    .filter(b => (cur[b]?.views || 0) + (prev[b]?.views || 0) > 0)
-    .sort((x, y) => (cur[y]?.impressions || 0) - (cur[x]?.impressions || 0));
+    .sort((x, y) => trOrder(x) - trOrder(y));   // แสดงทุกแบรนด์เสมอ แม้ไม่มีไลฟ์ แถวจะได้ไม่เลื่อน
   if (!brands.length) return `<div class="tr-empty">${th ? 'ไม่มีข้อมูลทราฟฟิกในช่วงนี้' : 'No traffic data for this period'}</div>`;
   const Z = { impressions: 0, views: 0, hours: 0, lives: 0 };
   const perHr = (o, k) => o.hours ? o[k] / o.hours : 0;
@@ -1617,8 +1620,8 @@ function renderTraffic(kind) {
   const th = LANG === 'th';
   const token = ++TR_TOKEN;
   const show = html => { if (token !== TR_TOKEN) return; wrap.hidden = !html; wrap.innerHTML = html || ''; trBind(kind); };
-  const baseCaveat = th ? 'อัตราเข้าดู = คนเข้าดู ÷ การแสดงผล · เรียงตามการแสดงผลของช่วงที่เลือก'
-                        : 'View rate = views ÷ impressions · sorted by impressions in the selected period';
+  const baseCaveat = th ? 'อัตราเข้าดู = คนเข้าดู ÷ การแสดงผล · ลำดับแบรนด์คงที่ทุกช่วง'
+                        : 'View rate = views ÷ impressions · brand order is fixed across periods';
   const wd = d => d.toLocaleDateString(th ? 'th-TH' : 'en-GB', { weekday: 'short' });
 
   if (kind === 'daily') {
