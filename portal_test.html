@@ -99,6 +99,17 @@ body.locked #gate{display:grid}
 #gate h2{margin:0 0 6px;font-size:20px}
 #gate .go{display:inline-block;margin-top:18px;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px 22px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
 #gate .err{color:var(--bad);font-size:13px;margin-top:12px;min-height:1em}
+#pwForm{margin-top:16px;text-align:left}
+#pwForm label{display:block;font-size:13px;margin:10px 0 4px;color:var(--muted)}
+#pwForm input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font:inherit}
+#pwForm .go{width:100%;margin-top:16px}
+#gate .or{margin:16px 0 0;font-size:12px;color:var(--muted)}
+#gate a.go.fs{background:#fff;color:var(--ink);border:1px solid var(--line);width:100%;margin-top:10px}
+.mini{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:3px 8px;font:inherit;font-size:12px;cursor:pointer;margin-left:4px}
+.mini:hover{border-color:var(--accent);color:var(--accent)}
+.pill.off{background:#fdeaea;color:var(--bad)}
+tr.dis td{color:#aaa}
+.pwbox{font-family:ui-monospace,Consolas,monospace;font-size:18px;letter-spacing:1px;background:var(--accent-soft);padding:10px 12px;border-radius:8px;margin-top:8px;user-select:all}
 .who{display:flex;align-items:center;gap:8px;width:100%;margin-bottom:4px;color:var(--side-ink);font-size:13px}
 .who img,.av{width:26px;height:26px;border-radius:50%;object-fit:cover;background:#33333a;flex:none}
 .who .r{font-size:11px;color:var(--side-muted)}
@@ -124,8 +135,15 @@ select.role{padding:4px 6px;border:1px solid var(--line);border-radius:6px;font:
 <div id="gate"><div class="box">
   <div class="logo">LS</div><h2>LS Team</h2>
   <div class="muted" id="gateMsg">กำลังตรวจสอบการเข้าสู่ระบบ…</div>
-  <a class="go" id="loginBtn" style="display:none">เข้าสู่ระบบด้วย Feishu</a>
+  <form id="pwForm" style="display:none" onsubmit="pwLogin(event)">
+    <label>ชื่อผู้ใช้</label><input id="lgUser" autocomplete="username" autocapitalize="none" spellcheck="false">
+    <label>รหัสผ่าน</label><input id="lgPass" type="password" autocomplete="current-password">
+    <button class="go" id="lgBtn">เข้าสู่ระบบ</button>
+  </form>
+  <!-- ปุ่ม Feishu โชว์เฉพาะเมื่อหลังบ้านตั้งค่าแอปแล้ว (health.feishu_configured) -->
+  <div id="fsWrap" style="display:none"><div class="or">หรือ</div><a class="go fs" id="loginBtn">เข้าสู่ระบบด้วย Feishu</a></div>
   <div class="err" id="gateErr"></div>
+  <div class="muted" style="font-size:12px;margin-top:10px">ยังไม่มีบัญชี / ลืมรหัส → ติดต่อแอดมิน</div>
 </div></div>
 
 <aside id="side">
@@ -133,7 +151,7 @@ select.role{padding:4px 6px;border:1px solid var(--line);border-radius:6px;font:
   <nav id="nav"></nav>
   <div class="side-foot">
     <div class="who" id="who"></div>
-    <button class="can-edit" onclick="openAdd()">+ เพิ่มเมนู</button><button class="can-edit" id="editBtn" onclick="toggleEdit()">แก้ไขเมนู</button><button id="resetBtn" onclick="resetMenu()">คืนค่าเริ่มต้น</button><button onclick="logout()">ออกจากระบบ</button>
+    <button class="can-edit" onclick="openAdd()">+ เพิ่มเมนู</button><button class="can-edit" id="editBtn" onclick="toggleEdit()">แก้ไขเมนู</button><button id="resetBtn" onclick="resetMenu()">คืนค่าเริ่มต้น</button><button id="chPwBtn" style="display:none" onclick="openChPw()">เปลี่ยนรหัส</button><button onclick="logout()">ออกจากระบบ</button>
     <div class="edit-hint">กด แก้ หรือ ลบ ข้างชื่อเมนู · ทุกคนในทีมเห็นทันที · กดปุ่มแก้ไขเมนูอีกครั้งเพื่อเสร็จ</div>
   </div>
 </aside>
@@ -157,6 +175,37 @@ select.role{padding:4px 6px;border:1px solid var(--line);border-radius:6px;font:
   <label>กลุ่ม (เลือกจากรายการ หรือพิมพ์ชื่อกลุ่มใหม่)</label><input id="aGrp" list="grpList"><datalist id="grpList"></datalist>
   <label>วิธีเปิด</label><select id="aMode"><option value="iframe">ฝังในหน้านี้</option><option value="tab">เปิดแท็บใหม่ (เว็บที่ไม่ให้ฝัง)</option><option value="soon">ยังไม่มีระบบ (ไม่ต้องใส่ลิงก์)</option></select>
   <div class="row"><button class="btn" onclick="addDlg.close()">ยกเลิก</button><button class="btn" id="dlgSave" style="background:var(--accent);color:#fff;border-color:var(--accent)" onclick="saveAdd()">เพิ่ม</button></div>
+</dialog>
+
+<dialog id="accDlg">
+  <b>สร้างบัญชีใหม่</b>
+  <label>ชื่อผู้ใช้ (ภาษาอังกฤษตัวเล็ก/ตัวเลข ใช้ตอนล็อกอิน)</label><input id="cUser" placeholder="เช่น mint" autocapitalize="none" spellcheck="false">
+  <label>ชื่อที่แสดง</label><input id="cName" placeholder="เช่น มิ้นท์">
+  <label>สิทธิ์</label><select id="cRole"><option value="view">ดูอย่างเดียว</option><option value="edit">แก้ไขเมนู</option><option value="admin">แอดมิน</option></select>
+  <label>รหัสเริ่มต้น (อย่างน้อย 8 ตัว)</label><div style="display:flex;gap:6px"><input id="cPass" autocomplete="new-password"><button class="btn" type="button" onclick="$('#cPass').value=genPw()">สุ่ม</button></div>
+  <div class="row"><button class="btn" onclick="accDlg.close()">ยกเลิก</button><button class="btn" id="cSave" style="background:var(--accent);color:#fff;border-color:var(--accent)" onclick="saveAcc()">สร้าง</button></div>
+</dialog>
+
+<dialog id="rstDlg">
+  <b id="rstTitle">ตั้งรหัสใหม่</b>
+  <div class="muted" style="font-size:12px;margin-top:4px">เครื่องที่ล็อกอินค้างไว้ของคนนี้จะต้องล็อกอินใหม่</div>
+  <label>รหัสใหม่ (อย่างน้อย 8 ตัว)</label><div style="display:flex;gap:6px"><input id="rPass" autocomplete="new-password"><button class="btn" type="button" onclick="$('#rPass').value=genPw()">สุ่ม</button></div>
+  <div class="row"><button class="btn" onclick="rstDlg.close()">ยกเลิก</button><button class="btn" id="rSave" style="background:var(--accent);color:#fff;border-color:var(--accent)" onclick="saveRst()">บันทึก</button></div>
+</dialog>
+
+<dialog id="pwShowDlg">
+  <b>ส่งข้อมูลนี้ให้เจ้าของบัญชี</b>
+  <div class="muted" style="font-size:12px;margin-top:4px">รหัสจะไม่แสดงอีก ระบบไม่ได้เก็บรหัสจริงไว้ · แนะนำให้เขาเปลี่ยนรหัสเองหลังเข้าครั้งแรก (ปุ่ม "เปลี่ยนรหัส" มุมซ้ายล่าง)</div>
+  <div class="pwbox" id="pwShow"></div>
+  <div class="row"><button class="btn" onclick="navigator.clipboard?.writeText($('#pwShow').innerText)">คัดลอก</button><button class="btn" style="background:var(--accent);color:#fff;border-color:var(--accent)" onclick="pwShowDlg.close()">เสร็จ</button></div>
+</dialog>
+
+<dialog id="chPwDlg">
+  <b>เปลี่ยนรหัสผ่าน</b>
+  <label>รหัสเดิม</label><input id="oPass" type="password" autocomplete="current-password">
+  <label>รหัสใหม่ (อย่างน้อย 8 ตัว)</label><input id="nPass" type="password" autocomplete="new-password">
+  <label>พิมพ์รหัสใหม่อีกครั้ง</label><input id="nPass2" type="password" autocomplete="new-password">
+  <div class="row"><button class="btn" onclick="chPwDlg.close()">ยกเลิก</button><button class="btn" id="chSave" style="background:var(--accent);color:#fff;border-color:var(--accent)" onclick="saveChPw()">เปลี่ยนรหัส</button></div>
 </dialog>
 
 <script>
@@ -194,11 +243,29 @@ function lock(msg, err){
   document.body.classList.add("locked");
   clearInterval(hbTimer); clearInterval(apiTimer); clearInterval(admTimer);
   token = ""; localStorage.removeItem(TKEY);
-  $("#gateMsg").textContent = msg || "ต้องเข้าสู่ระบบด้วยบัญชี Feishu ของบริษัทก่อนใช้งาน";
+  $("#gateMsg").textContent = msg || "เข้าสู่ระบบก่อนใช้งาน";
   $("#gateErr").textContent = err || "";
+  $("#pwForm").style.display = "";
+  $("#lgPass").value = "";
   const back = location.href.split("#")[0];
   $("#loginBtn").href = PAPI + "/auth/login?return=" + encodeURIComponent(back);
-  $("#loginBtn").style.display = "";
+  // เจ้าของพักเรื่องแอป Feishu ไว้ก่อน (07/12) — ปุ่ม Feishu โผล่เองเมื่อหลังบ้านตั้งค่าแอปแล้ว
+  fetch(PAPI + "/health", {cache:"no-store"}).then(r => r.json())
+    .then(j => { $("#fsWrap").style.display = j.feishu_configured ? "" : "none"; }).catch(() => {});
+}
+
+async function pwLogin(ev){
+  ev.preventDefault();
+  const username = $("#lgUser").value.trim().toLowerCase(), password = $("#lgPass").value;
+  if (!username || !password) { $("#gateErr").textContent = "ใส่ชื่อผู้ใช้และรหัสผ่าน"; return; }
+  $("#lgBtn").disabled = true; $("#gateErr").textContent = "";
+  try {
+    const r = await fetch(PAPI + "/auth/password", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({username, password})});
+    const j = await r.json();
+    if (!j.ok) { $("#gateErr").textContent = j.msg || "เข้าสู่ระบบไม่สำเร็จ"; $("#lgPass").value = ""; }
+    else { token = j.token; localStorage.setItem(TKEY, token); $("#lgPass").value = ""; await boot(); }
+  } catch(e) { $("#gateErr").textContent = "ติดต่อเซิร์ฟเวอร์ไม่ได้ ลองใหม่อีกครั้ง"; }
+  $("#lgBtn").disabled = false;
 }
 
 async function boot(){
@@ -214,7 +281,7 @@ async function boot(){
     } catch(e) { return lock(null, "ติดต่อเซิร์ฟเวอร์ไม่ได้ ลองใหม่อีกครั้ง"); }
   } else if (hp.get("plogin_err")) {
     history.replaceState(null, "", location.pathname + location.search);
-    const m = {denied:"ยังไม่ได้กดยินยอมในหน้า Feishu", tenant:"บัญชีนี้ไม่ใช่บัญชีของบริษัท", feishu:"Feishu ตอบกลับผิดพลาด ลองใหม่ หรือแจ้งหัวหน้า"};
+    const m = {denied:"ยังไม่ได้กดยินยอมในหน้า Feishu", tenant:"บัญชีนี้ไม่ใช่บัญชีของบริษัท", feishu:"Feishu ตอบกลับผิดพลาด ลองใหม่ หรือแจ้งหัวหน้า", disabled:"บัญชีนี้ถูกปิดใช้งาน ติดต่อแอดมิน"};
     return lock(null, m[hp.get("plogin_err")] || "เข้าสู่ระบบไม่สำเร็จ");
   }
   if (!token) return lock();
@@ -228,13 +295,14 @@ async function boot(){
   document.body.classList.remove("locked");
   applyRole();
   go(location.hash.slice(1) || "home", false);
-  heartbeat(); hbTimer = setInterval(heartbeat, 60000);
+  clearInterval(hbTimer); heartbeat(); hbTimer = setInterval(heartbeat, 60000);
 }
 
 function applyRole(){
   document.body.classList.remove("r-view", "r-edit", "r-admin");
   document.body.classList.add("r-" + me.role);
   if (me.role === "view") document.body.classList.remove("editing");
+  $("#chPwBtn").style.display = me.has_password ? "" : "none";
   $("#who").innerHTML = (me.avatar ? `<img src="${esc(me.avatar)}" alt="" referrerpolicy="no-referrer">` : `<span class="av"></span>`)
     + `<div style="min-width:0"><div class="nm">${esc(me.name)}</div><div class="r">${ROLE_TH[me.role]}</div></div>`;
 }
@@ -337,7 +405,8 @@ const ago = t => { if (!t) return "–"; const s = Date.now() / 1000 - t;
     : new Date(t * 1000).toLocaleString("th-TH", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}); };
 const when = t => t ? new Date(t * 1000).toLocaleString("th-TH", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}) : "–";
 const avatar = u => u.avatar ? `<img class="av" src="${esc(u.avatar)}" alt="" referrerpolicy="no-referrer">` : `<span class="av"></span>`;
-const ACT_TH = {menu_add:"เพิ่มเมนู", menu_edit:"แก้เมนู", menu_delete:"ลบเมนู", menu_reset:"คืนเมนูเป็นค่าเริ่มต้น", role:"เปลี่ยนสิทธิ์", first_login:"เข้าครั้งแรก"};
+const ACT_TH = {menu_add:"เพิ่มเมนู", menu_edit:"แก้เมนู", menu_delete:"ลบเมนู", menu_reset:"คืนเมนูเป็นค่าเริ่มต้น", role:"เปลี่ยนสิทธิ์", first_login:"เข้าครั้งแรก",
+  account_create:"สร้างบัญชี", password_reset:"รีเซ็ตรหัส", password_change:"เปลี่ยนรหัสตัวเอง", account_disable:"ปิดบัญชี", account_enable:"เปิดบัญชี"};
 function auditText(a){
   const d = a.detail || {};
   if (a.action === "menu_add") return `“${esc(d.after?.name)}”`;
@@ -349,6 +418,8 @@ function auditText(a){
   }
   if (a.action === "role") return `${esc(d.name)}: ${ROLE_TH[d.before] || d.before} → ${ROLE_TH[d.after] || d.after}`;
   if (a.action === "first_login") return ROLE_TH[d.role] || "";
+  if (a.action === "account_create") return `${esc(d.name)} (${esc(d.username)}) · ${ROLE_TH[d.role] || ""}`;
+  if (["password_reset", "account_disable", "account_enable"].includes(a.action)) return `${esc(d.name)}${d.username ? " (" + esc(d.username) + ")" : ""}`;
   if (a.action === "menu_reset") return `(มีเมนูก่อนคืนค่า ${(d.before || []).length} รายการ)`;
   return "";
 }
@@ -366,13 +437,15 @@ async function loadAdmin(){
     ${on.length ? `<div class="tblwrap"><table><tr><th class="l">ชื่อ</th><th class="l">กำลังเปิด</th><th class="l">สถานะ</th><th>ล่าสุด</th></tr>
       ${on.map(x => `<tr><td class="l"><span class="uname">${avatar(x)}${esc(x.name)}</span></td><td class="l">${esc(x.cur_menu_name || "–")}</td><td class="l">${x.visible ? '<span class="pill on">กำลังดู</span>' : '<span class="pill">เปิดทิ้งไว้</span>'}</td><td>${ago(x.last_seen)}</td></tr>`).join("")}
     </table></div>` : `<div class="note">ตอนนี้ไม่มีใครเปิด Portal อยู่ (นอกจากคุณ)</div>`}
-    <div class="sec">ทุกคนที่เคยเข้า <span class="tag">${u.users.length} คน</span></div>
-    <div class="tblwrap"><table><tr><th class="l">ชื่อ</th><th class="l">สิทธิ์</th><th>เข้าล่าสุด</th><th class="l">เมนูล่าสุด</th><th>เข้าครั้งแรก</th></tr>
-      ${u.users.map(x => `<tr><td class="l"><span class="uname">${avatar(x)}${esc(x.name)}${x.online ? ' <span class="pill on">ออนไลน์</span>' : ""}</span></td>
+    <div class="sec">บัญชีทั้งหมด <span class="tag">${u.users.length} คน</span><button class="mini" onclick="openAcc()">+ สร้างบัญชี</button></div>
+    <div class="tblwrap"><table><tr><th class="l">ชื่อ</th><th class="l">ชื่อผู้ใช้</th><th class="l">สิทธิ์</th><th>เข้าล่าสุด</th><th class="l">เมนูล่าสุด</th><th class="l">จัดการ</th></tr>
+      ${u.users.map(x => `<tr class="${x.disabled ? "dis" : ""}"><td class="l"><span class="uname">${avatar(x)}${esc(x.name)}${x.online ? ' <span class="pill on">ออนไลน์</span>' : ""}${x.disabled ? ' <span class="pill off">ปิดใช้งาน</span>' : ""}</span></td>
+        <td class="l">${x.username ? esc(x.username) : '<span class="muted">Feishu</span>'}</td>
         <td class="l"><select class="role" onchange="setRole('${esc(x.open_id)}', this)" ${x.fixed_admin ? "disabled title='กำหนดในตั้งค่าเซิร์ฟเวอร์'" : ""}>${["view", "edit", "admin"].map(r => `<option value="${r}"${r === x.role ? " selected" : ""}>${ROLE_TH[r]}</option>`).join("")}</select></td>
-        <td>${ago(x.last_seen)}</td><td class="l">${esc(x.cur_menu_name || "–")}</td><td>${when(x.first_login)}</td></tr>`).join("")}
+        <td>${x.last_login ? ago(x.last_seen) : "ยังไม่เคยเข้า"}</td><td class="l">${esc(x.cur_menu_name || "–")}</td>
+        <td class="l" style="white-space:nowrap">${x.username ? `<button class="mini" onclick="openRst('${esc(x.open_id)}', this)">รีเซ็ตรหัส</button>` : ""}${x.open_id === me.open_id ? "" : `<button class="mini" onclick="setDisabled('${esc(x.open_id)}', ${!x.disabled}, this)">${x.disabled ? "เปิดใช้" : "ปิดใช้"}</button>`}</td></tr>`).join("")}
     </table></div>
-    <div class="muted" style="font-size:12px;margin-top:6px">ดูอย่างเดียว = เปิดเมนูได้อย่างเดียว · แก้ไขเมนู = เพิ่ม/แก้/ลบเมนูได้ · แอดมิน = ให้/ถอนสิทธิ์ + คืนเมนูเริ่มต้น · คนเข้าครั้งแรกได้ "ดูอย่างเดียว"</div>
+    <div class="muted" style="font-size:12px;margin-top:6px">ดูอย่างเดียว = เปิดเมนูได้อย่างเดียว · แก้ไขเมนู = เพิ่ม/แก้/ลบเมนูได้ · แอดมิน = สร้างบัญชี / ให้-ถอนสิทธิ์ / รีเซ็ตรหัส / ปิดบัญชี + คืนเมนูเริ่มต้น · ปิดใช้ = คนนั้นถูกเตะออกทันทีและเข้าไม่ได้จนกว่าจะเปิด</div>
     <div class="sec">ประวัติการแก้ (100 รายการล่าสุด)</div>
     ${a.items.length ? `<div class="tblwrap"><table><tr><th class="l">เมื่อ</th><th class="l">ใคร</th><th class="l">ทำอะไร</th><th class="l">รายละเอียด</th></tr>
       ${a.items.map(x => `<tr><td class="l">${when(x.ts)}</td><td class="l">${esc(x.name)}</td><td class="l">${ACT_TH[x.action] || esc(x.action)}</td><td class="l">${auditText(x)}</td></tr>`).join("")}
@@ -386,6 +459,62 @@ async function setRole(oid, sel){
   catch(e) { if (e.message !== "login") alert(e.message); }
   if (oid === me.open_id) { const j = await papi("/me"); me = j.user; applyRole(); if (me.role !== "admin") return go("home"); renderNav(); }
   loadAdmin();
+}
+
+/* ---- บัญชีรหัสผ่าน: สร้าง / รีเซ็ต / ปิด / เปลี่ยนรหัสตัวเอง ---- */
+// สุ่มรหัส 12 ตัว ไม่มี 0/O/o/1/l/I ที่อ่านแล้วสับสน (ชุดเดียวกับหลังบ้าน)
+function genPw(n = 12){
+  const A = "ABCDEFGHJKMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
+  for (;;) {
+    const r = crypto.getRandomValues(new Uint32Array(n));
+    const pw = Array.from(r, v => A[v % A.length]).join("");
+    if (/[A-Z]/.test(pw) && /[a-z]/.test(pw) && /[0-9]/.test(pw)) return pw;
+  }
+}
+function showPw(username, pw){
+  $("#pwShow").innerText = `ลิงก์: ${location.href.split("#")[0]}\nชื่อผู้ใช้: ${username}\nรหัสผ่าน: ${pw}`;
+  pwShowDlg.showModal();
+}
+function openAcc(){ ["#cUser", "#cName"].forEach(s => $(s).value = ""); $("#cRole").value = "view"; $("#cPass").value = genPw(); accDlg.showModal(); }
+async function saveAcc(){
+  const b = {username:$("#cUser").value.trim().toLowerCase(), name:$("#cName").value.trim(), role:$("#cRole").value, password:$("#cPass").value};
+  if (!/^[a-z0-9._-]{3,32}$/.test(b.username)) return alert("ชื่อผู้ใช้ใช้ได้แค่ a-z 0-9 . _ - ยาว 3-32 ตัว");
+  if (!b.name) return alert("ใส่ชื่อที่แสดง");
+  if (b.password.length < 8) return alert("รหัสต้องมีอย่างน้อย 8 ตัว");
+  $("#cSave").disabled = true;
+  try { await papi("/admin/accounts", {method:"POST", body:JSON.stringify(b)}); accDlg.close(); showPw(b.username, b.password); loadAdmin(); }
+  catch(e) { if (e.message !== "login") alert("สร้างไม่สำเร็จ: " + e.message); }
+  $("#cSave").disabled = false;
+}
+let rstId = null, rstUser = "";
+function openRst(oid, btn){
+  rstId = oid; rstUser = btn.closest("tr").children[1].textContent.trim();
+  $("#rstTitle").textContent = "ตั้งรหัสใหม่ให้ " + btn.closest("tr").querySelector(".uname").textContent.trim();
+  $("#rPass").value = genPw(); rstDlg.showModal();
+}
+async function saveRst(){
+  const pw = $("#rPass").value; if (pw.length < 8) return alert("รหัสต้องมีอย่างน้อย 8 ตัว");
+  $("#rSave").disabled = true;
+  try { await papi(`/admin/users/${encodeURIComponent(rstId)}/password`, {method:"POST", body:JSON.stringify({password:pw})}); rstDlg.close(); showPw(rstUser, pw); loadAdmin(); }
+  catch(e) { if (e.message !== "login") alert("ไม่สำเร็จ: " + e.message); }
+  $("#rSave").disabled = false;
+}
+async function setDisabled(oid, dis, btn){
+  const name = btn.closest("tr").querySelector(".uname").textContent.trim();
+  if (!confirm(dis ? `ปิดใช้บัญชี ${name}? เขาจะถูกออกจากระบบทันที` : `เปิดใช้บัญชี ${name} อีกครั้ง?`)) return;
+  try { await papi(`/admin/users/${encodeURIComponent(oid)}/disable`, {method:"POST", body:JSON.stringify({disabled:dis})}); }
+  catch(e) { if (e.message !== "login") alert(e.message); }
+  loadAdmin();
+}
+function openChPw(){ ["#oPass", "#nPass", "#nPass2"].forEach(s => $(s).value = ""); chPwDlg.showModal(); }
+async function saveChPw(){
+  const o = $("#oPass").value, n = $("#nPass").value;
+  if (n.length < 8) return alert("รหัสใหม่ต้องมีอย่างน้อย 8 ตัว");
+  if (n !== $("#nPass2").value) return alert("รหัสใหม่ 2 ช่องไม่ตรงกัน");
+  $("#chSave").disabled = true;
+  try { await papi("/auth/change-password", {method:"POST", body:JSON.stringify({old:o, new:n})}); chPwDlg.close(); alert("เปลี่ยนรหัสแล้ว เครื่องอื่นที่ล็อกอินค้างไว้จะต้องล็อกอินใหม่"); }
+  catch(e) { if (e.message !== "login") alert(e.message); }
+  $("#chSave").disabled = false;
 }
 
 /* ---- เพิ่ม / แก้ / ลบ เมนู (บันทึกที่เซิร์ฟเวอร์ ทุกคนเห็น) ---- */
