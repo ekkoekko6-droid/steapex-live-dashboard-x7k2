@@ -279,8 +279,7 @@
   .bul .bl { color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .bul .bt { position: relative; height: 7px; border-radius: 4px; background: var(--border); }
   .bul .bf { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
-  .bul .bf.good { background: var(--good); }
-  .bul .bf.warn { background: var(--bad); }
+  .bul .bf { background: var(--accent); min-width: 0; }
   .bul .bg { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--text); box-shadow: 0 0 0 2px var(--surface); }
   .bul .bv { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .bul .bi { display: inline-block; width: 14px; height: 14px; line-height: 14px; border-radius: 50%; font-size: 9px; font-weight: 900; text-align: center; margin-right: 4px; vertical-align: 1px; color: var(--surface); }
@@ -1161,7 +1160,16 @@ function saveHidden() {
 function setBrandGrid(html, isPeriod) {
   if (isPeriod !== false) PERIOD_CARDS_HTML = html;
   document.getElementById('brandGrid').innerHTML = html;
+  scaleCardBars();
   applyBrandFilter();
+}
+
+// ความยาวแถบในการ์ด = ค่า ÷ ค่าสูงสุดของตัวชี้วัดนั้นในทุกการ์ดที่แสดงอยู่
+function scaleCardBars() {
+  const bars = [...document.querySelectorAll('#brandGrid .bf[data-k]')];
+  const max = {};
+  bars.forEach(b => { max[b.dataset.k] = Math.max(max[b.dataset.k] || 0, +b.dataset.v || 0); });
+  bars.forEach(b => { const mx = max[b.dataset.k]; b.style.width = (mx ? (+b.dataset.v / mx * 100) : 0).toFixed(1) + '%'; });
 }
 
 function applyBrandFilter() {
@@ -2522,26 +2530,23 @@ function cardHtml(brand, d, rail, metrics, chip, subLine) {
   ];
   if (m('ad_spend') > 0) tiles.push(tile('m_adspend', fmtMoney(m('ad_spend'))), tile('m_roas', m('roas').toFixed(2) + 'x'));
 
-  // [key, labelKey, เป้า, formatter] — เรียงตามเส้นทางลูกค้า: เห็น → เข้าดู → คลิก → ซื้อ แล้วตามด้วยคุณภาพ
-  const aovT = brand === 'STEAPEX' ? 660 : 500;
+  // [key, labelKey, formatter] — เรียงตามเส้นทางลูกค้า: เห็น → เข้าดู → คลิก → ซื้อ แล้วตามด้วยคุณภาพ
+  // ความยาวแถบตั้งทีหลังใน scaleCardBars(): เทียบกับแบรนด์ที่ค่าสูงสุดในหน้า (ตัวเดียวกัน = สเกลเดียวกัน)
   const pf = v => v.toFixed(2) + '%';
   const bullets = [
-    ['tap_through_rate', 'm_tap', 5, pf],
-    ['live_ctr', 'm_livectr', 50, pf],
-    ['ctr', 'm_ctr', 6, pf],
-    ['ctor', 'm_ctor', 2, pf],
-    ['aov', 'm_aov', aovT, fmtMoney],
-    ['follow_rate', 'm_follow', 0.6, pf],
-    ['avg_view_duration', 'm_avgdur', 40, fmtDur],
-  ].map(([k, lk, tgt, f]) => {
-    const v = m(k), ok = v >= tgt;
-    const max = Math.max(tgt * 2, v * 1.05);
-    const w = Math.min(100, v / max * 100), tp = tgt / max * 100;
-    const tip = `${t(lk)} ${f(v)} · ${th ? 'เป้า' : 'target'} ≥ ${f(tgt)} · ${ok ? (th ? 'ผ่านเป้า' : 'on target') : (th ? 'ต่ำกว่าเป้า' : 'below target')}`;
-    return `<div class="bul" title="${tip}">
+    ['tap_through_rate', 'm_tap', pf],
+    ['live_ctr', 'm_livectr', pf],
+    ['ctr', 'm_ctr', pf],
+    ['ctor', 'm_ctor', pf],
+    ['aov', 'm_aov', fmtMoney],
+    ['follow_rate', 'm_follow', pf],
+    ['avg_view_duration', 'm_avgdur', fmtDur],
+  ].map(([k, lk, f]) => {
+    const v = m(k);
+    return `<div class="bul" title="${t(lk)} ${f(v)}">
       <div class="bl">${t(lk)}</div>
-      <div class="bt"><span class="bf ${ok ? 'good' : 'warn'}" style="width:${w.toFixed(1)}%"></span><span class="bg" style="left:${tp.toFixed(1)}%"></span></div>
-      <div class="bv"><span class="bi ${ok ? 'good' : 'warn'}" aria-label="${ok ? 'ok' : 'below'}">${ok ? '✓' : '!'}</span>${f(v)}</div>
+      <div class="bt"><span class="bf" data-k="${k}" data-v="${v}"></span></div>
+      <div class="bv">${f(v)}</div>
     </div>`;
   }).join('');
 
@@ -2553,7 +2558,7 @@ function cardHtml(brand, d, rail, metrics, chip, subLine) {
     <div class="card-sub">${subLine}</div>
     <div class="hero"><span class="num">${fmtMoney(metrics.gmv)}</span>${chip}</div>
     <div class="ktiles">${tiles.join('')}</div>
-    <div class="csec">${th ? 'เทียบเป้า' : 'Vs target'} <span class="csec-n">${th ? 'แถบ = ค่าจริง · ขีด = เป้า' : 'bar = actual · tick = target'}</span></div>
+    <div class="csec">${th ? 'ตัวชี้วัด' : 'Metrics'} <span class="csec-n">${th ? 'แถบเต็ม = แบรนด์ที่สูงสุดในหน้านี้' : 'full bar = highest brand on this page'}</span></div>
     <div class="buls">${bullets}</div>
     <div class="csec">${th ? 'การมีส่วนร่วม' : 'Engagement'}</div>
     <div class="engs">${eng}</div>
