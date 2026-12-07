@@ -525,7 +525,7 @@
     padding: 6px 10px; font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer; }
   .tr-pick select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .tr-empty { font-size: 12.5px; color: var(--text-muted); padding: 10px 0; }
-  .btr { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; min-width: 760px; }
+  .btr { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; min-width: 1000px; }
   .btr th { text-align: right; font-size: 10.5px; font-weight: 700; color: var(--text-muted); padding: 6px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
   .btr th:first-child, .btr td:first-child { text-align: left; }
   .btr th:last-child, .btr td:last-child { text-align: left; }
@@ -1479,8 +1479,8 @@ let TR_TOKEN = 0;
 function trSum(dayList) {
   const out = {};
   dayList.forEach(day => Object.entries(day.brands || {}).forEach(([b, v]) => {
-    const o = out[b] || (out[b] = { impressions: 0, views: 0, hours: 0, meta: v.meta });
-    o.impressions += v.impressions || 0; o.views += v.views || 0; o.hours += v.live_hours || 0;
+    const o = out[b] || (out[b] = { impressions: 0, views: 0, hours: 0, lives: 0, meta: v.meta });
+    o.impressions += v.impressions || 0; o.views += v.views || 0; o.hours += v.live_hours || 0; o.lives += v.live_count || 0;
   }));
   return out;
 }
@@ -1488,7 +1488,7 @@ function trFromTotals(brands, pick, div = 1) {
   const out = {};
   Object.entries(brands || {}).forEach(([b, v]) => {
     const x = pick(v) || {};
-    out[b] = { impressions: (x.impressions || 0) / div, views: (x.views || 0) / div, hours: (x.live_hours || 0) / div, meta: v.meta };
+    out[b] = { impressions: (x.impressions || 0) / div, views: (x.views || 0) / div, hours: (x.live_hours || 0) / div, lives: x.live_count || 0, meta: v.meta };
   });
   return out;
 }
@@ -1510,7 +1510,9 @@ function brandTrafficTable(cur, prev, th, perDay, partial) {
       const d = (c.views / c.impressions - p.views / p.impressions) * 100;
       const r = Math.abs(d) < 0.05 ? (th ? 'อัตราเข้าดูใกล้เคียงเดิม' : 'view rate about the same')
               : d > 0 ? (th ? 'อัตราเข้าดูดีขึ้น' : 'view rate better') : (th ? 'อัตราเข้าดูแย่ลง' : 'view rate worse');
-      return th ? `ยังไม่จบเดือน ยอดรวมยังเทียบไม่ได้ · ${r}` : `Month in progress, totals not comparable yet · ${r}`;
+      const vh = (c.hours && p.hours) ? ((c.views / c.hours) / (p.views / p.hours) - 1) * 100 : null;
+      const h = vh === null ? '' : th ? ` · คนเข้าดูต่อชั่วโมงไลฟ์ ${vh > 0 ? '+' : ''}${vh.toFixed(0)}%` : ` · views per live hour ${vh > 0 ? '+' : ''}${vh.toFixed(0)}%`;
+      return th ? `ยังไม่จบเดือน ยอดรวมยังเทียบไม่ได้ · ${r}${h}` : `Month in progress, totals not comparable yet · ${r}${h}`;
     }
     const vR = c.views / p.views, iR = c.impressions / p.impressions;
     const rR = (c.views / c.impressions) / (p.views / p.impressions), hR = p.hours ? c.hours / p.hours : 1;
@@ -1537,7 +1539,8 @@ function brandTrafficTable(cur, prev, th, perDay, partial) {
     .filter(b => (cur[b]?.views || 0) + (prev[b]?.views || 0) > 0)
     .sort((x, y) => (cur[y]?.impressions || 0) - (cur[x]?.impressions || 0));
   if (!brands.length) return `<div class="tr-empty">${th ? 'ไม่มีข้อมูลทราฟฟิกในช่วงนี้' : 'No traffic data for this period'}</div>`;
-  const Z = { impressions: 0, views: 0, hours: 0 };
+  const Z = { impressions: 0, views: 0, hours: 0, lives: 0 };
+  const perHr = (o, k) => o.hours ? o[k] / o.hours : 0;
   const rows = brands.map(b => {
     const c = cur[b] || Z, p = prev[b] || Z, meta = (cur[b] || prev[b]).meta || {};
     const rc = c.impressions ? c.views / c.impressions * 100 : 0, rp = p.impressions ? p.views / p.impressions * 100 : 0;
@@ -1550,7 +1553,9 @@ function brandTrafficTable(cur, prev, th, perDay, partial) {
       <td>${cell(p.impressions, c.impressions)}</td>
       <td>${cell(p.views, c.views)}</td>
       <td>${rateCell}</td>
-      <td>${cell(p.hours, c.hours, v => v.toFixed(1))}</td>
+      <td>${cell(p.hours, c.hours, v => v.toFixed(1))}<div class="dd flat">${p.lives} → ${c.lives} ${th ? 'รอบ' : 'lives'}</div></td>
+      <td>${cell(perHr(p, 'impressions'), perHr(c, 'impressions'))}</td>
+      <td>${cell(perHr(p, 'views'), perHr(c, 'views'))}</td>
       <td class="why">${why(p, c)}</td>
     </tr>`;
   }).join('');
@@ -1562,6 +1567,8 @@ function brandTrafficTable(cur, prev, th, perDay, partial) {
         <th>${th ? 'คนเข้าดู' : 'Views'}${u}</th>
         <th>${th ? 'อัตราเข้าดู' : 'View rate'}</th>
         <th>${th ? 'ชั่วโมงไลฟ์' : 'Live hours'}${u}</th>
+        <th title="${th ? 'การแสดงผล ÷ ชั่วโมงไลฟ์' : 'Impressions ÷ live hours'}">${th ? 'การแสดงผล /ชม.ไลฟ์' : 'Impr. /live hr'}</th>
+        <th title="${th ? 'คนเข้าดู ÷ ชั่วโมงไลฟ์' : 'Views ÷ live hours'}">${th ? 'คนเข้าดู /ชม.ไลฟ์' : 'Views /live hr'}</th>
         <th>${th ? 'วิวเปลี่ยนเพราะอะไร' : 'What moved views'}</th>
       </tr></thead>
       <tbody>${rows}</tbody>
@@ -1667,8 +1674,8 @@ function renderTraffic(kind) {
       const pick = v => v.monthTotal;
       const period = th ? `${ymLabel(pym)} · ${dp} วัน → ${ymLabel(ym)} · ${dc} วัน` : `${ymLabel(pym)} · ${dp} days → ${ymLabel(ym)} · ${dc} days`;
       const cav = (ym === CUR_YM
-          ? (th ? `⚠️ เดือนนี้ยังไม่จบ ยอดรวมมีแค่ ${dc} วัน เทียบกับเดือนก่อนเต็ม ${dp} วัน จึงต่ำกว่าโดยธรรมชาติ ให้ดูอัตราเข้าดูเป็นหลักจนกว่าจะจบเดือน · `
-                : `⚠️ Month in progress: ${dc} day(s) of totals vs a full ${dp}-day month, so totals run lower; rely on view rate until month end · `)
+          ? (th ? `⚠️ เดือนนี้ยังไม่จบ ยอดรวมมีแค่ ${dc} วัน เทียบกับเดือนก่อนเต็ม ${dp} วัน จึงต่ำกว่าโดยธรรมชาติ ให้ดูอัตราเข้าดูและค่าต่อชั่วโมงไลฟ์เป็นหลักจนกว่าจะจบเดือน · `
+                : `⚠️ Month in progress: ${dc} day(s) of totals vs a full ${dp}-day month, so totals run lower; rely on view rate and per-live-hour figures until month end · `)
           : (dc !== dp ? (th ? `ยอดรวมทั้งเดือน (${dp} วัน กับ ${dc} วัน) · ` : `Monthly totals (${dp} vs ${dc} days) · `) : (th ? 'ยอดรวมทั้งเดือน · ' : 'Monthly totals · ')))
         + baseCaveat;
       show(trPanel(th, kind, opts, ym, period, brandTrafficTable(trFromTotals(c.brands, pick), trFromTotals(p.brands, pick), th, true, ym === CUR_YM), cav));
