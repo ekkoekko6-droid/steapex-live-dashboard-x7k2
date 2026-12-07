@@ -526,6 +526,12 @@
     padding: 6px 10px; font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer; }
   .tr-pick input[type=date] { color-scheme: light dark; }
   .tr-pick select:focus-visible, .tr-pick input[type=date]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tr-method { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-size: 12px; line-height: 1.65; }
+  .tr-method summary { font-weight: 800; cursor: pointer; }
+  .tr-method ol { margin: 8px 0 0; padding-left: 20px; }
+  .tr-method li { margin-bottom: 3px; }
+  .tr-method .ex { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
+  .tr-method code { font-family: inherit; font-weight: 700; }
   .tr-empty { font-size: 12.5px; color: var(--text-muted); padding: 10px 0; }
   .btr { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; min-width: 1000px; }
   .btr th { text-align: right; font-size: 10.5px; font-weight: 700; color: var(--text-muted); padding: 6px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
@@ -1578,7 +1584,63 @@ function brandTrafficTable(cur, prev, th, perDay, partial) {
         <th>${th ? 'วิวเปลี่ยนเพราะอะไร' : 'What moved views'}</th>
       </tr></thead>
       <tbody>${rows}</tbody>
-    </table></div>`;
+    </table></div>${trMethodNote(brands, cur, prev, th, partial)}`;
+}
+
+// โน้ตใต้ตาราง: อธิบายวิธีคิดคอลัมน์ "วิวเปลี่ยนเพราะอะไร" + ตัวอย่างจากตัวเลขจริงของตารางนั้น
+function trMethodNote(brands, cur, prev, th, partial) {
+  const fmt = v => Math.round(v).toLocaleString('en-US');
+  const sg = v => (v > 0 ? '+' : '') + v;
+  const sgN = v => (v > 0 ? '+' : '') + fmt(v);
+  // ตัวอย่าง: แบรนด์แรก (ตามลำดับคงที่) ที่วิวเปลี่ยน ≥3% และการแสดงผลกับอัตราเข้าดูไปทางเดียวกัน
+  let ex = '';
+  const pickEx = brands.find(b => {
+    const c = cur[b], p = prev[b];
+    if (!c || !p || !c.views || !p.views || !c.impressions || !p.impressions) return false;
+    const lv = Math.log(c.views / p.views), li = Math.log(c.impressions / p.impressions);
+    return Math.abs(lv) >= 0.03 && Math.sign(li) === Math.sign(lv - li) && li !== 0;
+  });
+  if (pickEx && !partial) {
+    const c = cur[pickEx], p = prev[pickEx], name = (c.meta || p.meta || {}).label || pickEx;
+    const iR = c.impressions / p.impressions, vR = c.views / p.views, rR = vR / iR;
+    const rp = p.views / p.impressions * 100, rc = c.views / c.impressions * 100;
+    const li = Math.log(iR), lr = Math.log(rR), lv = Math.log(vR);
+    const shareI = Math.round(li / lv * 100);
+    const onlyI = p.views * iR - p.views, onlyR = p.views * rR - p.views, tot = c.views - p.views;
+    ex = th ? `<div class="ex"><b>ตัวอย่างจากตารางนี้ — ${name}</b><br>
+      การแสดงผล ${fmt(p.impressions)} → ${fmt(c.impressions)} = ×${iR.toFixed(3)} ·
+      อัตราเข้าดู ${rp.toFixed(2)}% → ${rc.toFixed(2)}% = ×${rR.toFixed(3)} (${sg((rc - rp).toFixed(2))} จุด) ·
+      คนเข้าดู ${fmt(p.views)} → ${fmt(c.views)} = ×${vR.toFixed(3)}<br>
+      ln(${iR.toFixed(3)}) = ${li.toFixed(3)} · ln(${rR.toFixed(3)}) = ${lr.toFixed(3)} · ln(${vR.toFixed(3)}) = ${lv.toFixed(3)}
+      → การแสดงผล ${li.toFixed(3)} ÷ ${lv.toFixed(3)} = <b>${shareI}%</b> · อัตราเข้าดู <b>${100 - shareI}%</b><br>
+      เทียบเป็นจำนวนคน (วิวเปลี่ยน ${sgN((tot))} คน): ถ้าการแสดงผลเปลี่ยนอย่างเดียว ${sgN((onlyI))} คน ·
+      ถ้าอัตราเข้าดูเปลี่ยนอย่างเดียว ${sgN((onlyR))} คน · ส่วนที่เหลือ ${sgN((tot - onlyI - onlyR))} คนเกิดจากสองตัวเปลี่ยนพร้อมกัน</div>`
+    : `<div class="ex"><b>Worked example from this table — ${name}</b><br>
+      Impressions ${fmt(p.impressions)} → ${fmt(c.impressions)} = ×${iR.toFixed(3)} ·
+      view rate ${rp.toFixed(2)}% → ${rc.toFixed(2)}% = ×${rR.toFixed(3)} (${sg((rc - rp).toFixed(2))} pp) ·
+      views ${fmt(p.views)} → ${fmt(c.views)} = ×${vR.toFixed(3)}<br>
+      ln(${iR.toFixed(3)}) = ${li.toFixed(3)} · ln(${rR.toFixed(3)}) = ${lr.toFixed(3)} · ln(${vR.toFixed(3)}) = ${lv.toFixed(3)}
+      → reach ${li.toFixed(3)} ÷ ${lv.toFixed(3)} = <b>${shareI}%</b> · view rate <b>${100 - shareI}%</b><br>
+      In people (views ${sgN((tot))}): impressions alone ${sgN((onlyI))} · view rate alone ${sgN((onlyR))} ·
+      the remaining ${sgN((tot - onlyI - onlyR))} comes from both moving together</div>`;
+  }
+  const steps = th ? [
+    '<code>คนเข้าดู = การแสดงผล × อัตราเข้าดู</code> วิวจึงเปลี่ยนได้ 2 ทาง: TikTok ส่งคนมาเห็นไลฟ์มาก/น้อยลง (การแสดงผล) หรือคนที่เห็นกดเข้าดูมาก/น้อยลง (อัตราเข้าดู)',
+    'คิดแต่ละตัวเป็น "กี่เท่า" ของช่วงก่อน เช่น ×1.073 = เพิ่ม 7.3% · เท่าของการแสดงผล × เท่าของอัตราเข้าดู = เท่าของคนเข้าดูพอดี',
+    'ใช้ ln (log ธรรมชาติ) เปลี่ยนการคูณเป็นการบวก แล้วแบ่งสัดส่วน: <code>ส่วนของการแสดงผล = ln(เท่าการแสดงผล) ÷ ln(เท่าคนเข้าดู)</code> ที่เหลือคือส่วนของอัตราเข้าดู (ln ช่วยแบ่งส่วนที่เกิดจากสองตัวเปลี่ยนพร้อมกันให้ทั้งสองฝั่งตามสัดส่วน)',
+    'ถ้าการแสดงผลกับอัตราเข้าดูไปคนละทาง (ตัวหนึ่งขึ้น อีกตัวลง) จะไม่แบ่ง % แต่บอกว่าตัวไหนแรงกว่าเป็น "ตัวหลัก"',
+    'ถ้าวิวเปลี่ยนไม่ถึง ±3% ขึ้นว่า "วิวใกล้เคียงเดิม" เพราะแกว่งได้เองตามปกติ · ถ้าวิวลดและชั่วโมงไลฟ์ลดเกิน 15% จะเติมหมายเหตุ เพราะไลฟ์สั้นลงก็ทำให้ยอดรวมลดได้',
+    'อัตราเข้าดู "+0.47 จุด" = เอา % มาลบกันตรงๆ (3.53% − 3.06%) · ส่วนในสูตรใช้แบบ "เท่า" (3.53 ÷ 3.06 = ×1.154 หรือ +15.4%) · % ขึ้นกับฐาน: 27.7K→22.0K = −20.3% แต่ 22.0K→27.7K = +25.5%',
+  ] : [
+    '<code>views = impressions × view rate</code>, so views move for two reasons: TikTok showed the LIVE to more/fewer people (impressions), or more/fewer of them tapped in (view rate)',
+    'Each metric is expressed as a multiple of the earlier period (×1.073 = +7.3%); impressions multiple × view-rate multiple = views multiple',
+    'ln turns the product into a sum, so <code>reach share = ln(impressions multiple) ÷ ln(views multiple)</code>; the rest is view rate (this splits the joint effect proportionally)',
+    'If impressions and view rate move in opposite directions, no % split is given; the larger mover is named as the driver',
+    'Views within ±3% show "roughly flat" · a note is added when views fall and live hours drop more than 15%',
+    'View rate "+0.47 pp" is a plain difference of percentages; the formula uses the ratio (×1.154 = +15.4%) · % depends on the base: 27.7K→22.0K = −20.3% but 22.0K→27.7K = +25.5%',
+  ];
+  return `<details class="tr-method" open><summary>${th ? 'วิธีคิดคอลัมน์ "วิวเปลี่ยนเพราะอะไร"' : 'How "What moved views" is calculated'}</summary>
+    <ol>${steps.map(x => `<li>${x}</li>`).join('')}</ol>${ex}</details>`;
 }
 
 function trPanel(th, kind, options, selected, periodTxt, body, caveat) {
