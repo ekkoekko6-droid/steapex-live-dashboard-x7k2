@@ -110,6 +110,12 @@ body.locked #gate{display:grid}
 .pill.off{background:#fdeaea;color:var(--bad)}
 tr.dis td{color:#aaa}
 .pwbox{font-family:ui-monospace,Consolas,monospace;font-size:18px;letter-spacing:1px;background:var(--accent-soft);padding:10px 12px;border-radius:8px;margin-top:8px;user-select:all}
+.online{padding:10px 20px;border-top:1px solid #26262c;font-size:12px;color:var(--side-muted);max-height:30vh;overflow:auto}
+.online:empty{display:none}
+.online .h{margin-bottom:6px}
+.online .p{display:flex;align-items:center;gap:7px;color:var(--side-ink);font-size:13px;padding:2px 0}
+.online .p i{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none;box-shadow:0 0 0 3px #1f9d5533}
+.online .p span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .who{display:flex;align-items:center;gap:8px;width:100%;margin-bottom:4px;color:var(--side-ink);font-size:13px}
 .who img,.av{width:26px;height:26px;border-radius:50%;object-fit:cover;background:#33333a;flex:none}
 .who .r{font-size:11px;color:var(--side-muted)}
@@ -149,6 +155,7 @@ select.role{padding:4px 6px;border:1px solid var(--line);border-radius:6px;font:
 <aside id="side">
   <div class="brand"><div class="logo">LS</div><div><b>LS Team</b><small>ทุกระบบในที่เดียว</small></div></div>
   <nav id="nav"></nav>
+  <div class="online" id="online"></div>
   <div class="side-foot">
     <div class="who" id="who"></div>
     <button class="can-edit" onclick="openAdd()">+ เพิ่มเมนู</button><button class="can-edit" id="editBtn" onclick="toggleEdit()">แก้ไขเมนู</button><button id="resetBtn" onclick="resetMenu()">คืนค่าเริ่มต้น</button><button id="chPwBtn" style="display:none" onclick="openChPw()">เปลี่ยนรหัส</button><button onclick="logout()">ออกจากระบบ</button>
@@ -313,7 +320,13 @@ async function heartbeat(){
   try {
     const j = await papi("/heartbeat", {method:"POST", body:JSON.stringify({menu:cur.id, menu_name:cur.name, visible:!document.hidden})});
     if (j.role && me && j.role !== me.role) { me.role = j.role; applyRole(); renderNav(); }
+    if (Array.isArray(j.online)) renderOnline(j.online);
   } catch(e) {}
+}
+function renderOnline(list){
+  const box = $("#online"); if (!box) return;
+  box.innerHTML = `<div class="h">ออนไลน์ตอนนี้ (${list.length})</div>` + list.map(u =>
+    `<div class="p"><i></i><span>${esc(u.name)}${me && u.id === me.open_id ? " (คุณ)" : ""}</span></div>`).join("");
 }
 document.addEventListener("visibilitychange", () => { if (!document.hidden) heartbeat(); });
 // ปิดแท็บ → บอกเซิร์ฟเวอร์ให้หลุดจากรายชื่อออนไลน์ทันที (sendBeacon ใส่ header ไม่ได้ จึงส่ง token ใน body)
