@@ -1548,7 +1548,7 @@ function brandTrafficTable(cur, prev, th, perDay) {
       <td class="why">${why(p, c)}</td>
     </tr>`;
   }).join('');
-  const u = perDay ? (th ? ' /วัน' : ' /day') : '';
+  const u = perDay ? (th ? ' /เดือน' : ' /month') : '';
   return `<div class="btr-wrap"><table class="btr">
       <thead><tr>
         <th>${th ? 'แบรนด์' : 'Brand'}</th>
@@ -1660,9 +1660,12 @@ function renderTraffic(kind) {
       const dc = c.daysElapsed || c.daysInMonth || 1, dp = p.daysElapsed || p.daysInMonth || 1;
       const pick = v => v.monthTotal;
       const period = th ? `${ymLabel(pym)} · ${dp} วัน → ${ymLabel(ym)} · ${dc} วัน` : `${ymLabel(pym)} · ${dp} days → ${ymLabel(ym)} · ${dc} days`;
-      const cav = (ym === CUR_YM ? (th ? '⚠️ เดือนนี้ยังไม่จบ (นับถึงวันนี้ที่ไลฟ์ยังไม่จบ) · ' : '⚠️ Month in progress (includes today, still running) · ') : '')
-        + (th ? 'ใช้ค่าเฉลี่ยต่อวัน เพราะจำนวนวันของแต่ละเดือนไม่เท่ากัน · ' : 'Per-day averages, since months differ in length · ') + baseCaveat;
-      show(trPanel(th, kind, opts, ym, period, brandTrafficTable(trFromTotals(c.brands, pick, dc), trFromTotals(p.brands, pick, dp), th, true), cav));
+      const cav = (ym === CUR_YM
+          ? (th ? `⚠️ เดือนนี้ยังไม่จบ ยอดรวมมีแค่ ${dc} วัน เทียบกับเดือนก่อนเต็ม ${dp} วัน จึงต่ำกว่าโดยธรรมชาติ ให้ดูอัตราเข้าดูเป็นหลักจนกว่าจะจบเดือน · `
+                : `⚠️ Month in progress: ${dc} day(s) of totals vs a full ${dp}-day month, so totals run lower; rely on view rate until month end · `)
+          : (dc !== dp ? (th ? `ยอดรวมทั้งเดือน (${dp} วัน กับ ${dc} วัน) · ` : `Monthly totals (${dp} vs ${dc} days) · `) : (th ? 'ยอดรวมทั้งเดือน · ' : 'Monthly totals · ')))
+        + baseCaveat;
+      show(trPanel(th, kind, opts, ym, period, brandTrafficTable(trFromTotals(c.brands, pick), trFromTotals(p.brands, pick), th, true), cav));
     }).catch(() => show(trPanel(th, kind, opts, ym, '', `<div class="tr-empty">${th ? 'โหลดข้อมูลเดือนไม่สำเร็จ' : 'Could not load month data'}</div>`, baseCaveat)));
   }
 }
