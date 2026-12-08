@@ -267,6 +267,28 @@
   .chip.bad { background: var(--bad-bg); color: var(--bad); }
   .chip.neutral { background: var(--surface-2); color: var(--text-muted); }
 
+  .ktiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 14px; }
+  .ktile { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; min-width: 0; }
+  .ktile .kk { font-size: 10.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ktile .kv { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 1px; white-space: nowrap; }
+  .csec { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; color: var(--text-muted); margin: 2px 0 8px; display: flex; justify-content: space-between; gap: 8px; }
+  .csec-n { font-weight: 500; letter-spacing: 0; font-size: 10px; }
+  .buls { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+  .bul { display: grid; grid-template-columns: 1fr auto; grid-template-areas: 'l v' 'b b'; align-items: center; gap: 4px 8px; font-size: 11.5px; cursor: default; }
+  .bul .bl { grid-area: l; } .bul .bv { grid-area: v; } .bul .bt { grid-area: b; }
+  .bul .bl { color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bul .bt { position: relative; height: 7px; border-radius: 4px; background: var(--border); }
+  .bul .bf { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
+  .bul .bf { background: var(--accent); min-width: 0; }
+  .bul .bg { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--text); box-shadow: 0 0 0 2px var(--surface); }
+  .bul .bv { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bul .bi { display: inline-block; width: 14px; height: 14px; line-height: 14px; border-radius: 50%; font-size: 9px; font-weight: 900; text-align: center; margin-right: 4px; vertical-align: 1px; color: var(--surface); }
+  .bul .bi.good { background: var(--good); }
+  .bul .bi.warn { background: var(--bad); }
+  .bul:hover .bl { color: var(--text); }
+  .engs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; text-align: center; }
+  .engs .ev { font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .engs .ek { font-size: 10px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
   .metric { display: flex; justify-content: space-between; font-size: 12.5px; }
   .metric .k { color: var(--text-muted); }
@@ -519,6 +541,31 @@
   .traffic-fill.sep { background: var(--accent); }
   .traffic-num { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
   .traffic-note { margin-top: 16px; padding: 11px 13px; border-radius: 9px; background: color-mix(in srgb, var(--bad) 8%, var(--surface)); border: 1px solid color-mix(in srgb, var(--bad) 22%, var(--border)); font-size: 12px; line-height: 1.55; }
+  .btr-wrap { overflow-x: auto; margin-top: 4px; }
+  .tr-picks { display: flex; gap: 10px 18px; flex-wrap: wrap; align-items: center; }
+  .tr-pick { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); flex-wrap: wrap; }
+  .tr-pick select, .tr-pick input[type=date] { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px;
+    padding: 6px 10px; font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer; }
+  .tr-pick input[type=date] { color-scheme: light dark; }
+  .tr-pick select:focus-visible, .tr-pick input[type=date]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tr-method { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-size: 12px; line-height: 1.65; }
+  .tr-method summary { font-weight: 800; cursor: pointer; }
+  .tr-method ol { margin: 8px 0 0; padding-left: 20px; }
+  .tr-method li { margin-bottom: 3px; }
+  .tr-method .ex { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
+  .tr-method code { font-family: inherit; font-weight: 700; }
+  .tr-empty { font-size: 12.5px; color: var(--text-muted); padding: 10px 0; }
+  .btr { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; min-width: 1000px; }
+  .btr th { text-align: right; font-size: 10.5px; font-weight: 700; color: var(--text-muted); padding: 6px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  .btr th:first-child, .btr td:first-child { text-align: left; }
+  .btr th:last-child, .btr td:last-child { text-align: left; }
+  .btr td { text-align: right; padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .btr tr:last-child td { border-bottom: 0; }
+  .btr .bn { font-weight: 800; white-space: nowrap; }
+  .btr .v { font-weight: 700; white-space: nowrap; }
+  .btr .dd { font-size: 10.5px; font-weight: 700; margin-top: 2px; }
+  .btr .up { color: var(--good); } .btr .dn { color: var(--bad); } .btr .flat { color: var(--text-muted); }
+  .btr .why { font-size: 11.5px; line-height: 1.45; min-width: 190px; }
   .traffic-caveat { margin-top: 8px; font-size: 11px; color: var(--text-muted); line-height: 1.5; }
 
   @media (max-width: 760px) {
@@ -627,6 +674,7 @@
       <select id="bdUnit">
         <option value="day"></option>
         <option value="week"></option>
+        <option value="month"></option>
       </select>
       <label for="bdDaySelect" id="bdDayLbl"></label>
       <select id="bdDaySelect"></select>
@@ -819,7 +867,7 @@ const T = {
     bdDayLbl: 'ดูข้อมูล:', bdAllPeriod: 'ทั้งช่วง (ตามแท็บที่เลือก)',
     bdShowAll: 'แสดงทุกแบรนด์', bdHint: 'กดชื่อแบรนด์เพื่อซ่อน/แสดง',
     bdOnly: (b) => `ดูเฉพาะ ${b}`, bdHiddenNote: (n) => `ซ่อนอยู่ ${n} แบรนด์`,
-    bdUnitLbl: 'เทียบเป็น:', bdUnitDay: 'รายวัน', bdUnitWeek: 'รายสัปดาห์',
+    bdUnitLbl: 'เทียบเป็น:', bdUnitDay: 'รายวัน', bdUnitWeek: 'รายสัปดาห์', bdUnitMonth: 'รายเดือน', bdMonthLoading: 'กำลังโหลดข้อมูลรายเดือน…',
     bdCmpLbl: 'เทียบกับ:', bdNoCompare: '— ไม่เทียบ —',
     bdCmpTitle: 'เทียบ A กับ B — GMV ทุกแบรนด์',
     bdDrillTitle: 'เจาะรายแบรนด์ — เทียบทุกตัวชี้วัด',
@@ -942,7 +990,7 @@ const T = {
     bdDayLbl: 'Show data for:', bdAllPeriod: 'Whole period (per selected tab)',
     bdShowAll: 'Show all brands', bdHint: 'Click a brand to hide / show it',
     bdOnly: (b) => `Only ${b}`, bdHiddenNote: (n) => `${n} brand(s) hidden`,
-    bdUnitLbl: 'Compare by:', bdUnitDay: 'Day', bdUnitWeek: 'Week',
+    bdUnitLbl: 'Compare by:', bdUnitDay: 'Day', bdUnitWeek: 'Week', bdUnitMonth: 'Month', bdMonthLoading: 'Loading monthly data…',
     bdCmpLbl: 'Compare with:', bdNoCompare: '— no comparison —',
     bdCmpTitle: 'A vs B — GMV across brands',
     bdDrillTitle: 'Single brand — all metrics compared',
@@ -1001,6 +1049,8 @@ function railColor(rank, total) {
 
 function renderSummary(lines) {
   const el = document.getElementById('summarySection');
+  lines = [];   // ซ่อนกล่องสรุปภาพรวมทุกแท็บ (รายวัน/รายสัปดาห์/รายเดือน) ตามที่ขอ
+  el.style.display = 'none';
   el.innerHTML = lines.map(line => {
     let dot = 'neutral';
     if (line.startsWith('✅')) dot = 'good';
@@ -1110,7 +1160,16 @@ function saveHidden() {
 function setBrandGrid(html, isPeriod) {
   if (isPeriod !== false) PERIOD_CARDS_HTML = html;
   document.getElementById('brandGrid').innerHTML = html;
+  scaleCardBars();
   applyBrandFilter();
+}
+
+// ความยาวแถบในการ์ด = ค่า ÷ ค่าสูงสุดของตัวชี้วัดนั้นในทุกการ์ดที่แสดงอยู่
+function scaleCardBars() {
+  const bars = [...document.querySelectorAll('#brandGrid .bf[data-k]')];
+  const max = {};
+  bars.forEach(b => { max[b.dataset.k] = Math.max(max[b.dataset.k] || 0, +b.dataset.v || 0); });
+  bars.forEach(b => { const mx = max[b.dataset.k]; b.style.width = (mx ? (+b.dataset.v / mx * 100) : 0).toFixed(1) + '%'; });
 }
 
 function applyBrandFilter() {
@@ -1176,25 +1235,50 @@ function renderBrandChips() {
 // ปกติเปลี่ยนตามแท็บให้เอง แต่ผู้ใช้กดเปลี่ยนเองได้
 let BD_UNIT = 'week';
 
+// รายเดือน: โหลดไฟล์เดือนย้อนหลังทั้งหมดครั้งเดียว แล้วแปลงให้หน้าตาเหมือนช่วงรายวัน/รายสัปดาห์
+// ({label, brands: {แบรนด์: ตัวเลขรวมทั้งเดือน + meta + insights}}) เรียงเดือนล่าสุดก่อน
+let BD_MONTHS = null, BD_MONTHS_LOADING = false;
+function bdLoadMonths() {
+  if (BD_MONTHS || BD_MONTHS_LOADING) return;
+  BD_MONTHS_LOADING = true;
+  const list = (MONTHS.monthly || [CUR_YM]).slice().sort().reverse();
+  Promise.all(list.map(ym => (ym === CUR_YM ? Promise.resolve(MONTHLY_CUR) : fetchMonthFile(`monthly_${ym}.json`))
+      .then(m => ({ ym, m })).catch(() => null)))
+    .then(rows => {
+      BD_MONTHS = rows.filter(Boolean).map(({ ym, m }) => {
+        const brands = {};
+        Object.entries(m.brands || {}).forEach(([b, v]) => {
+          brands[b] = Object.assign({}, v.monthTotal || {}, { meta: v.meta, insights: v.insights, first_start: null });   // เวลาเริ่มไลฟ์ไม่มีความหมายเมื่อดูทั้งเดือน
+        });
+        return { ym, label: ymLabel(ym), brands };
+      });
+      BD_MONTHS_LOADING = false;
+      if (BD_UNIT === 'month') { populateBrandDaySelect(); renderBrandDetailForDay(); }
+    });
+}
+
 function bdPeriods() {
   if (BD_UNIT === 'day') return (DAILY && DAILY.days) || [];
+  if (BD_UNIT === 'month') {
+    if (!BD_MONTHS) { bdLoadMonths(); return []; }
+    return BD_MONTHS.map(m => Object.assign(m, { label: ymLabel(m.ym) }));   // ป้ายตามภาษาปัจจุบัน
+  }
   return (WEEKLY && WEEKLY.weeks) || [];
 }
 
 function bdPeriodTag(i) {
+  if (BD_UNIT === 'month') return '';   // ymLabel ใส่ (เดือนนี้) ให้แล้ว
   if (BD_UNIT !== 'day') return i === 0 ? ` (${t('thisWeekTag')})` : i === 1 ? ` (${t('lastWeekTag')})` : '';
   return i === 0 ? ` (${t('today')})` : i === 1 ? ` (${t('yesterday')})` : '';
 }
 
-// ตั้งหน่วยเริ่มต้นตามแท็บ — รายวันใช้วัน ที่เหลือใช้สัปดาห์
-// (แท็บรายเดือนไม่มีชุดเดือนย้อนหลังฝังมาในหน้า จึงเทียบเป็นสัปดาห์แทน)
+// ตั้งหน่วยเริ่มต้นตามแท็บ — รายวันใช้วัน · รายเดือนใช้เดือน · ที่เหลือใช้สัปดาห์
 function bdSetUnitForTab(tab) {
-  const want = tab === 'btnDaily' ? 'day' : 'week';
+  const want = tab === 'btnDaily' ? 'day' : tab === 'btnMonthly' ? 'month' : 'week';
   if (BD_UNIT !== want) { BD_UNIT = want; resetBdSelections(); }
   const note = document.getElementById('bdUnitNote');
   if (note) {
-    note.hidden = tab !== 'btnMonthly';
-    note.textContent = t('bdNoMonthUnit');
+    note.hidden = true;   // รายเดือนเทียบเป็นเดือนได้แล้ว ไม่ต้องขึ้นโน้ต
   }
   const u = document.getElementById('bdUnit');
   if (u) u.value = BD_UNIT;
@@ -1215,7 +1299,8 @@ function populateBrandDaySelect() {
   const list = bdPeriods();
   const opts = list.map((d, i) => `<option value="${i}">${d.label}${bdPeriodTag(i)}</option>`).join('');
   const prevA = selA.value, prevB = selB.value;
-  selA.innerHTML = `<option value="">${t('bdAllPeriod')}</option>` + opts;
+  const loadingOpt = (BD_UNIT === 'month' && !BD_MONTHS) ? `<option value="" disabled>${t('bdMonthLoading')}</option>` : '';
+  selA.innerHTML = `<option value="">${t('bdAllPeriod')}</option>` + loadingOpt + opts;
   selB.innerHTML = `<option value="">${t('bdNoCompare')}</option>` + opts;
   selA.value = prevA || '';
   selB.value = prevB || '';
@@ -1224,6 +1309,7 @@ function populateBrandDaySelect() {
   if (u) {
     u.options[0].textContent = t('bdUnitDay');
     u.options[1].textContent = t('bdUnitWeek');
+    u.options[2].textContent = t('bdUnitMonth');
     u.value = BD_UNIT;
     if (!u.dataset.wired) {
       u.addEventListener('change', () => {
@@ -1405,7 +1491,7 @@ function renderDailyCards(day, prevDay) {
 function renderDaily() {
   showMonthBar(null);
   setMCMode(false);
-  document.getElementById('monthlyTrafficWrap').hidden = true;
+  renderTraffic('daily');
   document.getElementById('metaLine').textContent = t('metaDaily');
   document.getElementById('footTime').textContent = DAILY.generatedAt;
   document.getElementById('rankLabel').textContent = t('gmvByBrand');
@@ -1424,12 +1510,12 @@ function pctChange(a, b) {
 function renderWeekly() {
   showMonthBar(null);
   setMCMode(false);
-  document.getElementById('monthlyTrafficWrap').hidden = true;
+  renderTraffic('weekly');
   const sorted = Object.entries(WEEKLY.brands).sort((a,b) => b[1].thisWeek.gmv - a[1].thisWeek.gmv);
   document.getElementById('metaLine').textContent = t('metaWeekly')(WEEKLY.thisWeekLabel, WEEKLY.lastWeekLabel);
   document.getElementById('footTime').textContent = WEEKLY.generatedAt;
   document.getElementById('rankLabel').textContent = t('gmvByBrand');
-  renderSummary(WEEKLY.overallSummary.map(l => typeof l === 'string' ? l : (l[LANG] || l.th)));
+  renderSummary([]);   // ซ่อนกล่องสรุปภาพรวมในหน้ารายสัปดาห์ (ตามที่ขอ)
 
   document.getElementById('singleRankPanel').hidden = true;
   document.getElementById('dayCompareWrap').hidden = true;
@@ -1449,44 +1535,315 @@ function renderWeekly() {
   renderBrandDetailForDay();   // ถ้าค้างเลือกวันไว้ ให้คงวันนั้นต่อ
 }
 
-function renderMonthlyTraffic() {
-  const wrap = document.getElementById('monthlyTrafficWrap');
-  const d = STEAPEX_TRAFFIC_COMPARE, a = d.aug, s = d.sep;
-  const th = LANG === 'th';
-  const fmtM = v => (v / 1e6).toFixed(3) + 'M';
-  const fmtK = v => (v / 1e3).toFixed(1) + 'K';
-  const delta = v => `${v > 0 ? '+' : ''}${v.toFixed(1)}%`;
-  const rows = [
-    [th ? '10–21 ส.ค.' : 'Aug 10–21', a.impressions, 'aug'],
-    [th ? '10–21 ก.ย.' : 'Sep 10–21', s.impressions, 'sep'],
+
+// ── ทราฟฟิกรายแบรนด์ เทียบช่วงเวลาเดียวกัน (ทุกแท็บ เลือกช่วงได้) ──────────────
+// รายวัน: วันที่เลือก เทียบวันเดียวกันของสัปดาห์ก่อน (−7 วัน)
+// รายสัปดาห์: สัปดาห์ที่เลือก เทียบสัปดาห์ก่อนหน้า (สัปดาห์ที่ยังไม่จบ เทียบเฉพาะวันที่ผ่านมาแล้วเท่ากัน)
+// รายเดือน: เดือนที่เลือก เทียบเดือนก่อนหน้า แบบเฉลี่ยต่อวัน (จำนวนวันในเดือนไม่เท่ากัน)
+const TR_SEL = { daily: null, dailyCmp: null, weekly: null, monthly: null };
+let TR_TOKEN = 0;
+
+function trSum(dayList) {
+  const out = {};
+  dayList.forEach(day => Object.entries(day.brands || {}).forEach(([b, v]) => {
+    const o = out[b] || (out[b] = { impressions: 0, views: 0, hours: 0, lives: 0, meta: v.meta });
+    o.impressions += v.impressions || 0; o.views += v.views || 0; o.hours += v.live_hours || 0; o.lives += v.live_count || 0;
+  }));
+  return out;
+}
+function trFromTotals(brands, pick, div = 1) {
+  const out = {};
+  Object.entries(brands || {}).forEach(([b, v]) => {
+    const x = pick(v) || {};
+    out[b] = { impressions: (x.impressions || 0) / div, views: (x.views || 0) / div, hours: (x.live_hours || 0) / div, lives: x.live_count || 0, meta: v.meta };
+  });
+  return out;
+}
+function trDate(lbl) { const [d, m, y] = lbl.split('/').map(Number); return new Date(y, m - 1, d); }
+function trShort(lbl) { return lbl.slice(0, 5); }
+// ลำดับแบรนด์คงที่ (ตามลำดับในข้อมูลของบอท) ไม่สลับตามตัวเลข เพื่อเทียบข้ามวัน/สัปดาห์/เดือนได้ง่าย
+const TR_ORDER = Array.from(new Set([...Object.keys(WEEKLY.brands || {}), ...Object.keys(MONTHLY_CUR.brands || {}),
+  ...((DAILY.days || [])[0] ? Object.keys(DAILY.days[0].brands || {}) : [])]));
+function trOrder(b) { const i = TR_ORDER.indexOf(b); return i < 0 ? 999 : i; }
+function trIso(lbl) { const [d, m, y] = lbl.split('/'); return `${y}-${m}-${d}`; }
+
+function brandTrafficTable(cur, prev, th, perDay, partial) {
+  const fmtN = v => v >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : v >= 1e3 ? (v / 1e3).toFixed(1) + 'K' : Math.round(v).toString();
+  const pct = (a, b) => b > 0 ? (a - b) / b * 100 : null;
+  const cls = v => v === null ? 'flat' : v > 0.5 ? 'up' : v < -0.5 ? 'dn' : 'flat';
+  const dTxt = v => v === null ? (th ? 'ใหม่' : 'new') : `${v > 0 ? '+' : ''}${v.toFixed(1)}%`;
+  const cell = (b, a, f = fmtN) => { if (!a && !b) return `<div class="v flat">–</div>`; const d = pct(a, b); return `<div class="v">${f(b)} → ${f(a)}</div><div class="dd ${cls(d)}">${dTxt(d)}</div>`; };
+
+  const why = (p, c) => {
+    if (!p.views && !c.views) return th ? 'ไม่มีไลฟ์ทั้งสองช่วง' : 'No live in either period';
+    if (!p.views) return th ? 'ช่วงก่อนไม่มีไลฟ์ เทียบไม่ได้' : 'No live in the earlier period';
+    if (!c.views) return th ? 'ช่วงที่เลือกไม่มีไลฟ์' : 'No live in the selected period';
+    if (partial) {   // ยอดรวมยังไม่ครบช่วง → ยังสรุปจากยอดรวมไม่ได้ ดูได้แค่อัตราเข้าดู
+      const d = (c.views / c.impressions - p.views / p.impressions) * 100;
+      const r = Math.abs(d) < 0.05 ? (th ? 'อัตราเข้าดูใกล้เคียงเดิม' : 'view rate about the same')
+              : d > 0 ? (th ? 'อัตราเข้าดูดีขึ้น' : 'view rate better') : (th ? 'อัตราเข้าดูแย่ลง' : 'view rate worse');
+      const vh = (c.hours && p.hours) ? ((c.views / c.hours) / (p.views / p.hours) - 1) * 100 : null;
+      const h = vh === null ? '' : th ? ` · คนเข้าดูต่อชั่วโมงไลฟ์ ${vh > 0 ? '+' : ''}${vh.toFixed(0)}%` : ` · views per live hour ${vh > 0 ? '+' : ''}${vh.toFixed(0)}%`;
+      return th ? `ยังไม่จบเดือน ยอดรวมยังเทียบไม่ได้ · ${r}${h}` : `Month in progress, totals not comparable yet · ${r}${h}`;
+    }
+    const vR = c.views / p.views, iR = c.impressions / p.impressions;
+    const rR = (c.views / c.impressions) / (p.views / p.impressions), hR = p.hours ? c.hours / p.hours : 1;
+    const dir = vR >= 1 ? (th ? 'วิวเพิ่ม' : 'Views up') : (th ? 'วิวลด' : 'Views down');
+    if (Math.abs(Math.log(vR)) < 0.03) return th ? 'วิวใกล้เคียงเดิม' : 'Views roughly flat';
+    // views = impressions × view rate → แยกว่าวิวเปลี่ยนเพราะคนเห็นไลฟ์ หรือเพราะคนกดเข้าดู
+    const lv = Math.log(vR), li = Math.log(iR), lr = Math.log(rR);
+    let txt;
+    if (Math.sign(li) === Math.sign(lr)) {
+      const shareI = Math.round(li / lv * 100);
+      txt = th ? `${dir}: มาจากการแสดงผล ~${shareI}% อัตราเข้าดู ~${100 - shareI}%`
+               : `${dir}: ~${shareI}% from reach, ~${100 - shareI}% from view rate`;
+    } else if (Math.abs(li) >= Math.abs(lr)) {
+      txt = th ? `${dir}: ตัวหลักคือการแสดงผล (อัตราเข้าดูสวนทางแต่น้อยกว่า)` : `${dir}: driven by reach (view rate moved the other way, less)`;
+    } else {
+      txt = th ? `${dir}: ตัวหลักคืออัตราเข้าดู (การแสดงผลสวนทางแต่น้อยกว่า)` : `${dir}: driven by view rate (reach moved the other way, less)`;
+    }
+    if (hR < 0.85 && vR < 1) txt += th ? ` · ชั่วโมงไลฟ์ลด ${((1 - hR) * 100).toFixed(0)}% ด้วย` : ` · live hours also down ${((1 - hR) * 100).toFixed(0)}%`;
+    if (hR > 1.15 && vR < 1) txt += th ? ' · ไลฟ์นานขึ้นแต่วิวลด' : ' · more airtime yet fewer views';
+    return txt;
+  };
+
+  const brands = Array.from(new Set([...Object.keys(cur), ...Object.keys(prev)]))
+    .sort((x, y) => trOrder(x) - trOrder(y));   // แสดงทุกแบรนด์เสมอ แม้ไม่มีไลฟ์ แถวจะได้ไม่เลื่อน
+  if (!brands.length) return `<div class="tr-empty">${th ? 'ไม่มีข้อมูลทราฟฟิกในช่วงนี้' : 'No traffic data for this period'}</div>`;
+  const Z = { impressions: 0, views: 0, hours: 0, lives: 0 };
+  const perHr = (o, k) => o.hours ? o[k] / o.hours : 0;
+  const rows = brands.map(b => {
+    const c = cur[b] || Z, p = prev[b] || Z, meta = (cur[b] || prev[b]).meta || {};
+    const rc = c.impressions ? c.views / c.impressions * 100 : 0, rp = p.impressions ? p.views / p.impressions * 100 : 0;
+    const pp = rc - rp;
+    const rateCell = (rp && rc)
+      ? `<div class="v">${rp.toFixed(2)}% → ${rc.toFixed(2)}%</div><div class="dd ${pp > 0.05 ? 'up' : pp < -0.05 ? 'dn' : 'flat'}">${pp > 0 ? '+' : ''}${pp.toFixed(2)} ${th ? 'จุด' : 'pp'}</div>`
+      : `<div class="v">${rp ? rp.toFixed(2) + '%' : '–'} → ${rc ? rc.toFixed(2) + '%' : '–'}</div>`;
+    return `<tr>
+      <td class="bn">${meta.emoji || ''} ${meta.label || b}</td>
+      <td>${cell(p.impressions, c.impressions)}</td>
+      <td>${cell(p.views, c.views)}</td>
+      <td>${rateCell}</td>
+      <td>${cell(p.hours, c.hours, v => v.toFixed(1))}<div class="dd flat">${p.lives} → ${c.lives} ${th ? 'รอบ' : 'lives'}</div></td>
+      <td>${cell(perHr(p, 'impressions'), perHr(c, 'impressions'))}</td>
+      <td>${cell(perHr(p, 'views'), perHr(c, 'views'))}</td>
+      <td class="why">${why(p, c)}</td>
+    </tr>`;
+  }).join('');
+  const u = perDay ? (th ? ' /เดือน' : ' /month') : '';
+  return `<div class="btr-wrap"><table class="btr">
+      <thead><tr>
+        <th>${th ? 'แบรนด์' : 'Brand'}</th>
+        <th>${th ? 'การแสดงผล' : 'Impressions'}${u}</th>
+        <th>${th ? 'คนเข้าดู' : 'Views'}${u}</th>
+        <th>${th ? 'อัตราเข้าดู' : 'View rate'}</th>
+        <th>${th ? 'ชั่วโมงไลฟ์' : 'Live hours'}${u}</th>
+        <th title="${th ? 'การแสดงผล ÷ ชั่วโมงไลฟ์' : 'Impressions ÷ live hours'}">${th ? 'การแสดงผล /ชม.ไลฟ์' : 'Impr. /live hr'}</th>
+        <th title="${th ? 'คนเข้าดู ÷ ชั่วโมงไลฟ์' : 'Views ÷ live hours'}">${th ? 'คนเข้าดู /ชม.ไลฟ์' : 'Views /live hr'}</th>
+        <th>${th ? 'วิวเปลี่ยนเพราะอะไร' : 'What moved views'}</th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>${trMethodNote(brands, cur, prev, th, partial)}`;
+}
+
+// โน้ตใต้ตาราง: อธิบายวิธีคิดคอลัมน์ "วิวเปลี่ยนเพราะอะไร" + ตัวอย่างจากตัวเลขจริงของตารางนั้น
+function trMethodNote(brands, cur, prev, th, partial) {
+  const fmt = v => Math.round(v).toLocaleString('en-US');
+  const sg = v => (v > 0 ? '+' : '') + v;
+  const sgN = v => (v > 0 ? '+' : '') + fmt(v);
+  // ตัวอย่าง: แบรนด์แรก (ตามลำดับคงที่) ที่วิวเปลี่ยน ≥3% และการแสดงผลกับอัตราเข้าดูไปทางเดียวกัน
+  let ex = '';
+  const pickEx = brands.find(b => {
+    const c = cur[b], p = prev[b];
+    if (!c || !p || !c.views || !p.views || !c.impressions || !p.impressions) return false;
+    const lv = Math.log(c.views / p.views), li = Math.log(c.impressions / p.impressions);
+    return Math.abs(lv) >= 0.03 && Math.sign(li) === Math.sign(lv - li) && li !== 0;
+  });
+  if (pickEx && !partial) {
+    const c = cur[pickEx], p = prev[pickEx], name = (c.meta || p.meta || {}).label || pickEx;
+    const iR = c.impressions / p.impressions, vR = c.views / p.views, rR = vR / iR;
+    const rp = p.views / p.impressions * 100, rc = c.views / c.impressions * 100;
+    const li = Math.log(iR), lr = Math.log(rR), lv = Math.log(vR);
+    const shareI = Math.round(li / lv * 100);
+    const onlyI = p.views * iR - p.views, onlyR = p.views * rR - p.views, tot = c.views - p.views;
+    ex = th ? `<div class="ex"><b>ตัวอย่างจากตารางนี้ — ${name}</b><br>
+      การแสดงผล ${fmt(p.impressions)} → ${fmt(c.impressions)} = ×${iR.toFixed(3)} ·
+      อัตราเข้าดู ${rp.toFixed(2)}% → ${rc.toFixed(2)}% = ×${rR.toFixed(3)} (${sg((rc - rp).toFixed(2))} จุด) ·
+      คนเข้าดู ${fmt(p.views)} → ${fmt(c.views)} = ×${vR.toFixed(3)}<br>
+      ln(${iR.toFixed(3)}) = ${li.toFixed(3)} · ln(${rR.toFixed(3)}) = ${lr.toFixed(3)} · ln(${vR.toFixed(3)}) = ${lv.toFixed(3)}
+      → การแสดงผล ${li.toFixed(3)} ÷ ${lv.toFixed(3)} = <b>${shareI}%</b> · อัตราเข้าดู <b>${100 - shareI}%</b><br>
+      เทียบเป็นจำนวนคน (วิวเปลี่ยน ${sgN((tot))} คน): ถ้าการแสดงผลเปลี่ยนอย่างเดียว ${sgN((onlyI))} คน ·
+      ถ้าอัตราเข้าดูเปลี่ยนอย่างเดียว ${sgN((onlyR))} คน · ส่วนที่เหลือ ${sgN((tot - onlyI - onlyR))} คนเกิดจากสองตัวเปลี่ยนพร้อมกัน</div>`
+    : `<div class="ex"><b>Worked example from this table — ${name}</b><br>
+      Impressions ${fmt(p.impressions)} → ${fmt(c.impressions)} = ×${iR.toFixed(3)} ·
+      view rate ${rp.toFixed(2)}% → ${rc.toFixed(2)}% = ×${rR.toFixed(3)} (${sg((rc - rp).toFixed(2))} pp) ·
+      views ${fmt(p.views)} → ${fmt(c.views)} = ×${vR.toFixed(3)}<br>
+      ln(${iR.toFixed(3)}) = ${li.toFixed(3)} · ln(${rR.toFixed(3)}) = ${lr.toFixed(3)} · ln(${vR.toFixed(3)}) = ${lv.toFixed(3)}
+      → reach ${li.toFixed(3)} ÷ ${lv.toFixed(3)} = <b>${shareI}%</b> · view rate <b>${100 - shareI}%</b><br>
+      In people (views ${sgN((tot))}): impressions alone ${sgN((onlyI))} · view rate alone ${sgN((onlyR))} ·
+      the remaining ${sgN((tot - onlyI - onlyR))} comes from both moving together</div>`;
+  }
+  const steps = th ? [
+    '<code>คนเข้าดู = การแสดงผล × อัตราเข้าดู</code> วิวจึงเปลี่ยนได้ 2 ทาง: TikTok ส่งคนมาเห็นไลฟ์มาก/น้อยลง (การแสดงผล) หรือคนที่เห็นกดเข้าดูมาก/น้อยลง (อัตราเข้าดู)',
+    'คิดแต่ละตัวเป็น "กี่เท่า" ของช่วงก่อน เช่น ×1.073 = เพิ่ม 7.3% · เท่าของการแสดงผล × เท่าของอัตราเข้าดู = เท่าของคนเข้าดูพอดี',
+    'ใช้ ln (log ธรรมชาติ) เปลี่ยนการคูณเป็นการบวก แล้วแบ่งสัดส่วน: <code>ส่วนของการแสดงผล = ln(เท่าการแสดงผล) ÷ ln(เท่าคนเข้าดู)</code> ที่เหลือคือส่วนของอัตราเข้าดู (ln ช่วยแบ่งส่วนที่เกิดจากสองตัวเปลี่ยนพร้อมกันให้ทั้งสองฝั่งตามสัดส่วน)',
+    'ถ้าการแสดงผลกับอัตราเข้าดูไปคนละทาง (ตัวหนึ่งขึ้น อีกตัวลง) จะไม่แบ่ง % แต่บอกว่าตัวไหนแรงกว่าเป็น "ตัวหลัก"',
+    'ถ้าวิวเปลี่ยนไม่ถึง ±3% ขึ้นว่า "วิวใกล้เคียงเดิม" เพราะแกว่งได้เองตามปกติ · ถ้าวิวลดและชั่วโมงไลฟ์ลดเกิน 15% จะเติมหมายเหตุ เพราะไลฟ์สั้นลงก็ทำให้ยอดรวมลดได้',
+    'อัตราเข้าดู "+0.47 จุด" = เอา % มาลบกันตรงๆ (3.53% − 3.06%) · ส่วนในสูตรใช้แบบ "เท่า" (3.53 ÷ 3.06 = ×1.154 หรือ +15.4%) · % ขึ้นกับฐาน: 27.7K→22.0K = −20.3% แต่ 22.0K→27.7K = +25.5%',
+  ] : [
+    '<code>views = impressions × view rate</code>, so views move for two reasons: TikTok showed the LIVE to more/fewer people (impressions), or more/fewer of them tapped in (view rate)',
+    'Each metric is expressed as a multiple of the earlier period (×1.073 = +7.3%); impressions multiple × view-rate multiple = views multiple',
+    'ln turns the product into a sum, so <code>reach share = ln(impressions multiple) ÷ ln(views multiple)</code>; the rest is view rate (this splits the joint effect proportionally)',
+    'If impressions and view rate move in opposite directions, no % split is given; the larger mover is named as the driver',
+    'Views within ±3% show "roughly flat" · a note is added when views fall and live hours drop more than 15%',
+    'View rate "+0.47 pp" is a plain difference of percentages; the formula uses the ratio (×1.154 = +15.4%) · % depends on the base: 27.7K→22.0K = −20.3% but 22.0K→27.7K = +25.5%',
   ];
-  wrap.hidden = false;
-  wrap.innerHTML = `<div class="section-label">${th ? 'ทราฟฟิก STEAPEX เทียบช่วงวันเดียวกัน' : 'STEAPEX same-period traffic'}</div>
+  return `<details class="tr-method" open><summary>${th ? 'วิธีคิดคอลัมน์ "วิวเปลี่ยนเพราะอะไร"' : 'How "What moved views" is calculated'}</summary>
+    <ol>${steps.map(x => `<li>${x}</li>`).join('')}</ol>${ex}</details>`;
+}
+
+function trPanel(th, kind, options, selected, periodTxt, body, caveat) {
+  const pickLbl = { daily: th ? 'เลือกวันที่:' : 'Date:', weekly: th ? 'เลือกสัปดาห์:' : 'Week:', monthly: th ? 'เลือกเดือน:' : 'Month:' }[kind];
+  const title = {
+    daily: th ? 'ทราฟฟิกรายแบรนด์ เทียบรายวัน' : 'Traffic by brand, day vs day',
+    weekly: th ? 'ทราฟฟิกรายแบรนด์ เทียบสัปดาห์ก่อนหน้า' : 'Traffic by brand vs the previous week',
+    monthly: th ? 'ทราฟฟิกรายแบรนด์ เทียบเดือนก่อนหน้า' : 'Traffic by brand vs the previous month',
+  }[kind];
+  return `<div class="section-label">${title}</div>
     <div class="traffic-panel">
       <div class="traffic-head">
-        <div class="traffic-title">${th ? 'การแสดงผลเปลี่ยนเป็นคนเข้าดูต่างกันไหม?' : 'Did impressions convert into viewers differently?'}</div>
-        <div class="traffic-period">${th ? 'เทียบ 12 วันเท่ากัน: 10–21 ส.ค. กับ 10–21 ก.ย. 2026' : 'Equal 12-day periods: Aug 10–21 vs Sep 10–21, 2026'}</div>
+        <div class="tr-picks"><label class="tr-pick">${pickLbl}
+          ${options.date
+            ? `<input type="date" id="trSelect" data-kind="${kind}" min="${options.date.min}" max="${options.date.max}" value="${options.date.value}">`
+            : `<select id="trSelect" data-kind="${kind}">${options.map(([v, l]) => `<option value="${v}" ${String(v) === String(selected) ? 'selected' : ''}>${l}</option>`).join('')}</select>`}
+        </label>
+        ${options.date2 ? `<label class="tr-pick">${th ? 'เทียบกับ:' : 'Compare with:'}
+          <input type="date" id="trSelect2" min="${options.date2.min}" max="${options.date2.max}" value="${options.date2.value}">
+        </label>` : ''}</div>
+        <div class="traffic-period">${periodTxt}</div>
       </div>
-      <div class="traffic-kpis">
-        <div class="traffic-kpi"><div class="traffic-k">${th ? 'การแสดงผล' : 'Impressions'}</div><div class="traffic-v">${fmtM(a.impressions)} → ${fmtM(s.impressions)}</div><div class="traffic-d">${delta(d.change.impressions)}</div></div>
-        <div class="traffic-kpi"><div class="traffic-k">${th ? 'คนเข้าดู' : 'Views'}</div><div class="traffic-v">${fmtK(a.views)} → ${fmtK(s.views)}</div><div class="traffic-d">${delta(d.change.views)}</div></div>
-        <div class="traffic-kpi"><div class="traffic-k">${th ? 'อัตราเข้าดู (Views ÷ Impressions)' : 'View rate (Views ÷ Impressions)'}</div><div class="traffic-v">${a.viewRate.toFixed(2)}% → ${s.viewRate.toFixed(2)}%</div><div class="traffic-d">${d.change.viewRatePp.toFixed(2)} ${th ? 'จุดเปอร์เซ็นต์' : 'pp'} (${delta(d.change.viewRateRel)})</div></div>
-        <div class="traffic-kpi"><div class="traffic-k">${th ? 'ชั่วโมงไลฟ์' : 'Live hours'}</div><div class="traffic-v">${a.liveHours.toFixed(1)} → ${s.liveHours.toFixed(1)}</div><div class="traffic-d" style="color:var(--good)">${delta(d.change.liveHours)}</div></div>
-      </div>
-      <div class="traffic-bars">
-        ${rows.map(([label, value, cls]) => `<div>${label}</div><div class="traffic-track"><span class="traffic-fill ${cls}" style="width:${(value / a.impressions * 100).toFixed(1)}%"></span></div><div class="traffic-num">${fmtM(value)}</div>`).join('')}
-      </div>
-      <div class="traffic-note"><b>${th ? 'ข้อสรุป:' : 'Conclusion:'}</b> ${th
-        ? `วิวที่หายไป 96.6K คน มาจากการแสดงผลลดลงประมาณ ${d.lossShare.reach.toFixed(0)}% และจากอัตราเข้าดูลดลงอีก ${d.lossShare.entryRate.toFixed(0)}% ขณะที่ชั่วโมงไลฟ์เพิ่มเล็กน้อย จึงมีหลักฐานว่าการส่งคนเห็นไลฟ์ของบัญชีนี้อ่อนลงจริง ไม่ใช่เพราะไลฟ์สั้นลง`
-        : `The 96.6K-view loss is about ${d.lossShare.reach.toFixed(0)}% from lower reach and ${d.lossShare.entryRate.toFixed(0)}% from a lower view rate. Live hours rose slightly, so this account did receive weaker LIVE distribution; shorter airtime was not the cause.`}</div>
-      <div class="traffic-caveat">${th ? 'ข้อจำกัด: ข้อมูลนี้พิสูจน์ได้เฉพาะบัญชี STEAPEX ยังไม่พอจะฟันธงว่า TikTok ทั้งแพลตฟอร์มมีปัญหา' : 'Limitation: this proves weaker delivery for STEAPEX only; one account cannot establish a platform-wide TikTok issue.'}</div>
+      ${body}
+      <div class="traffic-caveat">${caveat}</div>
     </div>`;
+}
+
+function trBind(kind) {
+  const sel = document.getElementById('trSelect');
+  if (!sel) return;
+  if (kind === 'daily') {
+    // ปฏิทิน: แปลงวันที่ (yyyy-mm-dd) เป็น daysAgo ของข้อมูลรายวัน
+    const pick = (el, key, resetCmp) => () => {
+      const hit = (DAILY.days || []).find(d => trIso(d.label) === el.value);
+      if (hit) { TR_SEL[key] = hit.daysAgo; if (resetCmp) TR_SEL.dailyCmp = null; renderTraffic(kind); }
+      else { el.value = el.defaultValue; alert(LANG === 'th' ? 'ไม่มีข้อมูลของวันที่เลือก' : 'No data for that date'); }
+    };
+    sel.onchange = pick(sel, 'daily', true);   // เปลี่ยนวันหลัก → วันเทียบกลับไปเป็นค่าเริ่มต้น (วันเดียวกันสัปดาห์ก่อน)
+    const sel2 = document.getElementById('trSelect2');
+    if (sel2) sel2.onchange = pick(sel2, 'dailyCmp', false);
+  } else sel.onchange = () => { TR_SEL[kind] = sel.value; renderTraffic(kind); };
+}
+
+function renderTraffic(kind) {
+  const wrap = document.getElementById('monthlyTrafficWrap');
+  const th = LANG === 'th';
+  const token = ++TR_TOKEN;
+  const show = html => { if (token !== TR_TOKEN) return; wrap.hidden = !html; wrap.innerHTML = html || ''; trBind(kind); };
+  const baseCaveat = th ? 'อัตราเข้าดู = คนเข้าดู ÷ การแสดงผล · ลำดับแบรนด์คงที่ทุกช่วง'
+                        : 'View rate = views ÷ impressions · brand order is fixed across periods';
+  const wd = d => d.toLocaleDateString(th ? 'th-TH' : 'en-GB', { weekday: 'short' });
+
+  if (kind === 'daily') {
+    const byAgo = {}; (DAILY.days || []).forEach(d => { byAgo[d.daysAgo] = d; });
+    const all = (DAILY.days || []).slice().sort((a, b) => a.daysAgo - b.daysAgo);   // ตัวแรก = วันล่าสุด
+    if (all.length < 2) return show('');
+    const minIso = trIso(all[all.length - 1].label), maxIso = trIso(all[0].label);
+    // วันหลัก: ค่าเริ่มต้น = เมื่อวาน (วันนี้ไลฟ์ยังไม่จบ)
+    let ago = TR_SEL.daily !== null ? +TR_SEL.daily : (byAgo[1] ? 1 : all[0].daysAgo);
+    if (!byAgo[ago]) ago = all[0].daysAgo;
+    // วันเทียบ: ค่าเริ่มต้น = วันเดียวกันของสัปดาห์ก่อน ถ้าไม่มีข้อมูลใช้วันก่อนหน้า
+    let cmp = TR_SEL.dailyCmp !== null ? +TR_SEL.dailyCmp : (byAgo[ago + 7] ? ago + 7 : byAgo[ago + 1] ? ago + 1 : ago - 1);
+    if (!byAgo[cmp]) cmp = byAgo[ago + 1] ? ago + 1 : ago - 1;
+    const c = byAgo[ago], p = byAgo[cmp];
+    const opts = { date: { min: minIso, max: maxIso, value: trIso(c.label) }, date2: { min: minIso, max: maxIso, value: trIso(p.label) } };
+    const sameWd = trDate(c.label).getDay() === trDate(p.label).getDay();
+    // แสดงตามลำดับเวลาเสมอ: ซ้าย = วันที่เก่ากว่า, ขวา = วันที่ใหม่กว่า (% = เปลี่ยนจากวันเก่าไปวันใหม่)
+    const [older, newer] = ago > cmp ? [c, p] : [p, c];
+    const period = th ? `ซ้าย ${older.label} (${wd(trDate(older.label))}) → ขวา ${newer.label} (${wd(trDate(newer.label))})`
+                      : `left ${older.label} (${wd(trDate(older.label))}) → right ${newer.label} (${wd(trDate(newer.label))})`;
+    const warn = [];
+    if (ago === cmp) warn.push(th ? '⚠️ เลือกวันเดียวกันทั้งสองช่อง' : '⚠️ Both dates are the same');
+    if (ago === 0 || cmp === 0) warn.push(th ? '⚠️ วันนี้ไลฟ์ยังไม่จบ ตัวเลขจะต่ำกว่าวันเต็ม' : '⚠️ Today is still running, so totals are partial');
+    if (!sameWd) warn.push(th ? '⚠️ คนละวันในสัปดาห์ ทราฟฟิกต่างกันได้ตามวัน (เช่น เสาร์-อาทิตย์ มักสูงกว่า)' : '⚠️ Different weekdays; traffic varies by day of week');
+    const cav = warn.map(w => w + ' · ').join('')
+      + (th ? `ตัวเลขเรียงตามเวลาเสมอ (ซ้าย = วันที่เก่ากว่า) ไม่ว่าจะเลือกวันไหนไว้ช่องไหน · เลือกได้ ${all[all.length - 1].label} – ${all[0].label} · `
+            : `Figures always run oldest → newest, whichever box holds which date · Selectable ${all[all.length - 1].label} – ${all[0].label} · `) + baseCaveat;
+    return show(trPanel(th, kind, opts, ago, period, brandTrafficTable(trSum([newer]), trSum([older]), th, false), cav));
+  }
+
+  if (kind === 'weekly') {
+    const weeks = WEEKLY.weeks || [];
+    const byW = {}; weeks.forEach(w => { byW[w.weeksAgo] = w; });
+    const avail = weeks.filter(w => byW[w.weeksAgo + 1]).sort((a, b) => a.weeksAgo - b.weeksAgo);
+    if (!avail.length) return show('');
+    let wa = TR_SEL.weekly !== null ? +TR_SEL.weekly : (byW[1] && byW[2] ? 1 : avail[0].weeksAgo);
+    if (!byW[wa] || !byW[wa + 1]) wa = avail[0].weeksAgo;
+    const w = byW[wa], pw = byW[wa + 1];
+    const opts = avail.map(x => [x.weeksAgo, x.label + (x.weeksAgo === 0 ? (th ? ' (สัปดาห์นี้)' : ' (this week)') : '')]);
+    let cur, prev, period, partial = '';
+    // สัปดาห์ที่ยังไม่จบ: เทียบเฉพาะวันที่ผ่านมาแล้ว กับวันเดียวกันของสัปดาห์ก่อน (จากข้อมูลรายวัน)
+    const byAgo = {}; (DAILY.days || []).forEach(d => { byAgo[d.daysAgo] = d; });
+    let n = 0;
+    if (wa === 0 && byAgo[0]) {
+      const [s, e] = w.label.split(' - ');
+      const endY = +e.split('/')[2];
+      const sm = +s.split('/')[1], em = +e.split('/')[1];
+      const start = new Date(sm > em ? endY - 1 : endY, sm - 1, +s.split('/')[0]);
+      n = Math.round((trDate(byAgo[0].label) - start) / 864e5) + 1;
+    }
+    const daysOk = n > 0 && n < 7 && Array.from({ length: n }, (_, k) => byAgo[k] && byAgo[k + 7]).every(Boolean);
+    if (daysOk) {
+      const cd = Array.from({ length: n }, (_, k) => byAgo[k]), pd = Array.from({ length: n }, (_, k) => byAgo[k + 7]);
+      cur = trSum(cd); prev = trSum(pd);
+      period = `${trShort(pd[n - 1].label)}–${trShort(pd[0].label)} → ${trShort(cd[n - 1].label)}–${trShort(cd[0].label)}`;
+      partial = th ? `⚠️ สัปดาห์นี้ยังไม่จบ เทียบเฉพาะ ${n} วันแรกกับ ${n} วันเดียวกันของสัปดาห์ก่อน (รวมวันนี้ที่ไลฟ์ยังไม่จบ) · `
+                   : `⚠️ Week in progress: first ${n} day(s) vs the same days last week (today still running) · `;
+    } else {
+      const pick = x => x;
+      cur = trFromTotals(w.brands, pick); prev = trFromTotals(pw.brands, pick);
+      period = `${pw.label} → ${w.label}`;
+      if (wa === 0) partial = th ? '⚠️ สัปดาห์นี้ยังไม่จบ ตัวเลขยังไม่เต็มสัปดาห์ · ' : '⚠️ Week in progress, totals are partial · ';
+    }
+    return show(trPanel(th, kind, opts, wa, period, brandTrafficTable(cur, prev, th, false), partial + baseCaveat));
+  }
+
+  if (kind === 'monthly') {
+    const list = (MONTHS.monthly || [CUR_YM]).slice().sort().reverse();
+    const avail = list.filter((ym, i) => list[i + 1]);
+    if (!avail.length) return show('');
+    let ym = TR_SEL.monthly || monthlyYM;
+    if (!avail.includes(ym)) ym = avail[0];
+    const pym = list[list.indexOf(ym) + 1];
+    const opts = avail.map(x => [x, ymLabel(x)]);
+    const load = x => x === CUR_YM ? Promise.resolve(MONTHLY_CUR) : fetchMonthFile(`monthly_${x}.json`);
+    show(trPanel(th, kind, opts, ym, ymLabel(pym) + ' → ' + ymLabel(ym), `<div class="tr-empty">${t('monthLoading')}</div>`, baseCaveat));
+    Promise.all([load(ym), load(pym)]).then(([c, p]) => {
+      const dc = c.daysElapsed || c.daysInMonth || 1, dp = p.daysElapsed || p.daysInMonth || 1;
+      const pick = v => v.monthTotal;
+      const period = th ? `${ymLabel(pym)} · ${dp} วัน → ${ymLabel(ym)} · ${dc} วัน` : `${ymLabel(pym)} · ${dp} days → ${ymLabel(ym)} · ${dc} days`;
+      const cav = (ym === CUR_YM
+          ? (th ? `⚠️ เดือนนี้ยังไม่จบ ยอดรวมมีแค่ ${dc} วัน เทียบกับเดือนก่อนเต็ม ${dp} วัน จึงต่ำกว่าโดยธรรมชาติ ให้ดูอัตราเข้าดูและค่าต่อชั่วโมงไลฟ์เป็นหลักจนกว่าจะจบเดือน · `
+                : `⚠️ Month in progress: ${dc} day(s) of totals vs a full ${dp}-day month, so totals run lower; rely on view rate and per-live-hour figures until month end · `)
+          : (dc !== dp ? (th ? `ยอดรวมทั้งเดือน (${dp} วัน กับ ${dc} วัน) · ` : `Monthly totals (${dp} vs ${dc} days) · `) : (th ? 'ยอดรวมทั้งเดือน · ' : 'Monthly totals · ')))
+        + baseCaveat;
+      show(trPanel(th, kind, opts, ym, period, brandTrafficTable(trFromTotals(c.brands, pick), trFromTotals(p.brands, pick), th, true, ym === CUR_YM), cav));
+    }).catch(() => show(trPanel(th, kind, opts, ym, '', `<div class="tr-empty">${th ? 'โหลดข้อมูลเดือนไม่สำเร็จ' : 'Could not load month data'}</div>`, baseCaveat)));
+  }
 }
 
 function renderMonthly() {
   setMCMode(false);
   showMonthBar('monthly');
-  renderMonthlyTraffic();
+  renderTraffic('monthly');
   const sorted = Object.entries(MONTHLY.brands).sort((a,b) => b[1].monthTotal.gmv - a[1].monthTotal.gmv);
   document.getElementById('metaLine').textContent = t('metaMonthly')(MONTHLY.monthLabel, MONTHLY.daysElapsed);
   document.getElementById('footTime').textContent = MONTHLY.generatedAt;
@@ -2067,6 +2424,7 @@ function escHtml(x) {
 function renderMC() {
   setMCMode(true);
   showMonthBar('mc');
+  TR_TOKEN++;   // ยกเลิกตารางทราฟฟิกที่กำลังโหลดค้าง
   document.getElementById('monthlyTrafficWrap').hidden = true;
   const mcs = (MC && MC.mcs) || [];
   renderBrandBar();
@@ -2155,21 +2513,55 @@ function renderSchedule() {
     `<span><i class="sched-sw" style="background:var(--surface-2)"></i>${t('schedOff')}</span>`;
 }
 
+// การ์ดแบรนด์แบบกราฟ: ตัวเลขรวม (ช่องเล็ก) + bullet chart เทียบเป้า (แถบ = ค่าจริง, ขีด = เป้า) + การมีส่วนร่วม
+// เอาจุดแข็ง/จุดอ่อน/คำแนะนำออกแล้วตามที่ขอ
+function fmtCompact(v) {
+  v = v || 0;
+  return v >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : v >= 1e4 ? (v / 1e3).toFixed(1) + 'K' : Math.round(v).toLocaleString('en-US');
+}
 function cardHtml(brand, d, rail, metrics, chip, subLine) {
-  const ins = d.insights || {strengths:[], weaknesses:[], recommendations:[]};
-  const metricRows = CARD_METRICS.map(([key, lk, fmt]) => {
-    const st = metricStatus(key, metrics[key] || 0, brand);
-    return `<div class="metric"><span class="k">${t(lk)}</span><span class="v ${st}">${fmt(metrics[key] || 0)}</span></div>`;
+  const th = LANG === 'th';
+  const m = k => metrics[k] || 0;
+  const tile = (lk, v) => `<div class="ktile"><div class="kk">${t(lk)}</div><div class="kv">${v}</div></div>`;
+  const tiles = [
+    tile('m_orders', fmtInt(m('orders'))), tile('m_customers', fmtInt(m('customers'))),
+    tile('m_gmvhr', fmtMoney(m('gmv_per_hour'))), tile('m_ordershr', m('orders_per_hour').toFixed(1)),
+    tile('m_views', fmtCompact(m('views'))), tile('m_impr', fmtCompact(m('impressions'))),
+  ];
+  if (m('ad_spend') > 0) tiles.push(tile('m_adspend', fmtMoney(m('ad_spend'))), tile('m_roas', m('roas').toFixed(2) + 'x'));
+
+  // [key, labelKey, formatter] — เรียงตามเส้นทางลูกค้า: เห็น → เข้าดู → คลิก → ซื้อ แล้วตามด้วยคุณภาพ
+  // ความยาวแถบตั้งทีหลังใน scaleCardBars(): เทียบกับแบรนด์ที่ค่าสูงสุดในหน้า (ตัวเดียวกัน = สเกลเดียวกัน)
+  const pf = v => v.toFixed(2) + '%';
+  const bullets = [
+    ['tap_through_rate', 'm_tap', pf],
+    ['live_ctr', 'm_livectr', pf],
+    ['ctr', 'm_ctr', pf],
+    ['ctor', 'm_ctor', pf],
+    ['aov', 'm_aov', fmtMoney],
+    ['follow_rate', 'm_follow', pf],
+    ['avg_view_duration', 'm_avgdur', fmtDur],
+  ].map(([k, lk, f]) => {
+    const v = m(k);
+    return `<div class="bul" title="${t(lk)} ${f(v)}">
+      <div class="bl">${t(lk)}</div>
+      <div class="bt"><span class="bf" data-k="${k}" data-v="${v}"></span></div>
+      <div class="bv">${f(v)}</div>
+    </div>`;
   }).join('');
+
+  const eng = [['m_newf', 'new_followers'], ['m_comments', 'comments'], ['m_shares', 'shares'], ['m_likes', 'likes']]
+    .map(([lk, k]) => `<div class="eg"><div class="ev">${fmtCompact(m(k))}</div><div class="ek">${t(lk)}</div></div>`).join('');
+
   return `<div class="card" data-brand="${brand}" data-label="${d.meta.label || brand}" style="--rail:${rail}">
     <div class="card-head"><div class="name">${d.meta.emoji} ${d.meta.label || brand}</div></div>
     <div class="card-sub">${subLine}</div>
     <div class="hero"><span class="num">${fmtMoney(metrics.gmv)}</span>${chip}</div>
-    <div class="metrics">${metricRows}</div>
-    ${ins.strengths.length ? `<div class="insight-block"><div class="insight-head good">${t('strengths')}</div><ul class="insight-list">${insBullets(ins.strengths)}</ul></div>` : ''}
-    ${ins.weaknesses.length ? `<div class="insight-block"><div class="insight-head bad">${t('weaknesses')}</div><ul class="insight-list">${insBullets(ins.weaknesses)}</ul></div>` : ''}
-    ${(ins.recommendations && ins.recommendations.length) ? `<div class="rec-block"><div class="insight-head rec">${t('recs')}</div><ul class="rec-list">${insBullets(ins.recommendations)}</ul></div>` : ''}
-    ${metricGuideHtml(metrics, brand)}
+    <div class="ktiles">${tiles.join('')}</div>
+    <div class="csec">${th ? 'ตัวชี้วัด' : 'Metrics'} <span class="csec-n">${th ? 'แถบเต็ม = แบรนด์ที่สูงสุดในหน้านี้' : 'full bar = highest brand on this page'}</span></div>
+    <div class="buls">${bullets}</div>
+    <div class="csec">${th ? 'การมีส่วนร่วม' : 'Engagement'}</div>
+    <div class="engs">${eng}</div>
   </div>`;
 }
 
@@ -2213,6 +2605,7 @@ async function pickMonth(kind, ym) {
     if (kind === 'monthly') {
       MONTHLY = ym === CUR_YM ? MONTHLY_CUR : await fetchMonthFile(`monthly_${ym}.json`);
       monthlyYM = ym;
+      TR_SEL.monthly = null;   // เปลี่ยนเดือนด้านบน → ตารางทราฟฟิกตามเดือนนั้น
       renderMonthly();
     } else {
       MC_BRANDS[mcBrand] = ym === CUR_YM ? MC_CUR[mcBrand] : await fetchMonthFile(`mc_${mcBrand}_${ym}.json`);
