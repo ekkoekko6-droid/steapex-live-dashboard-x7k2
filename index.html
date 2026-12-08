@@ -582,6 +582,27 @@
     .traffic-bars { grid-template-columns: 86px 1fr 72px; }
   }
 
+  /* สถานะล็อกอิน TikTok ต่อช่อง (08/12/2026) — 2 ชุด: ไลฟ์สด (Mac, ดึงสด) / รายงาน (VPS, ตอน build) */
+  .loginbox { margin: -6px 0 22px; }
+  .lg-banner { padding: 10px 14px; border-radius: 10px; font-size: 14px; line-height: 1.5; margin-bottom: 8px; }
+  .lg-banner.warn { border: 1px solid rgba(217,138,11,.55); background: rgba(217,138,11,.12); }
+  .lg-banner.bad  { border: 1px solid rgba(229,72,77,.6); background: rgba(229,72,77,.12); }
+  .lg-banner b { font-weight: 700; }
+  .lg-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--text-muted); }
+  .lg-tools button { appearance: none; background: transparent; border: 1px solid var(--border); color: var(--text);
+    border-radius: 999px; padding: 3px 12px; font: inherit; font-size: 12px; cursor: pointer; }
+  .lg-tools button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .lg-rows { margin-top: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 4px 14px; }
+  .lg-row { display: grid; grid-template-columns: minmax(130px, 200px) 1fr 1fr; gap: 10px; align-items: baseline;
+    padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .lg-row:last-child { border-bottom: 0; }
+  .lg-name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lg-k { color: var(--text-muted); margin-right: 4px; }
+  .lg-v { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .lg-v small { font-weight: 400; color: var(--text-muted); margin-left: 3px; }
+  .lg-warn { color: #d98a0b; } .lg-bad { color: #e5484d; } .lg-na { color: var(--text-muted); font-weight: 400; }
+  @media (max-width: 640px) { .lg-row { grid-template-columns: 1fr; gap: 2px; } }
+
   [hidden] { display: none !important; }
 </style>
 
@@ -617,6 +638,9 @@
     </div>
     <div class="upd-item updating" id="updatingPill" hidden><span class="pulse"></span> <span class="upd-v" id="updatingText"></span></div>
   </div>
+
+  <!-- สถานะล็อกอิน TikTok ต่อช่อง — ไลฟ์สด (ดึงสดจาก realtime) / รายงาน (ชุด VPS ตอน build) -->
+  <div class="loginbox" id="loginBox" hidden></div>
 
   <!-- เลือกเดือนย้อนหลัง — โผล่เฉพาะแท็บรายเดือนกับแท็บ MC -->
   <div class="monthbar" id="monthBar" hidden>
@@ -2856,6 +2880,107 @@ bdSetUnitForTab('btnWeekly');
 updateCountdown();
 setInterval(updateCountdown, 60000);
 renderWeekly();
+
+// ── สถานะล็อกอิน TikTok ต่อช่อง (เจ้าของขอ 08/12/2026) ───────────────────────────
+// ล็อกอิน 2 ชุดหลุดแยกกันได้: "ไลฟ์สด" = session บน Mac ที่หน้า realtime ใช้ (ดึงสดจาก /live-test ทุก 5 นาที)
+// "รายงาน" = session บน VPS ที่ pipeline ใช้ดึงรายงาน (SESSIONS ฝังตอน build ทุก 2 ชม.)
+// ข้อความ/สี/เกณฑ์เดียวกับหน้า realtime.html: ≤7 วันเหลือง ≤3 วันหรือหลุดแดง · นับวันตามปฏิทินไทย
+// ส่วนนี้แยกขาดจากตัวเลขรายงาน — โหลดไม่ได้ก็แค่ไม่โชว์ ไม่กระทบส่วนอื่น
+const SESSIONS = {"built_at": "2026-12-08T11:03:44+07:00", "brands": [{"brand": "STEAPEX", "label": "STEAPEX", "emoji": "👟", "expires": "2027-05-13T13:22:29+07:00", "lost_at": null, "checked_at": null}, {"brand": "COROLLA", "label": "COROLLA", "emoji": "👠", "expires": "2027-06-05T11:17:46+07:00", "lost_at": null, "checked_at": "2026-12-08T11:02:05+07:00"}, {"brand": "COROLLA_MJ", "label": "COROLLA MARY JANE", "emoji": "🎀", "expires": "2027-02-28T14:49:18+07:00", "lost_at": null, "checked_at": null}, {"brand": "MOSSDOOM", "label": "MOSSDOOM", "emoji": "🌲", "expires": "2027-02-03T09:55:34+07:00", "lost_at": null, "checked_at": null}, {"brand": "BOSTANTENBAG", "label": "BOSTANTENBAG", "emoji": "👜", "expires": "2027-06-05T10:43:29+07:00", "lost_at": null, "checked_at": null}, {"brand": "BOSTANTENSHOE", "label": "BOSTANTENSHOE", "emoji": "👞", "expires": "2026-12-30T17:51:46+07:00", "lost_at": null, "checked_at": null}, {"brand": "BOSTANTENSHOE_ARK", "label": "BOSTANTENSHOE ARK", "emoji": "🥾", "expires": "2027-02-28T16:29:24+07:00", "lost_at": null, "checked_at": null}, {"brand": "AGEFREE", "label": "AGEFREE", "emoji": "✨", "expires": "2026-12-30T17:49:30+07:00", "lost_at": null, "checked_at": null}, {"brand": "AGEFREE_2", "label": "AGEFREE 2", "emoji": "🌟", "expires": "2027-02-28T15:04:50+07:00", "lost_at": null, "checked_at": null}, {"brand": "WESTBRONCO", "label": "WESTBRONCO", "emoji": "🤠", "expires": "2026-12-30T17:35:38+07:00", "lost_at": null, "checked_at": null}, {"brand": "STEAPEX3", "label": "STEAPEX 3", "emoji": "🆕", "expires": "2027-03-06T17:08:20+07:00", "lost_at": null, "checked_at": null}, {"brand": "MOSSDOOM_TH", "label": "mossdoom 2", "emoji": "🌳", "expires": "2027-05-01T11:57:45+07:00", "lost_at": null, "checked_at": null}, {"brand": "BOSTANTEN_MAN", "label": "bostanten man", "emoji": "👨", "expires": "2027-05-02T13:12:28+07:00", "lost_at": null, "checked_at": null}]};
+const RT_API = 'https://66-42-59-215.sslip.io/live-test?brand=all';
+const LG_WARN = 7, LG_BAD = 3;
+let RT_LOGIN = null, LG_SHOW_ALL = false;
+const LG_T = {
+  th: { live: 'ไลฟ์สด:', rep: 'รายงาน:', gone: 'หลุดแล้ว — สแกนเลย', today: 'วันนี้ต้องสแกน', tmr: 'พรุ่งนี้ต้องสแกน',
+        left: n => `อีก ${n} วันต้องสแกน`, exp: d => `(หมด ${d})`, unknown: 'ไม่รู้วันหมด', nofile: 'ไม่มีไฟล์ล็อกอิน', loading: 'กำลังโหลด…',
+        ban: l => `ต้องสแกนล็อกอิน TikTok ใหม่: ${l} — ดับเบิลคลิกปุ่มลัด "สแกนล็อกอินช่อง TikTok" บนเครื่อง office`,
+        allOk: 'ล็อกอิน TikTok ปกติทุกช่อง', showAll: n => `ดูทุกช่อง (${n})`, hide: 'ซ่อน',
+        note: 'ไลฟ์สด = หน้า realtime (Mac mini) · รายงาน = ข้อมูลแดชบอร์ดนี้ (VPS) — ตอนสแกนตอบ y ส่ง VPS ด้วย ป้ายรายงานจะเปลี่ยนในรอบอัปเดตถัดไป' },
+  en: { live: 'Live:', rep: 'Reports:', gone: 'Logged out — scan now', today: 'Scan today', tmr: 'Scan tomorrow',
+        left: n => `Scan in ${n} days`, exp: d => `(expires ${d})`, unknown: 'Expiry unknown', nofile: 'No login file', loading: 'Loading…',
+        ban: l => `TikTok login needs a new scan: ${l} — double-click the "สแกนล็อกอินช่อง TikTok" shortcut on the office PC`,
+        allOk: 'TikTok logins OK for all channels', showAll: n => `Show all channels (${n})`, hide: 'Hide',
+        note: 'Live = realtime page (Mac mini) · Reports = this dashboard (VPS) — answer y to "send to VPS" when scanning; the Reports badge updates on the next refresh' },
+};
+const lgT = k => (LG_T[LANG] || LG_T.th)[k];
+const lgYmd = t => new Date(t).toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' });
+function lgInfo(expires, lostAt, missing) {
+  if (missing) return { n: -1, lvl: 'bad', main: lgT('nofile'), sub: '' };
+  const t = expires ? new Date(expires) : null, ok = t && !isNaN(t);
+  if (!ok && !lostAt) return { n: 99999, lvl: 'na', main: lgT('unknown'), sub: '' };
+  const n = lostAt || t <= Date.now() ? -1 : Math.round((Date.parse(lgYmd(t)) - Date.parse(lgYmd(Date.now()))) / 86400000);
+  const d = ok ? t.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', timeZone: 'Asia/Bangkok' }) : '';
+  return { n, lvl: n <= LG_BAD ? 'bad' : n <= LG_WARN ? 'warn' : 'ok',
+           main: n < 0 ? lgT('gone') : n === 0 ? lgT('today') : n === 1 ? lgT('tmr') : lgT('left')(n),
+           sub: n >= 0 && d ? lgT('exp')(d) : '' };
+}
+function lgEl(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function lgCell(key, info) {
+  const c = lgEl('div'); c.append(lgEl('span', 'lg-k', lgT(key)));
+  if (!info) { c.append(lgEl('span', 'lg-v lg-na', RT_LOGIN === null ? lgT('loading') : '—')); return c; }
+  const v = lgEl('span', `lg-v${info.lvl === 'ok' ? '' : ' lg-' + info.lvl}`, info.main);
+  if (info.sub) v.append(lgEl('small', null, info.sub));
+  c.append(v); return c;
+}
+function renderLogin() {
+  const box = document.getElementById('loginBox');
+  const list = (SESSIONS && SESSIONS.brands) || [];
+  if (!list.length) { box.hidden = true; return; }
+  const rows = list.map(r => {
+    const rt = RT_LOGIN && RT_LOGIN[r.brand];
+    const live = rt ? lgInfo(rt.session_expires, rt.login_lost_at) : null;
+    const rep = lgInfo(r.expires, r.lost_at, r.missing);
+    const worst = [live, rep].filter(x => x && x.lvl !== 'na').reduce((m, x) => Math.min(m, x.n), 99999);
+    return { r, live, rep, worst, bad: [live, rep].some(x => x && (x.lvl === 'warn' || x.lvl === 'bad')) };
+  }).sort((a, b) => a.worst - b.worst || String(a.r.label).localeCompare(String(b.r.label)));
+  const need = rows.filter(x => x.bad);
+  box.replaceChildren();
+  if (need.length) {
+    const items = need.map(x => {
+      const parts = [];
+      if (x.live && x.live.lvl !== 'ok' && x.live.lvl !== 'na') parts.push(`${lgT('live')} ${x.live.main}`);
+      if (x.rep.lvl !== 'ok' && x.rep.lvl !== 'na') parts.push(`${lgT('rep')} ${x.rep.main}`);
+      return `${x.r.label} (${parts.join(' · ')})`;
+    });
+    const anyBad = need.some(x => [x.live, x.rep].some(i => i && i.lvl === 'bad'));
+    box.append(lgEl('div', `lg-banner ${anyBad ? 'bad' : 'warn'}`, lgT('ban')(items.join(' · '))));
+  }
+  const tools = lgEl('div', 'lg-tools');
+  if (!need.length) tools.append(lgEl('span', null, '✓ ' + lgT('allOk')));
+  const btn = lgEl('button', null, LG_SHOW_ALL ? lgT('hide') : lgT('showAll')(rows.length));
+  btn.type = 'button'; btn.setAttribute('aria-expanded', String(LG_SHOW_ALL));
+  btn.addEventListener('click', () => { LG_SHOW_ALL = !LG_SHOW_ALL; renderLogin(); });
+  tools.append(btn);
+  box.append(tools);
+  const shown = LG_SHOW_ALL ? rows : need;
+  if (shown.length) {
+    const wrap = lgEl('div', 'lg-rows');
+    shown.forEach(x => {
+      const row = lgEl('div', 'lg-row');
+      row.append(lgEl('div', 'lg-name', `${x.r.emoji || ''} ${x.r.label}`.trim()), lgCell('live', x.live), lgCell('rep', x.rep));
+      wrap.append(row);
+    });
+    box.append(wrap);
+    if (LG_SHOW_ALL) { const n = lgEl('div', 'lg-tools', lgT('note')); n.style.marginTop = '6px'; box.append(n); }
+  }
+  box.hidden = false;
+}
+async function loadRtLogin() {
+  try {
+    const r = await fetch(`${RT_API}&t=${Date.now()}`, { cache: 'no-store' });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const m = {};
+    ((await r.json()).brands || []).forEach(d => { if (d && d.brand) m[d.brand] = d; });
+    RT_LOGIN = m;
+  } catch (e) {
+    if (RT_LOGIN === null) RT_LOGIN = {};     // ดึงไม่ได้ → ป้ายไลฟ์สดเป็น "—" ไม่ค้าง "กำลังโหลด"
+  }
+  renderLogin();
+}
+document.getElementById('btnLang').addEventListener('click', renderLogin);
+renderLogin();
+loadRtLogin();
+setInterval(loadRtLogin, 5 * 60 * 1000);
 </script>
 
 </html>
