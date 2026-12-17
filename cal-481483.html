@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>ตารางงาน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<!--
+  ตารางงานคุณปอ (17/12/2026) — หน้านี้ไม่มีนัดสักรายการ · นัดมาจาก VPS (/refresh/owner-calendar) หลังใส่รหัสถูกเท่านั้น
+  รหัสแยกจากหน้าประเมิน MC · จำในเครื่องด้วยกุญแจ owncal_key (ไม่ปนกับ mcnotes_key ของหน้า MC ที่อยู่โดเมนเดียวกัน)
+  ข้อความจากปฏิทินใส่ด้วย textContent เท่านั้น (ไม่ใช้ innerHTML กับข้อมูลนัด)
+-->
+<style>
+:root{
+  --paper:#fbfaf8; --card:#ffffff; --ink:#1b1714; --muted:#6c635b; --line:#e7e1da; --soft:#f3eee8;
+  --accent:#e2590f; --accent-soft:#fde9dc; --accent-ink:#a63f06; --bad:#b3261e;
+  --b-STEAPEX:#e2590f; --b-COROLLA:#1d5fa8; --b-WESTBRONCO:#6b4c2a; --b-AGEFREE:#1f7a4d; --b-BOSTANTENSHOE:#7a3e9d; --b-GEN:#6c635b;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#151311; --card:#1e1b18; --ink:#f1ece6; --muted:#a69c92; --line:#36302b; --soft:#27231f;
+    --accent:#ff7a33; --accent-soft:#3a2416; --accent-ink:#ffb489; --bad:#ff8a80;
+    --b-STEAPEX:#ff7a33; --b-COROLLA:#6fa8e8; --b-WESTBRONCO:#c79a68; --b-AGEFREE:#5cc28f; --b-BOSTANTENSHOE:#c08ae0; --b-GEN:#a69c92;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#151311; --card:#1e1b18; --ink:#f1ece6; --muted:#a69c92; --line:#36302b; --soft:#27231f;
+  --accent:#ff7a33; --accent-soft:#3a2416; --accent-ink:#ffb489; --bad:#ff8a80;
+  --b-STEAPEX:#ff7a33; --b-COROLLA:#6fa8e8; --b-WESTBRONCO:#c79a68; --b-AGEFREE:#5cc28f; --b-BOSTANTENSHOE:#c08ae0; --b-GEN:#a69c92;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 80px}
+h1{font:700 26px/1.2 "Bai Jamjuree",sans-serif;margin:4px 0 2px}
+.eyebrow{font:600 12px/1.4 "Bai Jamjuree",sans-serif;letter-spacing:.06em;color:var(--accent-ink);text-transform:uppercase}
+.note{color:var(--muted);font-size:13px}
+.keybox{background:var(--accent-soft);border-radius:12px;padding:14px;margin:16px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.keybox input{flex:1 1 180px;min-width:0;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+button,.btn{font:500 14px/1 "IBM Plex Sans Thai",sans-serif;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.err{color:var(--bad);font-size:13px;width:100%}
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);padding:10px 0 8px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.chip{flex:0 0 auto;padding:7px 12px;font-size:13px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip .n{opacity:.65;margin-left:4px;font-size:12px}
+.tools{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:8px;flex-wrap:wrap}
+.day{margin:18px 0 0}
+.day h2{font:600 15px/1.3 "Bai Jamjuree",sans-serif;margin:0 0 8px;color:var(--muted);display:flex;gap:8px;align-items:baseline}
+.day.today h2{color:var(--accent-ink)}
+.day.today h2::after{content:"วันนี้";font:600 11px/1 "IBM Plex Sans Thai";background:var(--accent);color:#fff;padding:4px 8px;border-radius:999px}
+.day.past{opacity:.62}
+.ev{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px;display:grid;grid-template-columns:86px 1fr;gap:10px}
+.day.today .ev{border-color:var(--accent)}
+.tm{font:600 13px/1.35 "Bai Jamjuree",sans-serif;color:var(--muted);white-space:nowrap}
+.t{font-weight:600;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;align-items:center}
+.tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;color:#fff}
+.loc{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+details{margin-top:4px}
+summary{font-size:13px;color:var(--muted);cursor:pointer}
+.desc{white-space:pre-wrap;font-size:13px;overflow-wrap:anywhere;margin-top:4px}
+a.gl{font-size:13px;color:var(--accent-ink)}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+@media (max-width:480px){ .ev{grid-template-columns:1fr;gap:2px} h1{font-size:22px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">ส่วนตัว · ปฏิทินหลัก</div>
+  <h1>ตารางงาน</h1>
+  <p class="note" id="sub">ใส่รหัสเพื่อดูตาราง · ข้อมูลมาจาก Google Calendar อัปเดตทุก ~5 นาที</p>
+
+  <form class="keybox" id="kf" autocomplete="off">
+    <input id="kin" type="password" placeholder="รหัส" aria-label="รหัส" autocomplete="current-password">
+    <button class="primary" type="submit">เปิด</button>
+    <label class="note"><input type="checkbox" id="kremember" checked> จำในเครื่องนี้</label>
+    <div class="err" id="kerr" role="alert"></div>
+  </form>
+
+  <div id="app" hidden>
+    <div class="bar">
+      <div class="chips" id="chips" role="group" aria-label="กรองตามแบรนด์"></div>
+      <div class="tools">
+        <span class="note" id="info"></span>
+        <span>
+          <button type="button" id="btoday">ไปวันนี้</button>
+          <button type="button" id="breload">โหลดใหม่</button>
+          <button type="button" id="bout">ออก</button>
+        </span>
+      </div>
+    </div>
+    <div id="list"></div>
+  </div>
+</div>
+<script>
+"use strict";
+const API = "https://66-42-59-215.sslip.io/refresh/owner-calendar";
+const LS = "owncal_key", LSF = "owncal_filter";
+const GEN = "ทั่วไป";
+const LABEL = {STEAPEX:"STEAPEX", COROLLA:"COROLLA", WESTBRONCO:"WESTBRONCO", AGEFREE:"AGEFREE", BOSTANTENSHOE:"BOSTANTENSHOE"};
+const DOW = ["อา.","จ.","อ.","พ.","พฤ.","ศ.","ส."];
+const MON = ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+const $ = id => document.getElementById(id);
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}, del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let KEY = store.get(LS) || "", DATA = null, FILTER = store.get(LSF) || "ALL";
+
+function el(tag, cls, text){ const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+function ymd(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function addDays(s,n){ const [y,m,d]=s.split("-").map(Number); const x=new Date(y,m-1,d+n); return ymd(x); }
+function thDate(s){ const [y,m,d]=s.split("-").map(Number); const x=new Date(y,m-1,d); return DOW[x.getDay()]+" "+d+" "+MON[m-1]+" "+(y+543); }
+function bkkToday(){ return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Bangkok"}).format(new Date()); }
+function hm(iso){ return iso.slice(11,16); }
+
+async function load(fresh){
+  $("kerr").textContent = "";
+  let r, j;
+  try{
+    r = await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:KEY,action:"list",fresh:!!fresh}),cache:"no-store"});
+    j = await r.json().catch(()=>({}));
+  }catch(e){ $("kerr").textContent="เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง"; return false; }
+  if(r.status===401){ store.del(LS); KEY=""; lock(); $("kerr").textContent="รหัสไม่ถูกต้อง"; return false; }
+  if(!r.ok || !j.ok){ $("kerr").textContent=j.error||("โหลดไม่ได้ ("+r.status+")"); return false; }
+  DATA = j; render(); return true;
+}
+function lock(){ $("app").hidden=true; $("kf").hidden=false; $("list").replaceChildren(); DATA=null; $("kin").value=""; }
+
+// นัดหนึ่งขึ้นได้หลายวัน (นัดทั้งวันหลายวัน / ข้ามเที่ยงคืน)
+function daysOf(ev){
+  if(ev.ad){ const out=[]; for(let d=ev.s; d<ev.e; d=addDays(d,1)) out.push(d); return out.length?out:[ev.s]; }
+  const s=ev.s.slice(0,10); let e=ev.e.slice(0,10);
+  if(ev.e.slice(11,16)==="00:00" && e>s) e=addDays(e,-1);
+  const out=[]; for(let d=s; d<=e; d=addDays(d,1)) out.push(d); return out;
+}
+function brandsOf(ev){ return ev.b && ev.b.length ? ev.b : [GEN]; }
+function match(ev){ return FILTER==="ALL" || brandsOf(ev).includes(FILTER); }
+
+function renderChips(){
+  const cnt = {ALL:DATA.events.length}; DATA.brands.concat([GEN]).forEach(b=>cnt[b]=0);
+  DATA.events.forEach(ev=>brandsOf(ev).forEach(b=>cnt[b]=(cnt[b]||0)+1));
+  if(!(FILTER in cnt)) FILTER="ALL";
+  const box=$("chips"); box.replaceChildren();
+  [["ALL","ทั้งหมด"]].concat(DATA.brands.map(b=>[b,LABEL[b]||b]), [[GEN,GEN]]).forEach(([id,l])=>{
+    const b=el("button","chip"); b.type="button"; b.setAttribute("aria-pressed", String(FILTER===id)); b.dataset.f=id;
+    b.append(document.createTextNode(l), el("span","n",String(cnt[id]||0)));
+    b.onclick=()=>{ FILTER=id; store.set(LSF,id); render(); };
+    box.append(b);
+  });
+}
+
+function render(){
+  $("kf").hidden=true; $("app").hidden=false;
+  renderChips();
+  const today = bkkToday(), days = {};
+  DATA.events.filter(match).forEach(ev=>daysOf(ev).forEach(d=>{ if(d>=DATA.from && d<=DATA.to) (days[d]=days[d]||[]).push(ev); }));
+  const list=$("list"); list.replaceChildren();
+  const keys = Object.keys(days).sort();
+  if(!keys.includes(today) && today>=DATA.from && today<=DATA.to){ keys.push(today); keys.sort(); days[today]=[]; }
+  keys.forEach(d=>{
+    const sec=el("section","day"+(d===today?" today":d<today?" past":"")); sec.id="d-"+d;
+    sec.append(el("h2",null,thDate(d)));
+    if(!days[d].length) sec.append(el("p","note","ไม่มีนัด"+(FILTER==="ALL"?"":"ในตัวกรองนี้")));
+    days[d].sort((a,b)=>(a.ad===b.ad?0:a.ad?-1:1) || a.s.localeCompare(b.s)).forEach(ev=>sec.append(card(ev,d)));
+    list.append(sec);
+  });
+  if(!keys.length) list.append(el("p","empty","ไม่มีนัดในช่วงนี้"));
+  const n = DATA.events.filter(match).length;
+  $("info").textContent = n+" นัด · "+thDate(DATA.from)+" – "+thDate(DATA.to)+" · อ่านปฏิทินล่าสุด "+DATA.fetched.slice(11,16)+" น.";
+}
+
+function card(ev,d){
+  const c=el("article","ev");
+  let tm;
+  if(ev.ad){ tm = (ev.e>addDays(ev.s,1)) ? "ทั้งวัน\n("+thDate(ev.s).replace(/^\S+ /,"")+" – "+thDate(addDays(ev.e,-1)).replace(/^\S+ /,"")+")" : "ทั้งวัน"; }
+  else{
+    const sd=ev.s.slice(0,10), ed=ev.e.slice(0,10);
+    tm = (sd===d ? hm(ev.s) : "ต่อ") + "–" + (ed===d || (ed>d && hm(ev.e)==="00:00" && addDays(d,1)===ed) ? hm(ev.e) : "ต่อ");
+  }
+  const t=el("div","tm",tm); t.style.whiteSpace="pre-line";
+  const body=el("div");
+  body.append(el("div","t",ev.t));
+  const meta=el("div","meta");
+  brandsOf(ev).forEach(b=>{ const g=el("span","tag",LABEL[b]||b); g.style.background="var(--b-"+(b===GEN?"GEN":b)+")"; meta.append(g); });
+  if(ev.loc) meta.append(el("span","loc","📍 "+ev.loc));
+  body.append(meta);
+  if(ev.d){ const dt=el("details"); dt.append(el("summary",null,"รายละเอียด"), el("div","desc",ev.d)); body.append(dt); }
+  if(ev.u && /^https:\/\/www\.google\.com\/calendar\/event\?eid=[\w-]+$/.test(ev.u)){
+    const a=el("a","gl","เปิดใน Google Calendar"); a.href=ev.u; a.target="_blank"; a.rel="noopener noreferrer"; body.append(a);
+  }
+  c.append(t,body); return c;
+}
+
+function goToday(){ const x=document.getElementById("d-"+bkkToday()); if(x) x.scrollIntoView({block:"start"}); window.scrollBy(0,-110); }
+
+$("kf").onsubmit = async e=>{
+  e.preventDefault(); KEY=$("kin").value.trim(); if(!KEY) return;
+  if(await load()){ if($("kremember").checked) store.set(LS,KEY); else store.del(LS); goToday(); }
+};
+$("btoday").onclick=goToday;
+$("breload").onclick=()=>load(true);
+$("bout").onclick=()=>{ store.del(LS); KEY=""; lock(); };
+if(KEY) load().then(ok=>{ if(ok) goToday(); });
+</script>
+</body>
+</html>
