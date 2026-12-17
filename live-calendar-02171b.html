@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ตารางไลฟ์ทีม STEAPEX · COROLLA</title>
+<title>ตารางไลฟ์ทีม</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -178,7 +178,7 @@ const T={
   days:["MON","TUE","WED","THU","FRI","SAT","SUN"],mon:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]}
 };
 const LAYERS=[["main","Main campaign","แคมเปญหลัก"],["promo","Promotions","โปรโมชัน"],["live","Live schedule","ตารางไลฟ์"],["kol","KOL & Affiliate","KOL & Affiliate"],["content","Content","คอนเทนต์"],["ops","Operation","Operation"]];
-const BRANDS=[["Steapex","#f26b1d"],["Corolla","#2d5bd7"]];
+const BRANDS=[["MOSSDOOM","#1f7a5c"],["Bostanten Women Bag","#2d5bd7"],["Bostanten Men Bag","#0f3d8a"],["Age Free","#c2417e"],["Corolla","#e08a1e"],["Steapex","#7a52d6"],["Westbronco","#a0622a"]];
 const CAL="Google Calendar";
 const bc=b=>(BRANDS.find(x=>x[0]===b)||[0,"#5b6472"])[1];
 const $=i=>document.getElementById(i);
@@ -204,7 +204,7 @@ function toast(msg,canUndo,ms){$("tmsg").textContent=msg;$("undo").style.display
 function applyLang(){
  document.documentElement.lang=S.lang;
  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
- $("q").placeholder=t("q");document.title=t("title")+" STEAPEX · COROLLA";
+ $("q").placeholder=t("q");document.title=t("title");
  document.querySelectorAll("#lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===S.lang));
  $("fBr").innerHTML=BRANDS.map(b=>`<option>${esc(b[0])}</option>`).join("");
  $("fL").innerHTML=LAYERS.map(l=>`<option value="${l[0]}">${esc(nm(l))}</option>`).join("");
@@ -360,7 +360,7 @@ const icsEsc=s=>String(s||"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(
 const utc=a=>{const d=new Date(Date.UTC(a[0],a[1],a[2],a[3]-7,a[4]));return d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())+"T"+pad(d.getUTCHours())+pad(d.getUTCMinutes())+"00Z"};
 function buildIcs(list){
  const stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
- const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//STEAPEX COROLLA//Live Calendar//TH","CALSCALE:GREGORIAN","METHOD:PUBLISH","X-WR-CALNAME:"+icsEsc("ตารางไลฟ์ทีม STEAPEX · COROLLA"),"X-WR-TIMEZONE:Asia/Bangkok"];
+ const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//STEAPEX//Live Calendar//TH","CALSCALE:GREGORIAN","METHOD:PUBLISH","X-WR-CALNAME:"+icsEsc("ตารางไลฟ์ทีม"),"X-WR-TIMEZONE:Asia/Bangkok"];
  list.forEach(e=>{
   const p=calParts(e);
   L.push("BEGIN:VEVENT","UID:"+e.id+"@live-calendar.steapex","DTSTAMP:"+stamp);
