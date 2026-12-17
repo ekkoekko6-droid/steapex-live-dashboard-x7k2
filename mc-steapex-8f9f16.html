@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ประเมิน MC STEAPEX</title>
+<meta name="claude:search" content="หน้าประเมินผล MC ไลฟ์ของ STEAPEX เทียบยอดช่วงนี้กับวันเดียวกันของเดือนก่อน แยกรายคนและทั้งทีม พร้อมอันดับ MC และตารางนัดคุยรายสัปดาห์ที่จดบันทึกและติ๊กว่าคุยแล้วได้ หน้าตาเป็นแดชบอร์ดการ์ดตัวเลขและตาราง">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* จัดหน้าใหม่ 11/12/2026: แถบเลือกคนอย่างเดียว -> หน้าคน (ตาราง 4 ข้อ + แท็บ ไกด์/รายวัน/หนังสือ PIP จาก VPS ด้วยรหัส)
+   หรือ ภาพรวมทีม (ผลทุกคน · อันดับ · แคมเปญ/ปกติ · ตารางนัด · สัปดาห์ · จุดแก้ในชีต) */
+:root{
+  --paper:#fbfaf8; --card:#ffffff; --ink:#1b1714; --muted:#6c635b; --line:#e7e1da; --soft:#f3eee8;
+  --accent:#e2590f; --accent-soft:#fde9dc; --accent-ink:#a63f06;
+  --good:#1f7a4d; --good-soft:#e1f2e8; --warn:#b35c00; --warn-soft:#fdeed9;
+  --f-display:"Bai Jamjuree","IBM Plex Sans Thai",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans Thai","Leelawadee UI",system-ui,sans-serif;
+  --f-num:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#161311; --card:#1f1b18; --ink:#f2ece6; --muted:#a99d92; --line:#332d28; --soft:#29231f;
+  --accent:#dc6420; --accent-soft:#3a2416; --accent-ink:#ffb185;
+  --good:#5fd39a; --good-soft:#163024; --warn:#f0a450; --warn-soft:#382713; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#161311; --card:#1f1b18; --ink:#f2ece6; --muted:#a99d92; --line:#332d28; --soft:#29231f;
+  --accent:#dc6420; --accent-soft:#3a2416; --accent-ink:#ffb185;
+  --good:#5fd39a; --good-soft:#163024; --warn:#f0a450; --warn-soft:#382713; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-block:22px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:30px}
+h1,h2,h3{font-family:var(--f-display);line-height:1.25;margin:0;text-wrap:balance}
+h1{font-size:clamp(24px,4vw,34px);font-weight:700}
+h2{font-size:20px;font-weight:700}
+h3{font-size:16px;font-weight:600}
+p{margin:0}
+.num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+.eyebrow{font-family:var(--f-display);font-size:12px;letter-spacing:.1em;color:var(--accent-ink);font-weight:600}
+.note{font-size:13px;color:var(--muted)}
+section{display:grid;gap:12px;min-width:0}
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+header{display:grid;gap:8px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* วิธีอ่าน */
+.howto{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);background:var(--soft);border-radius:10px;padding:9px 14px}
+.howto b{color:var(--ink)}
+
+/* แถบเลือกคน + ช่วง */
+.bar{position:sticky;top:0;z-index:6;background:var(--paper);border-bottom:1px solid var(--line);padding:10px 0;display:grid;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.row .lab{font:600 13px var(--f-display);color:var(--muted);min-width:44px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px var(--f-display);padding:5px 13px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chip.sm{font-size:13px;padding:3px 11px}
+
+/* การ์ดตัวชี้วัด */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:2px}
+.kpi .k{font:600 13.5px var(--f-display);color:var(--muted)}
+.kpi .v{font:600 24px var(--f-num);letter-spacing:-.02em}
+.kpi .p{font-size:13px;color:var(--muted)}
+.kpi .d{font-size:12px;color:var(--muted)}
+.chg{display:inline-flex;align-items:center;gap:3px;font:700 13px var(--f-display);padding:1px 8px;border-radius:999px;white-space:nowrap}
+.chg.up{background:var(--good-soft);color:var(--good)} .chg.down{background:var(--warn-soft);color:var(--warn)} .chg.flat{background:var(--soft);color:var(--muted)}
+.summary{font-size:15px;background:var(--accent-soft);border-radius:10px;padding:10px 14px}
+.summary b{font-family:var(--f-display)}
+
+/* ตาราง */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:middle}
+th:first-child,td:first-child{text-align:left}
+thead th{font:600 12.5px var(--f-display);color:var(--muted);background:var(--soft);white-space:normal;min-width:84px;line-height:1.3}
+tbody tr:last-child td{border-bottom:0}
+tr.total td{font-weight:600;background:var(--soft)}
+tr.click{cursor:pointer} tr.click:hover td{background:var(--accent-soft)}
+.cv{display:flex;justify-content:flex-end;align-items:center;gap:6px;line-height:1.3}
+.cv b{font-family:var(--f-num);font-weight:600}
+.cv i{font-style:normal;font-size:11.5px;color:var(--muted);font-family:var(--f-num)}
+.name{font:600 15px var(--f-display)}
+.score{font:700 13px var(--f-display);padding:2px 9px;border-radius:999px;background:var(--soft)}
+.score.hi{background:var(--good-soft);color:var(--good)} .score.lo{background:var(--warn-soft);color:var(--warn)}
+.pill{display:inline-block;font:600 12px var(--f-display);padding:1px 8px;border-radius:999px;white-space:nowrap;background:var(--accent-soft);color:var(--accent-ink)}
+
+/* การ์ดบุคคล */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.pbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:6px;align-content:start;min-width:0}
+.pbox h3{font-size:14.5px;color:var(--muted)}
+.pbox ul{margin:0;padding-left:18px;display:grid;gap:3px}
+.big{font:700 18px var(--f-display)}
+.tgt{font-size:13.5px}
+.tgt td,.tgt th{padding:5px 6px}
+.ok{color:var(--good);font-weight:700} .no{color:var(--warn);font-weight:700}
+.rk{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:999px;font:700 14px var(--f-num);background:var(--soft)}
+.rk.r1{background:var(--accent);color:#fff} .rk.r2,.rk.r3{background:var(--accent-soft);color:var(--accent-ink)}
+.rk.g{background:var(--good-soft);color:var(--good)} .rk.b{background:var(--warn-soft);color:var(--warn)}
+.rc{display:flex;justify-content:flex-end;align-items:center;gap:8px}.rc .rk{min-width:26px;height:26px;font-size:13px}
+.tag{white-space:normal;text-align:left;min-width:150px}.tg{display:inline-block;font:600 12px var(--f-display);padding:1px 7px;margin:1px 3px 1px 0;border-radius:999px;white-space:nowrap}
+.tag.ok .tg{background:var(--good-soft)}.tag.no .tg{background:var(--warn-soft)}
+.rs{font:600 11.5px var(--f-num);color:var(--muted)} .rs.top{color:var(--good)} .rs.bot{color:var(--warn)}
+tr.me td{background:var(--accent-soft)}
+
+/* นัดคุย */
+.mtg td{white-space:normal;vertical-align:top}
+.when{font-family:var(--f-num);font-weight:600}
+.mini{display:grid;grid-template-columns:auto auto auto;gap:2px 8px;font-size:13px;align-items:center;justify-content:start}
+.mini span:nth-child(3n+1){color:var(--muted)}
+.mini span{white-space:nowrap}
+.agenda{margin:0;padding-left:18px;display:grid;gap:2px;min-width:200px;text-align:left}
+textarea{width:100%;min-width:180px;min-height:54px;font:14px var(--f-body);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 8px;resize:vertical}
+.done{display:flex;gap:6px;align-items:center;font-size:13px;white-space:nowrap}
+.done input{width:18px;height:18px;accent-color:var(--good)}
+tr.isdone td{background:var(--good-soft)}
+.save{font-size:11.5px;color:var(--muted);min-height:1em}
+
+details.more{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+details.more summary{cursor:pointer;font:600 15px var(--f-display)}
+details.more[open] summary{margin-bottom:10px}
+section>details.more+details.more{margin-top:0}
+.issues{margin:0;padding-left:20px;display:grid;gap:3px;font-size:14px}
+[hidden]{display:none!important}
+/* แท็บในหน้าคน + กล่องรหัส (จัดหน้าใหม่ 11/12/2026) */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--line);padding-bottom:6px}
+.tab{border:0;background:var(--soft);color:var(--ink);font:600 15px var(--f-display);padding:8px 16px;border-radius:10px 10px 0 0;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.keybox{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:var(--accent-soft);border-radius:10px;padding:10px 14px}
+.keybox input{font:15px var(--f-body);padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);width:160px}
+.keybox.on{background:var(--soft)}
+.row.lang{justify-content:flex-end}
+@media (max-width:560px){ .tab{flex:1 1 auto;padding:8px 10px;font-size:14px} .chip{padding:6px 12px} }
+</style>
+
+<div class="wrap">
+<header>
+  <div class="row lang" id="langbar" role="group" aria-label="ภาษา / Language / 语言"></div>
+  <div class="eyebrow" id="m-eye">STEAPEX · ประเมิน MC (PIP) ช่วงวัด 26 พ.ย.–26 ธ.ค.</div>
+  <h1 data-t="ประเมิน MC และนัดคุยกับปอ">ประเมิน MC และนัดคุยกับปอ</h1>
+  <p class="note" id="m-src"></p>
+  <div class="keybox" id="nkey-box"></div>
+</header>
+
+<div class="bar">
+  <div class="row" role="group" aria-label="เลือกคน" data-ta="เลือกคน" id="people"></div>
+</div>
+
+<!-- หน้าคน: ตาราง 4 ข้อ + แท็บ (เนื้อหาโหลดจาก VPS ด้วยรหัส ไม่ฝังในไฟล์นี้) -->
+<section id="person" hidden>
+  <div id="pp-msg"></div>
+  <div id="pp"></div>
+</section>
+
+<!-- ภาพรวมทีม -->
+<div id="teamview" style="display:grid;gap:30px">
+<section id="pteam-sec"><div id="pteam"></div></section>
+
+<section>
+  <div class="row" role="group" aria-label="เลือกช่วง" data-ta="เลือกช่วง"><span class="lab" data-t="ช่วง">ช่วง</span><span id="periods" class="row"></span></div>
+</section>
+
+<section id="rank-sec">
+  <div class="sec-h"><h2 data-t="อันดับ MC เทียบกัน">อันดับ MC เทียบกัน</h2><span class="note" id="rank-note"></span></div>
+  <div class="row" id="rank-mode"></div>
+  <div class="tbl-wrap"><table id="rank"></table></div>
+</section>
+
+<section id="slot-sec">
+  <div class="sec-h"><h2 data-t="วันแคมเปญ กับ วันปกติ">วันแคมเปญ กับ วันปกติ</h2><span class="note" id="slot-range"></span></div>
+  <p class="summary" id="slot-sum"></p>
+  <div class="tbl-wrap"><table id="slots"></table></div>
+  <p class="note" id="slot-note"></p>
+</section>
+
+<section>
+  <div class="sec-h"><h2 data-t="ตารางนัดทุกคน">ตารางนัดทุกคน</h2><span class="note" data-t="นัดละ 30 นาที ติดกับกะของแต่ละคน · บันทึกผลรอบ PIP อยู่ในหน้าคน แท็บ &quot;หนังสือ PIP / บันทึกรอบ&quot;">นัดละ 30 นาที ติดกับกะของแต่ละคน · บันทึกผลรอบ PIP อยู่ในหน้าคน แท็บ "หนังสือ PIP / บันทึกรอบ"</span></div>
+  <div class="row" id="rounds" role="group" aria-label="เลือกครั้งที่นัด" data-ta="เลือกครั้งที่นัด"></div>
+  <p class="note" id="round-note"></p>
+  <div class="tbl-wrap"><table class="mtg" id="mtg"></table></div>
+</section>
+
+<section>
+  <details class="more"><summary data-t="ทีละสัปดาห์ เทียบเดือนก่อน (ทั้งทีม)">ทีละสัปดาห์ เทียบเดือนก่อน (ทั้งทีม)</summary><div class="tbl-wrap"><table id="weeks"></table></div></details>
+  <details class="more"><summary id="issues-sum">จุดที่ต้องแก้ในชีตกรอกยอด</summary><ul class="issues" id="issues"></ul></details>
+  <details class="more"><summary id="shifts-sum">รายกะตั้งแต่ 26 พ.ย.</summary><div class="tbl-wrap"><table id="shifts"></table></div></details>
+</section>
+</div>
+</div>
+
+<div id="pipcss"></div>
+<script>
+const DATA = {"updated":"2026-12-17 10:28","shifts":[{"d":"2026-09-01","t":"06:00-11:00","h":5.0,"mc":"Guy","a":"","camp":false,"first":true,"g":47515,"v":6100,"i":61,"c":272,"f":39,"clk":3367.8,"od":59.0},{"d":"2026-09-01","t":"11:00-16:00","h":5.0,"mc":"Ohm","a":"","camp":false,"first":false,"g":46214,"v":6700,"i":59,"c":298,"f":43,"clk":3275.0,"od":58.0},{"d":"2026-09-01","t":"16:00-21:00","h":5.0,"mc":"Gan","a":"","camp":false,"first":false,"g":60421,"v":9100,"i":77,"c":405,"f":58,"clk":4293.4,"od":75.0},{"d":"2026-09-01","t":"21:00-02:00","h":5.0,"mc":"Mook","a":"","camp":false,"first":false,"g":87419,"v":12400,"i":111,"c":549,"f":79,"clk":6228.5,"od":109.0},{"d":"2026-09-02","t":"06:00-11:00","h":5.0,"mc":"Guy","a":"","camp":false,"first":true,"g":60430,"v":6300,"i":76,"c":280,"f":28,"clk":3731.5,"od":75.0},{"d":"2026-09-02","t":"11:00-15:00","h":4.0,"mc":"Water PT","a":"","camp":false,"first":false,"g":56169,"v":5700,"i":70,"c":254,"f":25,"clk":3465.0,"od":69.0},{"d":"2026-09-02","t":"15:00-20:00","h":5.0,"mc":"Ohm","a":"","camp":false,"first":false,"g":67230,"v":7000,"i":85,"c":314,"f":31,"clk":4110.4,"od":83.0},{"d":"2026-09-02","t":"20:00-01:00","h":5.0,"mc":"Mook","a":"","camp":false,"first":false,"g":55356,"v":11000,"i":69,"c":493,"f":49,"clk":3391.3,"od":69.0},{"d":"2026-09-03","t":"06:00-11:00","h":5.0,"mc":"Guy","a":"","camp":false,"first":true,"g":62960,"v":5700,"i":77,"c":284,"f":34,"clk":4247.6,"od":76.0},{"d":"2026-09-03","t":"11:00-15:00","h":4.0,"mc":"Water PT","a":"","camp":false,"first":false,"g":48082,"v":5400,"i":58,"c":271,"f":32,"clk":3216.2,"od":57.0},{"d":"2026-09-03","t":"15:00-21:00","h":6.0,"mc":"Ohm","a":"","camp":false,"first":false,"g":67972,"v":7700,"i":83,"c":385,"f":46,"clk":4565.3,"od":82.0},{"d":"2026-09-03","t":"21:00-02:00","h":5.0,"mc":"Mook","a":"","camp":false,"first":false,"g":63211,"v":9300,"i":77,"c":465,"f":56,"clk":4239.9,"od":76.0},{"d":"2026-09-04","t":"06:00-10:00","h":4.0,"mc":"Bee PT","a":"","camp":true,"first":true,"g":36955,"v":4500,"i":46,"c":302,"f":27,"clk":2323.8,"od":45.0},{"d":"2026-09-04","t":"10:00-16:00","h":6.0,"mc":"Guy","a":"","camp":true,"first":false,"g":55346,"v":5900,"i":70,"c":277,"f":55,"clk":3342.3,"od":69.0},{"d":"2026-09-04","t":"17:00-22:00","h":5.0,"mc":"Mook","a":"","camp":true,"first":false,"g":68149,"v":8600,"i":85,"c":309,"f":64,"clk":5670.0,"od":79.0},{"d":"2026-09-04","t":"22:00-02:00","h":4.0,"mc":"Guy","a":"","camp":true,"first":false,"g":48077,"v":7300,"i":63,"c":293,"f":42,"clk":3477.0,"od":62.0},{"d":"2026-09-05","t":"06:00-10:00","h":4.0,"mc":"Bee PT","a":"","camp":true,"first":true,"g":82821,"v":6500,"i":120,"c":461,"f":35,"clk":4364.1,"od":119.0},{"d":"2026-09-05","t":"10:00-15:00","h":5.0,"mc":"Ohm","a":"","camp":true,"first":false,"g":143149,"v":12000,"i":202,"c":758,"f":68,"clk":7870.8,"od":198.0},{"d":"2026-09-05","t":"15:00-21:00","h":6.0,"mc":"Mook","a":"","camp":true,"first":false,"g":138170,"v":18700,"i":196,"c":590,"f":83,"clk":10199.0,"od":195.0},{"d":"2026-09-05","t":"21:00-02:00","h":5.0,"mc":"Gan","a":"","camp":true,"first":false,"g":67572,"v":8200,"i":92,"c":389,"f":52,"clk":4576.4,"od":91.0},{"d":"2026-09-06","t":"06:00-10:00","h":4.0,"mc":"Ohm","a":"","camp":true,"first":true,"g":17667,"v":2300,"i":25,"c":91,"f":22,"clk":1188.4,"od":24.0},{"d":"2026-09-06","t":"11:00-14:00","h":3.0,"mc":"Water PT","a":"","camp":true,"first":false,"g":15368,"v":2000,"i":24,"c":99,"f":13,"clk":1007.0,"od":22.0},{"d":"2026-09-06","t":"14:00-20:00","h":6.0,"mc":"Gan","a":"","camp":true,"first":false,"g":106790,"v":12500,"i":150,"c":538,"f":72,"clk":6625.0,"od":145.0},{"d":"2026-09-06","t":"20:00-02:00","h":6.0,"mc":"Guy","a":"","camp":true,"first":false,"g":155615,"v":16500,"i":229,"c":846,"f":130,"clk":12140.7,"od":219.0},{"d":"2026-09-07","t":"06:00-11:00","h":5.0,"mc":"Ohm","a":"","camp":true,"first":true,"g":54588,"v":6400,"i":73,"c":380,"f":40,"clk":3601.9,"od":71.0},{"d":"2026-09-07","t":"11:00-15:00","h":4.0,"mc":"Water PT","a":"","camp":true,"first":false,"g":64442,"v":7600,"i":92,"c":346,"f":46,"clk":4031.0,"od":90.0},{"d":"2026-09-07","t":"15:00-20:00","h":5.0,"mc":"Gan","a":"","camp":true,"first":false,"g":85043,"v":9600,"i":120,"c":405,"f":59,"clk":4929.6,"od":114.0},{"d":"2026-09-07","t":"20:00-02:00","h":6.0,"mc":"Guy","a":"","camp":true,"first":false,"g":115546,"v":14200,"i":165,"c":655,"f":77,"clk":9017.0,"od":163.0},{"d":"2026-09-08","t":"06:00-11:00","h":5.0,"mc":"Gan","a":"","camp":true,"first":true,"g":88445,"v":9500,"i":129,"c":439,"f":56,"clk":5262.1,"od":126.0},{"d":"2026-09-08","t":"11:00-16:00","h":5.0,"mc":"Ohm","a":"","camp":true,"first":false,"g":90974,"v":10300,"i":127,"c":627,"f":76,"clk":6394.2,"od":125.0},{"d":"2026-09-08","t":"16:00-21:00","h":5.0,"mc":"Guy","a":"","camp":true,"first":false,"g":94460,"v":12300,"i":150,"c":694,"f":60,"clk":7066.4,"od":142.0},{"d":"2026-09-08","t":"21:00-02:00","h":5.0,"mc":"Mook","a":"","camp":true,"first":false,"g":158917,"v":16200,"i":256,"c":1090,"f":116,"clk":11220.1,"od":217.0},{"d":"2026-09-09","t":"06:00-11:00","h":5.0,"mc":"Gan","a":"","camp":true,"first":true,"g":128170,"v":14500,"i":194,"c":595,"f":81,"clk":7780.7,"od":183.0},{"d":"2026-09-09","t":"11:00-16:00","h":5.0,"mc":"Ohm","a":"","camp":true,"first":false,"g":140207,"v":10800,"i":209,"c":689,"f":62,"clk":6426.0,"od":197.0},{"d":"2026-09-09","t":"16:00-21:00","h":5.0,"mc":"Guy","a":"","camp":true,"first":false,"g":180258,"v":11600,"i":277,"c":741,"f":77,"clk":8529.5,"od":268.0},{"d":"2026-09-09","t":"21:00-03:00","h":6.0,"mc":"Mook","a":"","camp":true,"first":false,"g":234449,"v":19300,"i":371,"c":1845,"f":156,"clk":13923.0,"od":313.0},{"d":"2026-09-10","t":"06:00-11:00","h":5.0,"mc":"Guy","a":"","camp":false,"first":true,"g":61889,"v":11800,"i":90,"c":395,"f":52,"clk":5268.7,"od":86.0},{"d":"2026-09-10","t":"11:00-16:00","h":5.0,"mc":"Mook","a":"","camp":false,"first":false,"g":45593,"v":7200,"i":66,"c":329,"f":28,"clk":3877.2,"od":60.0},{"d":"2026-09-10","t":"16:00-21:00","h":5.0,"mc":"Ohm","a":"","camp":false,"first":false,"g":46325,"v":7200,"i":68,"c":505,"f":44,"clk":3450.2,"od":60.0},{"d":"2026-09-10","t":"21:00-02:00","h":5.0,"mc":"Gan","a":"","camp":false,"first":false,"g":55234,"v":6700,"i":90,"c":323,"f":33,"clk":3622.0,"od":73.0},{"d":"2026-09-11","t":"06:00-10:00","h":4.0,"mc":"Bee PT","a":"","camp":false,"first":true,"g":11239,"v":2900,"i":15,"c":143,"f":17,"clk":1426.2,"od":15.0},{"d":"2026-09-11","t":"10:00-14:00","h":4.0,"mc":"Water PT","a":"","camp":false,"first":false,"g":40439,"v":4200,"i":52,"c":266,"f":33,"clk":2299.5,"od":52.0},{"d":"2026-09-11","t":"14:00-20:00","h":6.0,"mc":"Guy","a":"","camp":false,"first":false,"g":40281,"v":7400,"i":53,"c":532,"f":47,"clk":3403.3,"od":49.0},{"d":"2026-09-11","t":"20:00-02:00","h":6.0,"mc":"Ohm","a":"","camp":false,"first":false,"g":43929,"v":10100,"i":59,"c":742,"f":49,"clk":4719.7,"od":58.0},{"d":"2026-09-12","t":"06:00-10:00","h":4.0,"mc":"Bee PT","a":"","camp":false,"first":true,"g":10854,"v":4000,"i":16,"c":161,"f":14,"clk":1482.8,"od":16.0},{"d":"2026-09-12","t":"10:00-14:00","h":4.0,"mc":"Water PT","a":"","camp":false,"first":false,"g":56387,"v":5800,"i":79,"c":289,"f":27,"clk":2958.6,"od":78.0},{"d":"2026-09-12","t":"14:00-20:00","h":6.0,"mc":"Guy","a":"","camp":false,"first":false,"g":68458,"v":9700,"i":95,"c":534,"f":62,"clk":4989.7,"od":92.0},{"d":"2026-09-12","t":"20:00-02:00","h":6.0,"mc":"Gan","a":"","camp":false,"first":false,"g":51923,"v":9800,"i":68,"c":393,"f":51,"clk":4385.5,"od":67.0},{"d":"2026-09-13","t":"06:00-11:00","h":5.0,"mc":"Mook","a":"","camp":false,"first":true,"g":57148,"v":9300,"i":71,"c":356,"f":74,"clk":5257.3,"od":70.0},{"d":"2026-09-13","t":"11:00-15:00","h":4.0,"mc":"Water PT","a":"","camp":false,"first":false,"g":59659,"v":6400,"i":78,"c":284,"f":57,"clk":3607.7,"od":76.0},{"d":"2026-09-13","t":"15:00-20:00","h":5.0,"mc":"Guy","a":"","camp":false,"first":false,"g":63202,"v":9100,"i":87,"c":407,"f":57,"clk":4689.2,"od":83.0},{"d":"2026-09-13","t":"20:00-02:00","h":6.0,"mc":"Gan","a":"","camp":false,"first":false,"g":48145,"v":9400,"i":62,"c":409,"f":50,"clk":3992.2,"od":61.0},{"d":"2026-09-14","t":"06:00-11:00","h":5.0,"mc":"Mook","a":"","camp":false,"first":true,"g":42926,"v":6800,"i":53,"c":266,"f":58,"clk":3948.8,"od":52.0},{"d":"2026-09-14","t":"11:00-16:00","h":5.0,"mc":"Gan","a":"","camp":false,"first":false,"g":37627,"v":6800,"i":52,"c":294,"f":35,"clk":3098.1,"od":52.0},{"d":"2026-09-14","t":"16:00-21:00","h":5.0,"mc":"Ohm","a":"","camp":false,"first":false,"g":54070,"v":7300,"i":98,"c":374,"f":38,"clk":3309.8,"od":79.0},{"d":"2026-09-14","t":"21:00-02:00","h":5.0,"mc":"Guy","a":"","camp":false,"first":false,"g":41627,"v":8200,"i":56,"c":346,"f":50,"clk":4268.1,"od":55.0},{"d":"2026-09-15","t":"06:00-11:00","h":5.0,"mc":"Gan","a":"","camp":false,"first":true,"g":42858,"v":5300,"i":56,"c":213,"f":34,"clk":2456.6,"od":55.0},{"d":"2026-09-15","t":"11:00-16:00","h":5.0,"mc":"Mook","a":"","camp":false,"first":false,"g":28903,"v":5900,"i":37,"c":225,"f":36,"clk":3007.2,"od":37.0},{"d":"2026-09-15","t":"16:00-21:00","h":5.0,"mc":"Mint","a":"","camp":false,"first":false,"g":41012,"v":7300,"i":58,"c":362,"f":50,"clk":3842.0,"od":51.0},{"d":"2026-09-15","t":"21:00-02:00","h":5.0,"mc":"Ohm","a":"","camp":false,"first":false,"g":37940,"v":7200,"i":55,"c":367,"f":40,"clk":3786.5,"od":52.0},{"d":"2026-09-16","t":"06:00-09:00","h":3.0,"mc":"Wine","a":"","camp":false,"first":true,"g":20835,"v":2600,"i":26,"c":87,"f":10,"clk":1115.7,"od":25.0},{"d":"2026-09-16","t":"09:00-15:00","h":6.0,"mc":"Mook","a":"","camp":false,"first":false,"g":8127,"v":900,"i":9,"c":37,"f":5,"clk":437.0,"od":5.0},{"d":"2026-09-16","t":"15:00-20:00","h":5.0,"mc":"Mint","a":"","camp":false,"first":false,"g":33643,"v":6100,"i":50,"c":745,"f":52,"clk":3052.4,"od":46.0},{"d":"2026-09-16","t":"20:00-02:00","h":6.0,"mc":"Ohm","a":"","camp":false,"first":false,"g":55713,"v":8100,"i":71,"c":620,"f":52,"clk":4020.0,"od":70.0},{"d":"2026-09-17","t":"06:00-11:00","h":5.0,"mc":"Mook","a":"","camp":false,"first":true,"g":42345,"v":5000,"i":52,"c":247,"f":30,"clk":2872.0,"od":48.0},{"d":"2026-09-17","t":"11:00-15:00","h":4.0,"mc":"Water PT","a":"","camp":false,"first":false,"g":35014,"v":4400,"i":50,"c":220,"f":25,"clk":2260.7,"od":44.0},{"d":"2026-09-17","t":"15:00-21:00","h":6.0,"mc":"Guy","a":"","camp":false,"first":false,"g":43267,"v":6700,"i":62,"c":334,"f":47,"clk":3977.8,"od":59.0},{"d":"2026-09-17","t":"21:00-02:00","h":5.0,"mc":"Ohm","a":"","camp":false,"first":false,"g":32224,"v":5900,"i":48,"c":483,"f":48,"clk":2965.9,"od":48.0},{"d":"2026-09-18","t":"06:00-11:00","h":5.0,"mc":"Mint","a":"","camp":false,"first":true,"g":3679,"v":500,"i":4,"c":34,"f":3,"clk":254.1,"od":4.0},{"d":"2026-09-18","t":"11:00-16:00","h":5.0,"mc":"Gan","a":"","camp":false,"first":false,"g":41874,"v":5000,"i":65,"c":325,"f":28,"clk":2417.0,"od":58.0},{"d":"2026-09-18","t":"16:00-21:00","h":5.0,"mc":"Ohm","a":"","camp":false,"first":false,"g":27412,"v":6200,"i":35,"c":777,"f":39,"clk":2705.7,"od":34.0},{"d":"2026-09-18","t":"21:00-02:00","h":5.0,"mc":"Guy","a":"","camp":false,"first":false,"g":31355,"v":5100,"i":39,"c":279,"f":37,"clk":2470.9,"od":39.0},{"d":"2026-09-19","t":"06:00-11:00","h":5.0,"mc":"Mint","a":"","camp":false,"first":true,"g":36635,"v":5100,"i":48,"c":221,"f":40,"clk":3229.3,"od":44.0},{"d":"2026-09-19","t":"11:00-15:00","h":4.0,"mc":"Water PT","a":"","camp":false,"first":false,"g":26343,"v":4100,"i":41,"c":252,"f":31,"clk":2293.1,"od":37.0},{"d":"2026-09-19","t":"15:00-20:00","h":5.0,"mc":"Gan","a":"","camp":false,"first":false,"g":25173,"v":5100,"i":37,"c":301,"f":36,"clk":2362.3,"od":36.0},{"d":"2026-09-19","t":"20:00-02:00","h":6.0,"mc":"Guy","a":"","camp":false,"first":false,"g":35558,"v":6000,"i":47,"c":331,"f":34,"clk":3390.6,"od":47.0},{"d":"2026-09-20","t":"06:00-10:00","h":4.0,"mc":"Bee PT","a":"","camp":false,"first":true,"g":15049,"v":3100,"i":21,"c":191,"f":17,"clk":1741.0,"od":21.0},{"d":"2026-09-20","t":"10:00-15:00","h":5.0,"mc":"Mint","a":"","camp":false,"first":false,"g":29811,"v":5500,"i":41,"c":311,"f":58,"clk":3308.8,"od":40.0},{"d":"2026-09-20","t":"15:00-20:00","h":5.0,"mc":"Zen","a":"","camp":false,"first":false,"g":29755,"v":9400,"i":41,"c":420,"f":27,"clk":2889.6,"od":41.0},{"d":"2026-09-20","t":"20:00-02:00","h":6.0,"mc":"Gan","a":"","camp":false,"first":false,"g":66627,"v":7300,"i":81,"c":380,"f":46,"clk":4118.7,"od":79.0},{"d":"2026-09-21","t":"06:00-11:00","h":5.0,"mc":"Mint","a":"","camp":false,"first":true,"g":6553,"v":900,"i":9,"c":40,"f":5,"clk":428.4,"od":9.0},{"d":"2026-09-21","t":"11:00-16:00","h":5.0,"mc":"Ohm","a":"","camp":false,"first":false,"g":28131,"v":4800,"i":37,"c":504,"f":37,"clk":2281.4,"od":36.0},{"d":"2026-09-21","t":"16:00-21:00","h":5.0,"mc":"Guy","a":"","camp":false,"first":false,"g":52269,"v":5800,"i":72,"c":403,"f":29,"clk":3353.0,"od":69.0},{"d":"2026-09-21","t":"21:00-02:00","h":5.0,"mc":"Gan","a":"","camp":false,"first":false,"g":44084,"v":7100,"i":59,"c":411,"f":44,"clk":3286.6,"od":59.0},{"d":"2026-09-22","t":"06:00-11:00","h":5.0,"mc":"Ohm","a":"","camp":false,"first":true,"g":21488,"v":3500,"i":28,"c":445,"f":21,"clk":1587.2,"od":27.0},{"d":"2026-09-22","t":"11:00-16:00","h":5.0,"mc":"Guy","a":"","camp":false,"first":false,"g":29426,"v":3800,"i":40,"c":376,"f":27,"clk":1956.6,"od":38.0},{"d":"2026-09-22","t":"16:00-21:00","h":5.0,"mc":"Gan","a":"","camp":false,"first":false,"g":31471,"v":4400,"i":44,"c":365,"f":34,"clk":2223.3,"od":44.0},{"d":"2026-09-22","t":"21:00-02:00","h":5.0,"mc":"Guy","a":"","camp":false,"first":false,"g":25095,"v":4100,"i":34,"c":300,"f":21,"clk":2043.8,"od":33.0},{"d":"2026-09-23","t":"06:00-10:00","h":4.0,"mc":"Bee PT","a":"","camp":false,"first":true,"g":18319,"v":3000,"i":23,"c":176,"f":19,"clk":1575.6,"od":23.0},{"d":"2026-09-23","t":"10:00-16:00","h":6.0,"mc":"Ohm","a":"","camp":false,"first":false,"g":58279,"v":4900,"i":78,"c":599,"f":29,"clk":3167.8,"od":76.0},{"d":"2026-09-23","t":"16:00-21:00","h":5.0,"mc":"Mook","a":"","camp":false,"first":false,"g":41997,"v":5200,"i":54,"c":342,"f":38,"clk":3426.3,"od":54.0},{"d":"2026-09-23","t":"21:00-02:00","h":5.0,"mc":"Guy","a":"","camp":false,"first":false,"g":65759,"v":6300,"i":82,"c":443,"f":52,"clk":4549.2,"od":80.0},{"d":"2026-09-24","t":"06:00-11:00","h":5.0,"mc":"Mint","a":"","camp":false,"first":true,"g":5896,"v":800,"i":8,"c":64,"f":8,"clk":366.1,"od":8.0},{"d":"2026-09-24","t":"11:00-16:00","h":5.0,"mc":"Ohm","a":"","camp":false,"first":false,"g":52419,"v":5300,"i":68,"c":507,"f":43,"clk":3085.7,"od":67.0},{"d":"2026-09-24","t":"16:00-21:00","h":5.0,"mc":"Mook","a":"","camp":false,"first":false,"g":45102,"v":6100,"i":56,"c":429,"f":45,"clk":3780.8,"od":56.0},{"d":"2026-09-24","t":"21:00-02:00","h":5.0,"mc":"Guy","a":"","camp":false,"first":false,"g":53857,"v":5300,"i":76,"c":319,"f":48,"clk":3481.0,"od":72.0},{"d":"2026-09-25","t":"06:00-11:00","h":5.0,"mc":"Mint","a":"","camp":true,"first":true,"g":91964,"v":7400,"i":129,"c":432,"f":61,"clk":5547.8,"od":120.0},{"d":"2026-09-25","t":"11:00-16:00","h":5.0,"mc":"Ohm","a":"","camp":true,"first":false,"g":91169,"v":6900,"i":124,"c":597,"f":53,"clk":4431.9,"od":121.0},{"d":"2026-09-25","t":"16:00-21:00","h":5.0,"mc":"Guy","a":"","camp":true,"first":false,"g":79174,"v":7300,"i":116,"c":447,"f":43,"clk":4432.6,"od":114.0},{"d":"2026-09-25","t":"21:00-02:00","h":5.0,"mc":"Gan","a":"","camp":true,"first":false,"g":92884,"v":8400,"i":130,"c":391,"f":34,"clk":4526.8,"od":125.0},{"d":"2026-09-26","t":"06:00-09:00","h":3.0,"mc":"Wine","a":"","camp":true,"first":true,"g":0,"v":100,"i":0,"c":0,"f":0,"clk":null,"od":null},{"d":"2026-09-26","t":"09:00-14:00","h":5.0,"mc":"Mint","a":"","camp":true,"first":false,"g":76325,"v":7600,"i":109,"c":372,"f":47,"clk":4440.7,"od":106.0},{"d":"2026-09-26","t":"14:00-20:00","h":6.0,"mc":"Gan","a":"","camp":true,"first":false,"g":1169,"v":null,"i":2,"c":null,"f":null,"clk":null,"od":null},{"d":"2026-09-26","t":"20:00-02:00","h":6.0,"mc":"Guy","a":"","camp":true,"first":false,"g":1548,"v":null,"i":3,"c":null,"f":null,"clk":null,"od":null},{"d":"2026-09-27","t":"06:00-10:00","h":4.0,"mc":"Bee PT","a":"","camp":true,"first":true,"g":29136,"v":4000,"i":42,"c":166,"f":17,"clk":2030.0,"od":41.0},{"d":"2026-09-27","t":"10:00-15:00","h":5.0,"mc":"Mint","a":"","camp":true,"first":false,"g":52657,"v":7500,"i":78,"c":358,"f":54,"clk":4488.8,"od":76.0},{"d":"2026-09-27","t":"15:00-20:00","h":5.0,"mc":"Gan","a":"","camp":true,"first":false,"g":43439,"v":6700,"i":61,"c":358,"f":34,"clk":3149.0,"od":59.0},{"d":"2026-09-27","t":"20:00-02:00","h":6.0,"mc":"Mook","a":"","camp":true,"first":false,"g":64388,"v":8800,"i":95,"c":396,"f":63,"clk":6154.7,"od":81.0},{"d":"2026-09-28","t":"06:00-11:00","h":5.0,"mc":"Mint-Dl","a":"","camp":true,"first":true,"g":31512,"v":6100,"i":52,"c":278,"f":51,"clk":3591.1,"od":46.0},{"d":"2026-09-28","t":"11:00-16:00","h":5.0,"mc":"Gan","a":"","camp":true,"first":false,"g":44500,"v":5200,"i":66,"c":212,"f":37,"clk":2760.7,"od":60.0},{"d":"2026-09-28","t":"16:00-21:00","h":5.0,"mc":"Mook","a":"","camp":true,"first":false,"g":48072,"v":6500,"i":76,"c":239,"f":32,"clk":3703.1,"od":69.0},{"d":"2026-09-28","t":"21:00-02:00","h":5.0,"mc":"Ohm","a":"","camp":true,"first":false,"g":45221,"v":6300,"i":66,"c":493,"f":44,"clk":3260.9,"od":59.0},{"d":"2026-09-29","t":"06:00-11:00","h":5.0,"mc":"Gan","a":"","camp":true,"first":true,"g":33121,"v":3900,"i":47,"c":221,"f":14,"clk":1729.3,"od":41.0},{"d":"2026-09-29","t":"11:00-16:00","h":5.0,"mc":"Mook","a":"","camp":true,"first":false,"g":48330,"v":5600,"i":72,"c":311,"f":43,"clk":3052.6,"od":63.0},{"d":"2026-09-29","t":"16:00-21:00","h":5.0,"mc":"Ohm","a":"","camp":true,"first":false,"g":60062,"v":6300,"i":93,"c":695,"f":47,"clk":3295.5,"od":83.0},{"d":"2026-09-29","t":"21:00-02:00","h":5.0,"mc":"Guy","a":"","camp":true,"first":false,"g":47779,"v":5900,"i":70,"c":421,"f":59,"clk":3479.8,"od":61.0},{"d":"2026-09-30","t":"06:00-11:00","h":5.0,"mc":"Gan","a":"","camp":true,"first":true,"g":40376,"v":4300,"i":72,"c":256,"f":32,"clk":2241.6,"od":58.0},{"d":"2026-09-30","t":"11:00-16:00","h":5.0,"mc":"Mook","a":"","camp":true,"first":false,"g":66426,"v":6000,"i":99,"c":302,"f":37,"clk":3521.4,"od":89.0},{"d":"2026-09-30","t":"16:00-21:00","h":5.0,"mc":"Ohm","a":"","camp":true,"first":false,"g":48049,"v":5900,"i":75,"c":537,"f":32,"clk":2578.9,"od":67.0},{"d":"2026-09-30","t":"21:00-02:00","h":5.0,"mc":"Guy","a":"","camp":true,"first":false,"g":62007,"v":6500,"i":90,"c":398,"f":39,"clk":3669.2,"od":86.0},{"d":"2026-10-01","t":"06:00-10:00","h":4.0,"mc":"Bee PT","a":"","camp":false,"first":true,"g":17847,"v":3600,"i":25,"c":150,"f":16,"clk":1306.4,"od":25.0},{"d":"2026-10-01","t":"10:00-15:00","h":5.0,"mc":"Mint","a":"","camp":false,"first":false,"g":26051,"v":4300,"i":36,"c":490,"f":30,"clk":2128.9,"od":35.0},{"d":"2026-10-01","t":"15:00-21:00","h":6.0,"mc":"Ohm","a":"","camp":false,"first":false,"g":63346,"v":6100,"i":83,"c":609,"f":38,"clk":2541.9,"od":80.0},{"d":"2026-10-01","t":"21:00-02:00","h":5.0,"mc":"Guy","a":"","camp":false,"first":false,"g":42442,"v":5700,"i":61,"c":382,"f":41,"clk":3088.3,"od":59.0},{"d":"2026-10-02","t":"06:00-11:00","h":5.0,"mc":"Mint","a":"","camp":false,"first":true,"g":44815,"v":4600,"i":60,"c":276,"f":34,"clk":2340.5,"od":59.0},{"d":"2026-10-02","t":"11:00-16:00","h":5.0,"mc":"Ohm","a":"","camp":false,"first":false,"g":37311,"v":4800,"i":46,"c":435,"f":37,"clk":2176.8,"od":45.0},{"d":"2026-10-02","t":"16:00-21:00","h":5.0,"mc":"Guy","a":"","camp":false,"first":false,"g":39140,"v":5000,"i":51,"c":290,"f":25,"clk":2405.0,"od":50.0},{"d":"2026-10-02","t":"21:00-02:00","h":5.0,"mc":"Mook","a":"","camp":false,"first":false,"g":32664,"v":4700,"i":45,"c":282,"f":31,"clk":2193.0,"od":43.0},{"d":"2026-10-03","t":"06:00-10:00","h":4.0,"mc":"Bee PT","a":"","camp":false,"first":true,"g":15576,"v":3000,"i":21,"c":146,"f":7,"clk":1180.5,"od":21.0},{"d":"2026-10-03","t":"10:00-15:00","h":5.0,"mc":"Mint","a":"","camp":false,"first":false,"g":22173,"v":3500,"i":29,"c":190,"f":22,"clk":1734.2,"od":29.0},{"d":"2026-10-03","t":"15:00-20:00","h":5.0,"mc":"Ohm","a":"","camp":false,"first":false,"g":31338,"v":4200,"i":39,"c":342,"f":32,"clk":2103.4,"od":39.0},{"d":"2026-10-03","t":"20:00-02:00","h":6.0,"mc":"Gan","a":"","camp":false,"first":false,"g":40748,"v":5800,"i":51,"c":363,"f":27,"clk":2804.3,"od":51.0},{"d":"2026-10-04","t":"06:00-10:00","h":4.0,"mc":"Bee PT","a":"","camp":true,"first":true,"g":21549,"v":3200,"i":26,"c":148,"f":22,"clk":1625.0,"od":26.0},{"d":"2026-10-04","t":"10:00-16:00","h":6.0,"mc":"Mook","a":"","camp":true,"first":false,"g":25157,"v":4400,"i":36,"c":599,"f":28,"clk":1762.2,"od":36.0},{"d":"2026-10-04","t":"16:00-21:00","h":5.0,"mc":"Gan","a":"","camp":true,"first":false,"g":46810,"v":6300,"i":66,"c":368,"f":45,"clk":2848.9,"od":65.0},{"d":"2026-10-04","t":"21:00-02:00","h":5.0,"mc":"Mint","a":"","camp":true,"first":false,"g":33132,"v":5100,"i":42,"c":287,"f":44,"clk":2940.7,"od":42.0},{"d":"2026-10-05","t":"06:00-11:00","h":5.0,"mc":"Mook","a":"","camp":true,"first":true,"g":17369,"v":2600,"i":19,"c":97,"f":15,"clk":1051.2,"od":18.0},{"d":"2026-10-05","t":"11:00-16:00","h":5.0,"mc":"Gan","a":"","camp":true,"first":false,"g":28368,"v":3700,"i":37,"c":190,"f":23,"clk":1596.9,"od":37.0},{"d":"2026-10-05","t":"16:00-21:00","h":5.0,"mc":"Mook","a":"","camp":true,"first":false,"g":26910,"v":3900,"i":34,"c":170,"f":23,"clk":2033.5,"od":34.0},{"d":"2026-10-05","t":"21:00-02:00","h":5.0,"mc":"Guy","a":"","camp":true,"first":false,"g":34948,"v":4200,"i":44,"c":304,"f":25,"clk":2211.7,"od":43.0},{"d":"2026-10-06","t":"06:00-11:00","h":5.0,"mc":"Gan","a":"","camp":true,"first":true,"g":19407,"v":3100,"i":28,"c":163,"f":13,"clk":1272.2,"od":24.0},{"d":"2026-10-06","t":"11:00-16:00","h":5.0,"mc":"Mint","a":"","camp":true,"first":false,"g":26315,"v":3300,"i":36,"c":217,"f":22,"clk":1676.1,"od":33.0},{"d":"2026-10-06","t":"16:00-21:00","h":5.0,"mc":"Guy","a":"","camp":true,"first":false,"g":29247,"v":4200,"i":50,"c":258,"f":32,"clk":1954.3,"od":41.0},{"d":"2026-10-06","t":"21:00-02:00","h":5.0,"mc":"Ohm","a":"","camp":true,"first":false,"g":37558,"v":4700,"i":68,"c":351,"f":27,"clk":2210.9,"od":50.0},{"d":"2026-10-07","t":"06:00-11:00","h":5.0,"mc":"Mint","a":"","camp":true,"first":true,"g":72693,"v":5600,"i":135,"c":336,"f":39,"clk":3850.6,"od":107.0},{"d":"2026-10-07","t":"11:00-16:00","h":5.0,"mc":"Guy","a":"","camp":true,"first":false,"g":72133,"v":7000,"i":102,"c":386,"f":50,"clk":4006.1,"od":98.0},{"d":"2026-10-07","t":"16:00-21:00","h":5.0,"mc":"Ohm","a":"","camp":true,"first":false,"g":70927,"v":7600,"i":99,"c":467,"f":25,"clk":3901.1,"od":94.0},{"d":"2026-10-07","t":"21:00-02:00","h":5.0,"mc":"Mook","a":"","camp":true,"first":false,"g":66000,"v":7200,"i":112,"c":1158,"f":31,"clk":4504.3,"od":95.0},{"d":"2026-10-08","t":"06:00-11:00","h":5.0,"mc":"Guy","a":"","camp":true,"first":true,"g":6382,"v":1400,"i":9,"c":33,"f":11,"clk":620.3,"od":9.0},{"d":"2026-10-08","t":"11:00-15:00","h":4.0,"mc":"Water PT","a":"","camp":true,"first":false,"g":3512,"v":800,"i":5,"c":57,"f":5,"clk":449.3,"od":5.0},{"d":"2026-10-08","t":"15:00-20:00","h":5.0,"mc":"Ohm","a":"","camp":true,"first":false,"g":56516,"v":6300,"i":91,"c":624,"f":32,"clk":3259.6,"od":82.0},{"d":"2026-10-08","t":"20:00-02:00","h":6.0,"mc":"Mook","a":"","camp":true,"first":false,"g":49790,"v":6000,"i":74,"c":298,"f":40,"clk":4168.8,"od":67.0},{"d":"2026-10-09","t":"06:00-11:00","h":5.0,"mc":"Ohm","a":"","camp":true,"first":true,"g":46470,"v":5700,"i":71,"c":495,"f":47,"clk":3152.7,"od":67.0},{"d":"2026-10-09","t":"11:00-16:00","h":5.0,"mc":"Mook","a":"","camp":true,"first":false,"g":53218,"v":5400,"i":83,"c":424,"f":37,"clk":3448.4,"od":71.0},{"d":"2026-10-09","t":"16:00-21:00","h":5.0,"mc":"Guy","a":"","camp":true,"first":false,"g":47679,"v":5700,"i":73,"c":299,"f":44,"clk":3092.2,"od":69.0},{"d":"2026-10-09","t":"21:00-02:00","h":5.0,"mc":"Gan","a":"","camp":true,"first":false,"g":49371,"v":6400,"i":79,"c":457,"f":30,"clk":3464.3,"od":69.0},{"d":"2026-10-10","t":"06:00-10:00","h":4.0,"mc":"Mook","a":"","camp":true,"first":true,"g":60301,"v":5900,"i":93,"c":292,"f":32,"clk":3451.5,"od":75.0},{"d":"2026-10-10","t":"10:00-14:00","h":4.0,"mc":"Mint","a":"","camp":true,"first":false,"g":66768,"v":6100,"i":107,"c":393,"f":43,"clk":3540.4,"od":98.0},{"d":"2026-10-10","t":"14:00-18:00","h":4.0,"mc":"Guy","a":"","camp":true,"first":false,"g":47688,"v":5300,"i":77,"c":306,"f":41,"clk":3308.3,"od":68.0},{"d":"2026-10-10","t":"18:00-22:00","h":4.0,"mc":"Ohm","a":"","camp":true,"first":false,"g":84632,"v":6400,"i":131,"c":523,"f":31,"clk":4418.6,"od":122.0},{"d":"2026-10-10","t":"22:00-02:00","h":4.0,"mc":"Gan","a":"","camp":true,"first":false,"g":44808,"v":4800,"i":71,"c":280,"f":32,"clk":2756.2,"od":59.0},{"d":"2026-10-11","t":"06:00-10:00","h":4.0,"mc":"Bee PT","a":"","camp":false,"first":true,"g":23112,"v":3000,"i":38,"c":174,"f":15,"clk":1521.9,"od":32.0},{"d":"2026-10-11","t":"10:00-16:00","h":6.0,"mc":"Mook","a":"","camp":false,"first":false,"g":64964,"v":7000,"i":100,"c":338,"f":29,"clk":4243.4,"od":87.0},{"d":"2026-10-11","t":"16:00-21:00","h":5.0,"mc":"Gan","a":"","camp":false,"first":false,"g":42039,"v":5400,"i":67,"c":391,"f":36,"clk":3129.8,"od":62.0},{"d":"2026-10-11","t":"21:00-02:00","h":5.0,"mc":"Mint","a":"","camp":false,"first":false,"g":41717,"v":5000,"i":68,"c":317,"f":34,"clk":3160.5,"od":64.0},{"d":"2026-10-12","t":"06:00-11:00","h":5.0,"mc":"Mook","a":"","camp":false,"first":true,"g":5322,"v":1200,"i":7,"c":48,"f":8,"clk":402.0,"od":7.0},{"d":"2026-10-12","t":"11:00-16:00","h":5.0,"mc":"Gan","a":"","camp":false,"first":false,"g":36231,"v":3900,"i":50,"c":238,"f":23,"clk":1783.1,"od":49.0},{"d":"2026-10-12","t":"16:00-21:00","h":5.0,"mc":"Mint","a":"","camp":false,"first":false,"g":30751,"v":4300,"i":44,"c":224,"f":25,"clk":2460.9,"od":43.0},{"d":"2026-10-12","t":"21:00-02:00","h":5.0,"mc":"Guy","a":"","camp":false,"first":false,"g":17949,"v":3800,"i":25,"c":267,"f":22,"clk":2235.2,"od":25.0},{"d":"2026-10-13","t":"06:00-11:00","h":5.0,"mc":"Gan","a":"","camp":false,"first":true,"g":21041,"v":3400,"i":30,"c":185,"f":20,"clk":1705.1,"od":30.0},{"d":"2026-10-13","t":"11:00-16:00","h":5.0,"mc":"Mint","a":"","camp":false,"first":false,"g":45908,"v":5500,"i":65,"c":244,"f":40,"clk":3077.8,"od":65.0},{"d":"2026-10-13","t":"16:00-21:00","h":5.0,"mc":"Guy","a":"","camp":false,"first":false,"g":37022,"v":6000,"i":54,"c":376,"f":52,"clk":3522.6,"od":52.0},{"d":"2026-10-13","t":"21:00-02:00","h":5.0,"mc":"Ohm","a":"","camp":false,"first":false,"g":38312,"v":5200,"i":49,"c":522,"f":29,"clk":2871.4,"od":48.0},{"d":"2026-10-14","t":"06:00-11:00","h":5.0,"mc":"Mint","a":"","camp":false,"first":true,"g":19362,"v":3100,"i":26,"c":212,"f":21,"clk":1787.8,"od":25.0},{"d":"2026-10-14","t":"11:00-16:00","h":5.0,"mc":"Guy","a":"","camp":false,"first":false,"g":19470,"v":3200,"i":25,"c":277,"f":20,"clk":1545.0,"od":25.0},{"d":"2026-10-14","t":"16:00-21:00","h":5.0,"mc":"Ohm","a":"","camp":false,"first":false,"g":20456,"v":3600,"i":29,"c":562,"f":11,"clk":1556.6,"od":28.0},{"d":"2026-10-14","t":"21:00-02:00","h":5.0,"mc":"Mook","a":"","camp":false,"first":false,"g":31385,"v":4400,"i":39,"c":264,"f":28,"clk":2431.4,"od":39.0},{"d":"2026-10-15","t":"06:00-11:00","h":5.0,"mc":"Guy","a":"","camp":false,"first":true,"g":20831,"v":3400,"i":26,"c":270,"f":34,"clk":1549.0,"od":26.0},{"d":"2026-10-15","t":"11:00-13:00","h":2.0,"mc":"Ohm","a":"","camp":false,"first":false,"g":13136,"v":1500,"i":16,"c":288,"f":12,"clk":743.5,"od":15.0},{"d":"2026-10-15","t":"16:00-21:00","h":5.0,"mc":"Mook","a":"","camp":false,"first":false,"g":34685,"v":5200,"i":45,"c":404,"f":27,"clk":2610.4,"od":43.0},{"d":"2026-10-15","t":"21:00-02:00","h":5.0,"mc":"Guy","a":"","camp":false,"first":false,"g":30821,"v":4300,"i":40,"c":357,"f":44,"clk":2306.1,"od":39.0},{"d":"2026-10-16","t":"06:00-11:00","h":5.0,"mc":"Ohm","a":"","camp":false,"first":true,"g":25786,"v":3400,"i":35,"c":341,"f":17,"clk":1544.6,"od":34.0},{"d":"2026-10-16","t":"11:00-16:00","h":5.0,"mc":"Mook","a":"","camp":false,"first":false,"g":37723,"v":4600,"i":51,"c":253,"f":21,"clk":2509.3,"od":51.0},{"d":"2026-10-16","t":"16:00-21:00","h":5.0,"mc":"Mint","a":"","camp":false,"first":false,"g":43215,"v":5300,"i":62,"c":270,"f":35,"clk":2726.3,"od":62.0},{"d":"2026-10-16","t":"21:00-02:00","h":5.0,"mc":"Gan","a":"","camp":false,"first":false,"g":27364,"v":4400,"i":37,"c":278,"f":21,"clk":2399.8,"od":36.0},{"d":"2026-10-17","t":"06:00-10:00","h":4.0,"mc":"Bee PT","a":"","camp":false,"first":true,"g":19404,"v":2500,"i":27,"c":141,"f":13,"clk":1275.5,"od":26.0},{"d":"2026-10-17","t":"10:00-15:00","h":5.0,"mc":"Mook","a":"","camp":false,"first":false,"g":53433,"v":4900,"i":76,"c":334,"f":31,"clk":2935.6,"od":74.0},{"d":"2026-10-17","t":"15:00-21:00","h":6.0,"mc":"Gan","a":"","camp":false,"first":false,"g":59277,"v":6500,"i":79,"c":382,"f":27,"clk":3437.2,"od":74.0},{"d":"2026-10-17","t":"21:00-02:00","h":5.0,"mc":"Mint","a":"","camp":false,"first":false,"g":46071,"v":5100,"i":67,"c":268,"f":40,"clk":3207.4,"od":67.0},{"d":"2026-10-18","t":"06:00-10:00","h":4.0,"mc":"Bee PT","a":"","camp":false,"first":true,"g":25788,"v":3100,"i":36,"c":161,"f":18,"clk":1576.3,"od":34.0},{"d":"2026-10-18","t":"10:00-16:00","h":6.0,"mc":"Gan","a":"","camp":false,"first":false,"g":63821,"v":7800,"i":85,"c":360,"f":48,"clk":3910.1,"od":84.0},{"d":"2026-10-18","t":"16:00-21:00","h":5.0,"mc":"Mint","a":"","camp":false,"first":false,"g":52025,"v":6300,"i":73,"c":287,"f":27,"clk":3528.0,"od":71.0},{"d":"2026-10-18","t":"21:00-02:00","h":5.0,"mc":"Mook","a":"","camp":false,"first":false,"g":51920,"v":6500,"i":71,"c":314,"f":45,"clk":3784.9,"od":67.0},{"d":"2026-10-19","t":"06:00-11:00","h":5.0,"mc":"Gan","a":"","camp":false,"first":true,"g":30670,"v":4200,"i":39,"c":262,"f":32,"clk":1954.3,"od":39.0},{"d":"2026-10-19","t":"11:00-16:00","h":5.0,"mc":"Mint","a":"","camp":false,"first":false,"g":52120,"v":5900,"i":70,"c":361,"f":35,"clk":3089.2,"od":70.0},{"d":"2026-10-19","t":"16:00-21:00","h":5.0,"mc":"Guy","a":"","camp":false,"first":false,"g":45060,"v":6500,"i":63,"c":351,"f":29,"clk":3295.5,"od":63.0},{"d":"2026-10-19","t":"21:00-02:00","h":5.0,"mc":"Ohm","a":"","camp":false,"first":false,"g":30804,"v":6500,"i":44,"c":460,"f":34,"clk":2624.7,"od":41.0},{"d":"2026-10-20","t":"06:00-11:00","h":5.0,"mc":"Mint","a":"","camp":false,"first":true,"g":18341,"v":2200,"i":25,"c":150,"f":13,"clk":1138.7,"od":25.0},{"d":"2026-10-20","t":"11:00-16:00","h":5.0,"mc":"Guy","a":"","camp":false,"first":false,"g":38717,"v":5400,"i":56,"c":319,"f":33,"clk":2907.4,"od":54.0},{"d":"2026-10-20","t":"16:00-21:00","h":5.0,"mc":"Ohm","a":"","camp":false,"first":false,"g":54991,"v":6000,"i":79,"c":482,"f":28,"clk":2983.8,"od":77.0},{"d":"2026-10-20","t":"21:00-02:00","h":5.0,"mc":"Guy","a":"","camp":false,"first":false,"g":42387,"v":6100,"i":55,"c":320,"f":39,"clk":3383.1,"od":55.0},{"d":"2026-10-21","t":"06:00-11:00","h":5.0,"mc":"Mook","a":"","camp":false,"first":true,"g":45429,"v":5500,"i":61,"c":323,"f":48,"clk":3488.1,"od":59.0},{"d":"2026-10-21","t":"11:00-16:00","h":5.0,"mc":"Ohm","a":"","camp":false,"first":false,"g":47351,"v":5500,"i":66,"c":643,"f":40,"clk":3251.6,"od":63.0},{"d":"2026-10-21","t":"16:00-21:00","h":5.0,"mc":"Mook","a":"","camp":false,"first":false,"g":50587,"v":5900,"i":66,"c":331,"f":32,"clk":3365.4,"od":66.0},{"d":"2026-10-21","t":"21:00-02:00","h":5.0,"mc":"Guy","a":"","camp":false,"first":false,"g":40057,"v":6100,"i":51,"c":258,"f":34,"clk":3259.2,"od":48.0},{"d":"2026-10-22","t":"06:00-11:00","h":5.0,"mc":"Ohm","a":"","camp":false,"first":true,"g":47384,"v":4400,"i":59,"c":506,"f":33,"clk":2574.9,"od":58.0},{"d":"2026-10-22","t":"11:00-16:00","h":5.0,"mc":"Bee PT","a":"","camp":false,"first":false,"g":29361,"v":5000,"i":42,"c":247,"f":7,"clk":2192.5,"od":42.0},{"d":"2026-10-22","t":"16:00-21:00","h":5.0,"mc":"Guy","a":"","camp":false,"first":false,"g":37408,"v":5400,"i":53,"c":262,"f":29,"clk":2744.8,"od":51.0},{"d":"2026-10-22","t":"21:00-02:00","h":5.0,"mc":"Mook","a":"","camp":false,"first":false,"g":54415,"v":6600,"i":72,"c":282,"f":37,"clk":3964.0,"od":72.0},{"d":"2026-10-23","t":"06:00-10:00","h":4.0,"mc":"Bee PT","a":"","camp":false,"first":true,"g":22327,"v":4000,"i":30,"c":236,"f":19,"clk":1914.8,"od":29.0},{"d":"2026-10-23","t":"10:00-15:00","h":5.0,"mc":"Guy","a":"","camp":false,"first":false,"g":52113,"v":5900,"i":71,"c":362,"f":34,"clk":3132.3,"od":71.0},{"d":"2026-10-23","t":"15:00-20:00","h":5.0,"mc":"Mook","a":"","camp":false,"first":false,"g":42172,"v":6200,"i":54,"c":363,"f":38,"clk":3258.7,"od":53.0},{"d":"2026-10-23","t":"20:00-02:00","h":6.0,"mc":"Gan","a":"","camp":false,"first":false,"g":42740,"v":7400,"i":55,"c":264,"f":39,"clk":3278.2,"od":52.0},{"d":"2026-10-24","t":"06:00-11:00","h":5.0,"mc":"Mook","a":"","camp":false,"first":true,"g":35590,"v":5100,"i":44,"c":257,"f":31,"clk":2859.6,"od":44.0},{"d":"2026-10-24","t":"11:00-16:00","h":5.0,"mc":"Guy","a":"","camp":false,"first":false,"g":45875,"v":5700,"i":60,"c":353,"f":48,"clk":2892.2,"od":58.0},{"d":"2026-10-24","t":"16:00-21:00","h":5.0,"mc":"Mook","a":"","camp":false,"first":false,"g":46714,"v":5900,"i":62,"c":372,"f":46,"clk":3358.3,"od":62.0},{"d":"2026-10-24","t":"21:00-02:00","h":5.0,"mc":"Gan","a":"","camp":false,"first":false,"g":59592,"v":8000,"i":98,"c":333,"f":57,"clk":4272.0,"od":81.0},{"d":"2026-10-25","t":"06:00-11:00","h":5.0,"mc":"Mook","a":"","camp":true,"first":true,"g":111229,"v":11000,"i":157,"c":544,"f":82,"clk":6094.0,"od":143.0},{"d":"2026-10-25","t":"11:00-16:00","h":5.0,"mc":"Gan","a":"","camp":true,"first":false,"g":109299,"v":11000,"i":156,"c":449,"f":43,"clk":5550.6,"od":143.0},{"d":"2026-10-25","t":"16:00-21:00","h":5.0,"mc":"Mint","a":"","camp":true,"first":false,"g":69875,"v":8000,"i":102,"c":379,"f":34,"clk":4612.8,"od":101.0},{"d":"2026-10-25","t":"21:00-02:00","h":5.0,"mc":"Guy","a":"","camp":true,"first":false,"g":86350,"v":10100,"i":131,"c":462,"f":73,"clk":5856.0,"od":115.0},{"d":"2026-10-26","t":"06:00-11:00","h":5.0,"mc":"Gan","a":"","camp":true,"first":true,"g":52635,"v":6100,"i":82,"c":344,"f":38,"clk":3196.4,"od":74.0},{"d":"2026-10-26","t":"11:00-16:00","h":5.0,"mc":"Mint","a":"","camp":true,"first":false,"g":56013,"v":6700,"i":90,"c":375,"f":40,"clk":3976.4,"od":84.0},{"d":"2026-10-26","t":"16:00-21:00","h":5.0,"mc":"Mook","a":"","camp":true,"first":false,"g":80026,"v":7900,"i":110,"c":422,"f":42,"clk":5010.2,"od":108.0},{"d":"2026-10-26","t":"21:00-02:00","h":5.0,"mc":"Ohm","a":"","camp":true,"first":false,"g":81256,"v":9300,"i":126,"c":519,"f":71,"clk":4547.7,"od":108.0},{"d":"2026-10-27","t":"06:00-11:00","h":5.0,"mc":"Mint","a":"","camp":true,"first":true,"g":52375,"v":6000,"i":79,"c":274,"f":42,"clk":3345.0,"od":73.0},{"d":"2026-10-27","t":"11:00-16:00","h":5.0,"mc":"Gan","a":"","camp":true,"first":false,"g":59136,"v":6000,"i":93,"c":365,"f":31,"clk":3109.2,"od":89.0},{"d":"2026-10-27","t":"16:00-21:00","h":5.0,"mc":"Ohm","a":"","camp":true,"first":false,"g":61335,"v":7100,"i":87,"c":550,"f":36,"clk":3681.3,"od":82.0},{"d":"2026-10-27","t":"21:00-02:00","h":5.0,"mc":"Guy","a":"","camp":true,"first":false,"g":82741,"v":9200,"i":130,"c":386,"f":75,"clk":5244.9,"od":107.0},{"d":"2026-10-28","t":"06:00-10:00","h":4.0,"mc":"Bee PT","a":"","camp":true,"first":true,"g":47359,"v":5200,"i":75,"c":340,"f":44,"clk":3182.4,"od":68.0},{"d":"2026-10-28","t":"10:00-15:00","h":5.0,"mc":"Ohm","a":"","camp":true,"first":false,"g":74022,"v":6500,"i":108,"c":409,"f":28,"clk":3511.3,"od":100.0},{"d":"2026-10-28","t":"15:00-21:00","h":6.0,"mc":"Guy","a":"","camp":true,"first":false,"g":115135,"v":9500,"i":174,"c":500,"f":88,"clk":5682.9,"od":160.0},{"d":"2026-10-28","t":"21:00-02:00","h":5.0,"mc":"Mook","a":"","camp":true,"first":false,"g":79534,"v":11000,"i":120,"c":362,"f":77,"clk":6633.0,"od":102.0},{"d":"2026-10-29","t":"06:00-10:00","h":4.0,"mc":"Bee PT","a":"","camp":true,"first":true,"g":56039,"v":5300,"i":91,"c":286,"f":31,"clk":3085.7,"od":79.0},{"d":"2026-10-29","t":"10:00-15:00","h":5.0,"mc":"Ohm","a":"","camp":true,"first":false,"g":70553,"v":6900,"i":106,"c":444,"f":36,"clk":3634.2,"od":97.0},{"d":"2026-10-29","t":"15:00-21:00","h":6.0,"mc":"Guy","a":"","camp":true,"first":false,"g":111090,"v":8400,"i":165,"c":435,"f":67,"clk":4630.9,"od":155.0},{"d":"2026-10-29","t":"21:00-02:00","h":5.0,"mc":"Mook","a":"","camp":true,"first":false,"g":92983,"v":9900,"i":135,"c":384,"f":95,"clk":6245.9,"od":120.0},{"d":"2026-10-30","t":"06:00-11:00","h":5.0,"mc":"Guy","a":"","camp":true,"first":true,"g":85194,"v":6500,"i":124,"c":379,"f":51,"clk":4028.7,"od":118.0},{"d":"2026-10-30","t":"11:00-16:00","h":5.0,"mc":"Gan","a":"","camp":true,"first":false,"g":64548,"v":6200,"i":100,"c":274,"f":35,"clk":3000.8,"od":86.0},{"d":"2026-10-30","t":"16:00-21:00","h":5.0,"mc":"Mook","a":"","camp":true,"first":false,"g":68793,"v":7100,"i":103,"c":258,"f":36,"clk":3870.9,"od":92.0},{"d":"2026-10-30","t":"21:00-02:00","h":5.0,"mc":"Mint","a":"","camp":true,"first":false,"g":67660,"v":9900,"i":113,"c":336,"f":42,"clk":4218.4,"od":97.0},{"d":"2026-10-31","t":"06:00-11:00","h":5.0,"mc":"Gan","a":"","camp":true,"first":true,"g":56587,"v":6100,"i":95,"c":282,"f":34,"clk":2814.5,"od":78.0},{"d":"2026-10-31","t":"11:00-16:00","h":5.0,"mc":"Mook","a":"","camp":true,"first":false,"g":62449,"v":5800,"i":104,"c":276,"f":40,"clk":3947.5,"od":83.0},{"d":"2026-10-31","t":"16:00-21:00","h":5.0,"mc":"Mint","a":"","camp":true,"first":false,"g":72154,"v":6700,"i":114,"c":335,"f":46,"clk":4225.0,"od":101.0},{"d":"2026-10-31","t":"21:00-02:00","h":5.0,"mc":"Mook","a":"","camp":true,"first":false,"g":93165,"v":10700,"i":131,"c":335,"f":66,"clk":5704.2,"od":123.0},{"d":"2026-11-01","t":"06:00-11:00","h":5.0,"mc":"Mook","a":"","camp":true,"first":true,"g":57625,"v":7700,"i":73,"c":245,"f":57,"clk":3539.7,"od":69.0},{"d":"2026-11-01","t":"11:00-16:00","h":5.0,"mc":"Mint","a":"","camp":true,"first":false,"g":72373,"v":8400,"i":99,"c":354,"f":61,"clk":4462.9,"od":97.0},{"d":"2026-11-01","t":"16:00-21:00","h":5.0,"mc":"Guy","a":"Lukyee","camp":true,"first":false,"g":93807,"v":8400,"i":131,"c":401,"f":61,"clk":4326.0,"od":128.0},{"d":"2026-11-01","t":"21:00-02:00","h":5.0,"mc":"Ohm","a":"Lukyee","camp":true,"first":false,"g":89055,"v":10900,"i":117,"c":516,"f":68,"clk":5479.4,"od":114.0},{"d":"2026-11-02","t":"06:00-10:00","h":4.0,"mc":"Bee PT","a":"","camp":true,"first":true,"g":42875,"v":4500,"i":57,"c":290,"f":31,"clk":2335.5,"od":56.0},{"d":"2026-11-02","t":"10:00-15:00","h":5.0,"mc":"Mint","a":"","camp":true,"first":false,"g":75500,"v":6500,"i":106,"c":339,"f":46,"clk":4329.0,"od":103.0},{"d":"2026-11-02","t":"15:00-21:00","h":6.0,"mc":"Bee PT","a":"Lukyee","camp":true,"first":false,"g":53172,"v":6900,"i":75,"c":411,"f":34,"clk":3848.1,"od":73.0},{"d":"2026-11-02","t":"21:00-02:00","h":5.0,"mc":"Ohm","a":"Lukyee","camp":true,"first":false,"g":43056,"v":5700,"i":51,"c":579,"f":35,"clk":3261.5,"od":51.0},{"d":"2026-11-03","t":"06:00-11:00","h":5.0,"mc":"Mint","a":"","camp":false,"first":true,"g":49163,"v":5200,"i":63,"c":238,"f":42,"clk":3205.3,"od":61.0},{"d":"2026-11-03","t":"11:00-16:00","h":5.0,"mc":"Guy","a":"Lukyee","camp":false,"first":false,"g":47555,"v":4800,"i":60,"c":264,"f":30,"clk":2761.4,"od":60.0},{"d":"2026-11-03","t":"16:00-22:00","h":6.0,"mc":"Ohm","a":"Lukyee","camp":false,"first":false,"g":65913,"v":7800,"i":88,"c":630,"f":41,"clk":4514.6,"od":86.0},{"d":"2026-11-03","t":"22:00-02:00","h":4.0,"mc":"Guy","a":"","camp":false,"first":false,"g":31349,"v":4400,"i":38,"c":217,"f":33,"clk":2213.6,"od":38.0},{"d":"2026-11-04","t":"06:00-10:00","h":4.0,"mc":"Bee PT","a":"","camp":false,"first":true,"g":24203,"v":3000,"i":31,"c":160,"f":24,"clk":1648.2,"od":31.0},{"d":"2026-11-04","t":"10:00-16:00","h":6.0,"mc":"Guy","a":"Lukyee","camp":false,"first":false,"g":45887,"v":5300,"i":59,"c":305,"f":46,"clk":2927.2,"od":57.0},{"d":"2026-11-04","t":"16:00-21:00","h":5.0,"mc":"Ohm","a":"Lukyee","camp":false,"first":false,"g":36074,"v":5600,"i":47,"c":380,"f":39,"clk":2889.0,"od":46.0},{"d":"2026-11-04","t":"21:00-02:00","h":5.0,"mc":"Mook","a":"","camp":false,"first":false,"g":37622,"v":6800,"i":45,"c":221,"f":46,"clk":3434.7,"od":45.0},{"d":"2026-11-05","t":"06:00-10:00","h":4.0,"mc":"Bee PT","a":"","camp":false,"first":true,"g":12674,"v":2900,"i":17,"c":161,"f":20,"clk":1125.2,"od":17.0},{"d":"2026-11-05","t":"10:00-15:00","h":5.0,"mc":"Mint","a":"","camp":false,"first":false,"g":46281,"v":4500,"i":60,"c":191,"f":50,"clk":2795.8,"od":60.0},{"d":"2026-11-05","t":"15:00-20:00","h":5.0,"mc":"Ohm","a":"","camp":false,"first":false,"g":37659,"v":5100,"i":45,"c":376,"f":25,"clk":2396.0,"od":42.0},{"d":"2026-11-05","t":"20:00-02:00","h":6.0,"mc":"Mook","a":"","camp":false,"first":false,"g":58967,"v":7700,"i":71,"c":286,"f":50,"clk":4605.4,"od":69.0},{"d":"2026-11-06","t":"06:00-10:00","h":4.0,"mc":"Bee PT","a":"","camp":false,"first":true,"g":13309,"v":2900,"i":16,"c":190,"f":10,"clk":1289.6,"od":16.0},{"d":"2026-11-06","t":"10:00-15:00","h":5.0,"mc":"Ohm","a":"","camp":false,"first":false,"g":4963,"v":1000,"i":7,"c":55,"f":3,"clk":474.3,"od":7.0},{"d":"2026-11-06","t":"15:00-21:00","h":6.0,"mc":"Mook","a":"","camp":false,"first":false,"g":56952,"v":6300,"i":67,"c":254,"f":40,"clk":3627.5,"od":67.0},{"d":"2026-11-06","t":"21:00-02:00","h":5.0,"mc":"Gan","a":"","camp":false,"first":false,"g":66398,"v":6800,"i":87,"c":360,"f":47,"clk":3366.7,"od":83.0},{"d":"2026-11-07","t":"06:00-10:00","h":4.0,"mc":"Mint","a":"Lukyee","camp":true,"first":true,"g":92991,"v":11000,"i":152,"c":411,"f":62,"clk":5678.2,"od":122.0},{"d":"2026-11-07","t":"10:00-16:00","h":6.0,"mc":"Mook","a":"Lukyee","camp":true,"first":false,"g":112318,"v":12300,"i":173,"c":416,"f":48,"clk":6709.6,"od":150.0},{"d":"2026-11-07","t":"16:00-21:00","h":5.0,"mc":"Guy","a":"","camp":true,"first":false,"g":91159,"v":11300,"i":155,"c":390,"f":52,"clk":5259.0,"od":133.0},{"d":"2026-11-07","t":"21:00-02:00","h":5.0,"mc":"Gan","a":"","camp":true,"first":false,"g":56055,"v":8100,"i":99,"c":324,"f":34,"clk":3340.4,"od":90.0},{"d":"2026-11-08","t":"06:00-10:00","h":4.0,"mc":"Bee PT","a":"","camp":true,"first":true,"g":36995,"v":4700,"i":59,"c":282,"f":21,"clk":2852.0,"od":54.0},{"d":"2026-11-08","t":"10:00-16:00","h":6.0,"mc":"Mook","a":"","camp":true,"first":false,"g":89778,"v":10600,"i":136,"c":413,"f":60,"clk":7213.3,"od":118.0},{"d":"2026-11-08","t":"16:00-21:00","h":5.0,"mc":"Gan","a":"Lukyee","camp":true,"first":false,"g":61051,"v":8100,"i":101,"c":423,"f":60,"clk":4793.6,"od":84.0},{"d":"2026-11-08","t":"21:00-02:00","h":5.0,"mc":"Ohm","a":"Lukyee","camp":true,"first":false,"g":67935,"v":8100,"i":104,"c":378,"f":33,"clk":4252.5,"od":90.0},{"d":"2026-11-09","t":"06:00-11:00","h":5.0,"mc":"Guy","a":"","camp":true,"first":true,"g":44687,"v":4800,"i":68,"c":308,"f":31,"clk":3009.1,"od":62.0},{"d":"2026-11-09","t":"11:00-16:00","h":5.0,"mc":"Mint","a":"","camp":true,"first":false,"g":66892,"v":7300,"i":111,"c":383,"f":57,"clk":5053.1,"od":97.0},{"d":"2026-11-09","t":"16:00-21:00","h":5.0,"mc":"Gan","a":"Lukyee","camp":true,"first":false,"g":56587,"v":7600,"i":106,"c":345,"f":41,"clk":3956.6,"od":90.0},{"d":"2026-11-09","t":"21:00-02:00","h":5.0,"mc":"Ohm","a":"Lukyee","camp":true,"first":false,"g":66703,"v":8000,"i":112,"c":441,"f":42,"clk":4114.4,"od":101.0},{"d":"2026-11-10","t":"06:00-11:00","h":5.0,"mc":"Guy","a":"","camp":true,"first":true,"g":47086,"v":5400,"i":81,"c":337,"f":39,"clk":3535.4,"od":70.0},{"d":"2026-11-10","t":"11:00-16:00","h":5.0,"mc":"Mint","a":"","camp":true,"first":false,"g":66211,"v":7100,"i":129,"c":301,"f":52,"clk":4593.7,"od":99.0},{"d":"2026-11-10","t":"16:00-21:00","h":5.0,"mc":"Ohm","a":"Lukyee","camp":true,"first":false,"g":54899,"v":7200,"i":86,"c":484,"f":47,"clk":4026.2,"od":78.0},{"d":"2026-11-10","t":"21:00-02:00","h":5.0,"mc":"Gan","a":"Lukyee","camp":true,"first":false,"g":80575,"v":10000,"i":156,"c":644,"f":104,"clk":null,"od":null},{"d":"2026-11-11","t":"06:00-10:00","h":4.0,"mc":"Mint","a":"","camp":true,"first":true,"g":67711,"v":7000,"i":114,"c":266,"f":55,"clk":4481.4,"od":97.0},{"d":"2026-11-11","t":"10:00-14:00","h":4.0,"mc":"Guy","a":"","camp":true,"first":false,"g":108626,"v":10600,"i":200,"c":1125,"f":219,"clk":null,"od":null},{"d":"2026-11-11","t":"14:00-18:00","h":4.0,"mc":"Ohm","a":"Lukyee","camp":true,"first":false,"g":128277,"v":9100,"i":195,"c":527,"f":48,"clk":6214.4,"od":171.0},{"d":"2026-11-11","t":"18:00-22:00","h":4.0,"mc":"Gan","a":"Lukyee","camp":true,"first":false,"g":184305,"v":17400,"i":296,"c":1274,"f":146,"clk":15183.2,"od":271.0},{"d":"2026-11-11","t":"22:00-02:00","h":4.0,"mc":"Mook","a":"Lukyee","camp":true,"first":false,"g":149812,"v":12700,"i":202,"c":484,"f":49,"clk":7849.9,"od":197.0},{"d":"2026-11-12","t":"06:00-11:00","h":5.0,"mc":"Mint","a":"","camp":true,"first":true,"g":63611,"v":7700,"i":91,"c":327,"f":49,"clk":4602.3,"od":90.0},{"d":"2026-11-12","t":"11:00-15:00","h":4.0,"mc":"Bee PT","a":"","camp":true,"first":false,"g":42213,"v":4500,"i":65,"c":351,"f":30,"clk":2747.7,"od":61.0},{"d":"2026-11-12","t":"15:00-20:00","h":5.0,"mc":"Mint","a":"","camp":true,"first":false,"g":53531,"v":7000,"i":79,"c":332,"f":35,"clk":3542.0,"od":77.0},{"d":"2026-11-12","t":"20:00-02:00","h":6.0,"mc":"Mook","a":"","camp":true,"first":false,"g":80673,"v":9400,"i":107,"c":334,"f":51,"clk":4655.8,"od":101.0},{"d":"2026-11-13","t":"06:00-10:00","h":4.0,"mc":"Bee PT","a":"","camp":false,"first":true,"g":9516,"v":2700,"i":12,"c":171,"f":18,"clk":1058.9,"od":10.0},{"d":"2026-11-13","t":"10:00-15:00","h":5.0,"mc":"Ohm","a":"","camp":false,"first":false,"g":3675,"v":900,"i":6,"c":55,"f":3,"clk":307.7,"od":6.0},{"d":"2026-11-13","t":"15:00-20:00","h":5.0,"mc":"Gan","a":"","camp":false,"first":false,"g":21358,"v":4100,"i":33,"c":268,"f":21,"clk":1747.8,"od":32.0},{"d":"2026-11-14","t":"06:00-11:00","h":5.0,"mc":"Ohm","a":"","camp":false,"first":true,"g":47419,"v":7800,"i":81,"c":453,"f":48,"clk":3202.7,"od":60.0},{"d":"2026-11-14","t":"11:00-16:00","h":5.0,"mc":"Mook","a":"","camp":false,"first":false,"g":19911,"v":2300,"i":37,"c":133,"f":17,"clk":1172.8,"od":24.0},{"d":"2026-11-14","t":"16:00-21:00","h":5.0,"mc":"Mint","a":"Lukyee","camp":false,"first":false,"g":58314,"v":9800,"i":104,"c":398,"f":61,"clk":4450.2,"od":78.0},{"d":"2026-11-14","t":"21:00-02:00","h":5.0,"mc":"Guy","a":"Lukyee","camp":false,"first":false,"g":18975,"v":3700,"i":25,"c":197,"f":22,"clk":1610.2,"od":25.0},{"d":"2026-11-15","t":"06:00-11:00","h":5.0,"mc":"Mook","a":"","camp":false,"first":true,"g":33149,"v":4800,"i":49,"c":179,"f":31,"clk":2744.6,"od":39.0},{"d":"2026-11-15","t":"11:00-16:00","h":5.0,"mc":"Mint","a":"","camp":false,"first":false,"g":51086,"v":6800,"i":93,"c":284,"f":44,"clk":3294.6,"od":61.0},{"d":"2026-11-15","t":"16:00-21:00","h":5.0,"mc":"Gan","a":"Lukyee","camp":false,"first":false,"g":38787,"v":7800,"i":67,"c":248,"f":35,"clk":3091.9,"od":47.0},{"d":"2026-11-15","t":"21:00-02:00","h":5.0,"mc":"Guy","a":"Lukyee","camp":false,"first":false,"g":21723,"v":3000,"i":41,"c":204,"f":22,"clk":1348.5,"od":26.0},{"d":"2026-11-16","t":"06:00-10:00","h":4.0,"mc":"Bee PT","a":"","camp":false,"first":true,"g":7090,"v":2500,"i":12,"c":148,"f":10,"clk":886.2,"od":9.0},{"d":"2026-11-16","t":"10:00-16:00","h":6.0,"mc":"Mook","a":"","camp":false,"first":false,"g":37545,"v":4100,"i":65,"c":247,"f":27,"clk":2699.8,"od":48.0},{"d":"2026-11-16","t":"16:00-21:00","h":5.0,"mc":"Mint","a":"Lukyee","camp":false,"first":false,"g":54590,"v":7800,"i":99,"c":356,"f":64,"clk":4192.5,"od":72.0},{"d":"2026-11-16","t":"21:00-02:00","h":5.0,"mc":"Gan","a":"Lukyee","camp":false,"first":false,"g":31306,"v":5400,"i":54,"c":151,"f":30,"clk":1903.5,"od":40.0},{"d":"2026-11-17","t":"06:00-11:00","h":5.0,"mc":"Guy","a":"","camp":false,"first":true,"g":29948,"v":4500,"i":45,"c":218,"f":37,"clk":1832.0,"od":34.0},{"d":"2026-11-17","t":"11:00-16:00","h":5.0,"mc":"Mook","a":"","camp":false,"first":false,"g":21925,"v":3600,"i":39,"c":100,"f":16,"clk":1296.0,"od":26.0},{"d":"2026-11-17","t":"16:00-21:00","h":5.0,"mc":"Ohm","a":"Lukyee","camp":false,"first":false,"g":46847,"v":5300,"i":90,"c":325,"f":30,"clk":2387.6,"od":59.0},{"d":"2026-11-17","t":"21:00-02:00","h":5.0,"mc":"Gan","a":"Lukyee","camp":false,"first":false,"g":36336,"v":5300,"i":61,"c":213,"f":29,"clk":2333.1,"od":47.0},{"d":"2026-11-18","t":"06:00-11:00","h":5.0,"mc":"Mook","a":"","camp":false,"first":true,"g":15413,"v":3800,"i":19,"c":107,"f":22,"clk":1570.5,"od":19.0},{"d":"2026-11-18","t":"11:00-16:00","h":5.0,"mc":"Ohm","a":"","camp":false,"first":false,"g":32300,"v":3500,"i":64,"c":312,"f":27,"clk":1899.1,"od":39.0},{"d":"2026-11-18","t":"16:00-21:00","h":5.0,"mc":"Guy","a":"Lukyee","camp":false,"first":false,"g":43062,"v":3800,"i":77,"c":250,"f":46,"clk":2093.8,"od":52.0},{"d":"2026-11-18","t":"21:00-02:00","h":5.0,"mc":"Gan","a":"Lukyee","camp":false,"first":false,"g":28826,"v":3100,"i":53,"c":188,"f":19,"clk":1696.3,"od":34.0},{"d":"2026-11-19","t":"06:00-10:00","h":4.0,"mc":"Bee PT","a":"","camp":false,"first":true,"g":15496,"v":1700,"i":28,"c":127,"f":15,"clk":1001.3,"od":19.0},{"d":"2026-11-19","t":"10:00-15:00","h":5.0,"mc":"Ohm","a":"","camp":false,"first":false,"g":48783,"v":2800,"i":94,"c":312,"f":18,"clk":1676.9,"od":53.0},{"d":"2026-11-19","t":"15:00-20:00","h":5.0,"mc":"Mint","a":"","camp":false,"first":false,"g":37329,"v":4000,"i":64,"c":201,"f":26,"clk":1938.0,"od":44.0},{"d":"2026-11-19","t":"20:00-02:00","h":6.0,"mc":"Guy","a":"","camp":false,"first":false,"g":36318,"v":3600,"i":65,"c":208,"f":26,"clk":2066.0,"od":44.0},{"d":"2026-11-20","t":"06:00-11:00","h":5.0,"mc":"Gan","a":"","camp":false,"first":true,"g":24188,"v":2000,"i":47,"c":142,"f":26,"clk":1061.4,"od":29.0},{"d":"2026-11-20","t":"11:00-16:00","h":5.0,"mc":"Ohm","a":"","camp":false,"first":false,"g":7326,"v":1200,"i":9,"c":161,"f":9,"clk":554.0,"od":7.0},{"d":"2026-11-20","t":"16:00-21:00","h":5.0,"mc":"Mint","a":"","camp":false,"first":false,"g":38753,"v":3300,"i":60,"c":190,"f":23,"clk":2478.6,"od":59.0},{"d":"2026-11-20","t":"21:00-02:00","h":5.0,"mc":"Guy","a":"","camp":false,"first":false,"g":41596,"v":4400,"i":63,"c":200,"f":33,"clk":2785.6,"od":60.0},{"d":"2026-11-21","t":"06:00-11:00","h":5.0,"mc":"Ohm","a":"","camp":false,"first":true,"g":41397,"v":5600,"i":61,"c":328,"f":34,"clk":3415.4,"od":59.0},{"d":"2026-11-21","t":"11:00-16:00","h":5.0,"mc":"Gan","a":"","camp":false,"first":false,"g":49434,"v":6200,"i":76,"c":226,"f":26,"clk":3780.8,"od":76.0},{"d":"2026-11-21","t":"16:00-21:00","h":5.0,"mc":"Mint","a":"","camp":false,"first":false,"g":39274,"v":4700,"i":61,"c":198,"f":37,"clk":2562.9,"od":58.0},{"d":"2026-11-21","t":"21:00-02:00","h":5.0,"mc":"Guy","a":"","camp":false,"first":false,"g":48708,"v":5200,"i":65,"c":267,"f":38,"clk":2664.0,"od":65.0},{"d":"2026-11-22","t":"06:00-11:00","h":5.0,"mc":"Ohm","a":"","camp":false,"first":true,"g":31909,"v":4400,"i":41,"c":240,"f":26,"clk":1932.9,"od":41.0},{"d":"2026-11-22","t":"11:00-16:00","h":5.0,"mc":"Gan","a":"","camp":false,"first":false,"g":34798,"v":4500,"i":47,"c":220,"f":25,"clk":2081.7,"od":47.0},{"d":"2026-11-22","t":"16:00-21:00","h":5.0,"mc":"Mook","a":"Lukyee","camp":false,"first":false,"g":38039,"v":4700,"i":54,"c":169,"f":20,"clk":2748.1,"od":54.0},{"d":"2026-11-22","t":"21:00-02:00","h":5.0,"mc":"Guy","a":"Lukyee","camp":false,"first":false,"g":28785,"v":4000,"i":40,"c":252,"f":20,"clk":1993.2,"od":40.0},{"d":"2026-11-23","t":"06:00-10:00","h":4.0,"mc":"Bee PT","a":"","camp":false,"first":true,"g":17292,"v":1900,"i":26,"c":119,"f":7,"clk":1044.0,"od":26.0},{"d":"2026-11-23","t":"10:00-15:00","h":5.0,"mc":"Gan","a":"","camp":false,"first":false,"g":22935,"v":2700,"i":31,"c":182,"f":19,"clk":1970.5,"od":30.0},{"d":"2026-11-23","t":"15:00-21:00","h":6.0,"mc":"Mook","a":"Lukyee","camp":false,"first":false,"g":36791,"v":3300,"i":52,"c":204,"f":24,"clk":2149.6,"od":51.0},{"d":"2026-11-23","t":"21:00-02:00","h":5.0,"mc":"Mint","a":"Lukyee","camp":false,"first":false,"g":26321,"v":3100,"i":36,"c":176,"f":13,"clk":2037.3,"od":35.0},{"d":"2026-11-24","t":"06:00-10:00","h":4.0,"mc":"Bee PT","a":"","camp":false,"first":true,"g":16211,"v":2400,"i":22,"c":149,"f":13,"clk":1284.5,"od":22.0},{"d":"2026-11-24","t":"10:00-15:00","h":5.0,"mc":"Guy","a":"","camp":false,"first":false,"g":37230,"v":2800,"i":50,"c":221,"f":17,"clk":1697.9,"od":48.0},{"d":"2026-11-24","t":"15:00-21:00","h":6.0,"mc":"Mook","a":"Lukyee","camp":false,"first":false,"g":24447,"v":3200,"i":32,"c":164,"f":19,"clk":2100.2,"od":30.0},{"d":"2026-11-24","t":"21:00-02:00","h":5.0,"mc":"Mint","a":"Lukyee","camp":false,"first":false,"g":40722,"v":2800,"i":67,"c":413,"f":30,"clk":null,"od":null},{"d":"2026-11-25","t":"06:00-11:00","h":5.0,"mc":"Guy","a":"","camp":true,"first":true,"g":84095,"v":5700,"i":134,"c":340,"f":51,"clk":4048.1,"od":119.0},{"d":"2026-11-25","t":"11:00-16:00","h":5.0,"mc":"Mook","a":"","camp":true,"first":false,"g":62845,"v":5300,"i":98,"c":189,"f":33,"clk":3085.1,"od":93.0},{"d":"2026-11-25","t":"16:00-21:00","h":5.0,"mc":"Gan","a":"Lukyee","camp":true,"first":false,"g":40245,"v":4500,"i":63,"c":252,"f":24,"clk":2627.6,"od":59.0},{"d":"2026-11-25","t":"21:00-02:00","h":5.0,"mc":"Mint","a":"Lukyee","camp":true,"first":false,"g":31987,"v":2800,"i":52,"c":204,"f":24,"clk":1957.8,"od":50.0},{"d":"2026-11-26","t":"06:00-11:00","h":5.0,"mc":"Guy","a":"","camp":true,"first":true,"g":53206,"v":4400,"i":75,"c":289,"f":43,"clk":2744.3,"od":73.0},{"d":"2026-11-26","t":"11:00-16:00","h":5.0,"mc":"Gan","a":"","camp":true,"first":false,"g":51111,"v":4000,"i":77,"c":218,"f":36,"clk":2306.8,"od":76.0},{"d":"2026-11-26","t":"16:00-21:00","h":5.0,"mc":"Mook","a":"Lukyee","camp":true,"first":false,"g":57009,"v":5000,"i":90,"c":305,"f":33,"clk":3192.5,"od":85.0},{"d":"2026-11-26","t":"21:00-02:00","h":5.0,"mc":"Mint","a":"Lukyee","camp":true,"first":false,"g":54954,"v":5400,"i":78,"c":214,"f":42,"clk":3415.5,"od":77.0},{"d":"2026-11-27","t":"06:00-11:00","h":5.0,"mc":"Gan","a":"","camp":true,"first":true,"g":42633,"v":4000,"i":67,"c":231,"f":30,"clk":2354.4,"od":64.0},{"d":"2026-11-27","t":"11:00-16:00","h":5.0,"mc":"Guy","a":"","camp":true,"first":false,"g":51740,"v":4300,"i":77,"c":211,"f":40,"clk":2615.3,"od":73.0},{"d":"2026-11-27","t":"16:00-21:00","h":5.0,"mc":"Mint","a":"","camp":true,"first":false,"g":62430,"v":5700,"i":96,"c":297,"f":42,"clk":3653.1,"od":95.0},{"d":"2026-11-27","t":"21:00-02:00","h":5.0,"mc":"Mook","a":"","camp":true,"first":false,"g":57526,"v":5300,"i":79,"c":254,"f":30,"clk":3428.6,"od":75.0},{"d":"2026-11-28","t":"06:00-10:00","h":4.0,"mc":"Guy","a":"","camp":true,"first":true,"g":51142,"v":5200,"i":73,"c":227,"f":47,"clk":2800.2,"od":71.0},{"d":"2026-11-28","t":"10:00-11:00","h":1.0,"mc":"Gan","a":"","camp":true,"first":false,"g":12748,"v":1400,"i":18,"c":69,"f":6,"clk":753.3,"od":18.0},{"d":"2026-11-28","t":"11:00-12:00","h":1.0,"mc":"Guy","a":"","camp":true,"first":false,"g":16108,"v":1100,"i":23,"c":73,"f":8,"clk":782.4,"od":21.0},{"d":"2026-11-28","t":"12:00-17:00","h":5.0,"mc":"Gan","a":"","camp":true,"first":false,"g":46620,"v":5700,"i":70,"c":233,"f":31,"clk":2723.5,"od":68.0},{"d":"2026-11-28","t":"17:00-21:00","h":4.0,"mc":"Mook","a":"","camp":true,"first":false,"g":53195,"v":4800,"i":75,"c":225,"f":33,"clk":3094.1,"od":73.0},{"d":"2026-11-28","t":"21:00-02:00","h":5.0,"mc":"Mint","a":"","camp":true,"first":false,"g":45019,"v":4800,"i":67,"c":328,"f":43,"clk":3338.9,"od":62.0},{"d":"2026-11-29","t":"06:00-10:00","h":4.0,"mc":"Bee PT","a":"","camp":true,"first":true,"g":43282,"v":3800,"i":60,"c":217,"f":27,"clk":2271.3,"od":57.0},{"d":"2026-11-29","t":"10:00-15:00","h":5.0,"mc":"Gan","a":"","camp":true,"first":false,"g":11954,"v":2700,"i":22,"c":126,"f":11,"clk":1137.8,"od":22.0},{"d":"2026-11-29","t":"15:00-21:00","h":6.0,"mc":"Mook","a":"Lukyee","camp":true,"first":false,"g":76281,"v":7800,"i":110,"c":298,"f":36,"clk":4045.1,"od":104.0},{"d":"2026-11-29","t":"21:00-02:00","h":5.0,"mc":"Ohm","a":"Lukyee","camp":true,"first":false,"g":70679,"v":6700,"i":96,"c":292,"f":42,"clk":3452.5,"od":93.0},{"d":"2026-11-30","t":"06:00-11:00","h":5.0,"mc":"Mint","a":"","camp":true,"first":true,"g":56167,"v":5400,"i":80,"c":251,"f":45,"clk":2907.9,"od":77.0},{"d":"2026-11-30","t":"11:00-16:00","h":5.0,"mc":"Gan","a":"","camp":true,"first":false,"g":60730,"v":5100,"i":96,"c":296,"f":36,"clk":3133.9,"od":92.0},{"d":"2026-11-30","t":"16:00-21:00","h":5.0,"mc":"Mook","a":"Lukyee","camp":true,"first":false,"g":63317,"v":5900,"i":93,"c":279,"f":38,"clk":3182.5,"od":89.0},{"d":"2026-11-30","t":"21:00-02:00","h":5.0,"mc":"Ohm","a":"Lukyee","camp":true,"first":false,"g":73417,"v":7000,"i":113,"c":409,"f":41,"clk":3867.5,"od":106.0},{"d":"2026-12-01","t":"06:00-10:00","h":4.0,"mc":"Bee PT","a":"","camp":true,"first":true,"g":42354,"v":4300,"i":62,"c":197,"f":21,"clk":2281.6,"od":60.0},{"d":"2026-12-01","t":"10:00-16:00","h":6.0,"mc":"Mook","a":"","camp":true,"first":false,"g":83753,"v":7400,"i":119,"c":261,"f":45,"clk":3525.4,"od":115.0},{"d":"2026-12-01","t":"16:00-21:00","h":5.0,"mc":"Ohm","a":"Lukyee","camp":true,"first":false,"g":85011,"v":8000,"i":121,"c":521,"f":42,"clk":3812.0,"od":118.0},{"d":"2026-12-01","t":"21:00-02:00","h":5.0,"mc":"Guy","a":"Lukyee","camp":true,"first":false,"g":76709,"v":8100,"i":112,"c":349,"f":57,"clk":4019.2,"od":110.0},{"d":"2026-12-02","t":"06:00-11:00","h":5.0,"mc":"Mint","a":"","camp":true,"first":true,"g":73748,"v":5500,"i":102,"c":266,"f":45,"clk":3387.4,"od":100.0},{"d":"2026-12-02","t":"11:00-16:00","h":5.0,"mc":"Ohm","a":"","camp":true,"first":false,"g":80608,"v":5700,"i":119,"c":446,"f":29,"clk":3380.7,"od":115.0},{"d":"2026-12-02","t":"16:00-21:00","h":5.0,"mc":"Guy","a":"Lukyee","camp":true,"first":false,"g":63501,"v":5700,"i":94,"c":276,"f":45,"clk":3178.9,"od":91.0},{"d":"2026-12-02","t":"21:00-02:00","h":5.0,"mc":"Mook","a":"Lukyee","camp":true,"first":false,"g":54803,"v":5100,"i":71,"c":226,"f":34,"clk":3068.7,"od":70.0},{"d":"2026-12-03","t":"06:00-11:00","h":5.0,"mc":"Ohm","a":"","camp":false,"first":true,"g":30624,"v":2600,"i":44,"c":179,"f":26,"clk":1517.6,"od":41.0},{"d":"2026-12-03","t":"11:00-16:00","h":5.0,"mc":"Mint","a":"","camp":false,"first":false,"g":44496,"v":3000,"i":58,"c":207,"f":30,"clk":2227.5,"od":57.0},{"d":"2026-12-04","t":"16:00-21:00","h":5.0,"mc":"Mint","a":"","camp":false,"first":true,"g":27940,"v":2300,"i":40,"c":129,"f":14,"clk":1147.5,"od":37.0},{"d":"2026-12-04","t":"21:00-02:00","h":5.0,"mc":"Ohm","a":"","camp":false,"first":false,"g":26525,"v":3200,"i":36,"c":196,"f":17,"clk":1501.8,"od":35.0},{"d":"2026-12-05","t":"06:00-11:00","h":5.0,"mc":"Mook","a":"Lukyee","camp":false,"first":true,"g":29639,"v":2600,"i":36,"c":145,"f":11,"clk":1498.6,"od":33.0},{"d":"2026-12-05","t":"11:00-16:00","h":5.0,"mc":"Gan","a":"Lukyee","camp":false,"first":false,"g":30084,"v":2800,"i":38,"c":134,"f":12,"clk":1617.0,"od":38.0},{"d":"2026-12-05","t":"16:00-21:00","h":5.0,"mc":"Mint","a":"","camp":false,"first":false,"g":53254,"v":3300,"i":70,"c":216,"f":23,"clk":2222.2,"od":67.0},{"d":"2026-12-05","t":"21:00-02:00","h":5.0,"mc":"Guy","a":"","camp":false,"first":false,"g":42955,"v":3800,"i":62,"c":201,"f":38,"clk":2433.5,"od":58.0},{"d":"2026-12-06","t":"06:00-11:00","h":5.0,"mc":"Mook","a":"Lukyee","camp":false,"first":true,"g":39148,"v":8100,"i":52,"c":156,"f":23,"clk":2161.1,"od":52.0},{"d":"2026-12-06","t":"11:00-16:00","h":5.0,"mc":"Mint","a":"Lukyee","camp":false,"first":false,"g":60686,"v":4300,"i":80,"c":253,"f":35,"clk":2863.4,"od":80.0},{"d":"2026-12-06","t":"16:00-21:00","h":5.0,"mc":"Gan","a":"","camp":false,"first":false,"g":55607,"v":5000,"i":73,"c":242,"f":35,"clk":2864.0,"od":69.0},{"d":"2026-12-06","t":"21:00-02:00","h":5.0,"mc":"Guy","a":"","camp":false,"first":false,"g":49526,"v":4800,"i":66,"c":223,"f":34,"clk":2770.6,"od":65.0},{"d":"2026-12-07","t":"06:00-11:00","h":5.0,"mc":"Ohm","a":"Lukyee","camp":false,"first":true,"g":43907,"v":4300,"i":59,"c":353,"f":33,"clk":2555.9,"od":57.0},{"d":"2026-12-07","t":"11:00-16:00","h":5.0,"mc":"Mook","a":"Lukyee","camp":false,"first":false,"g":32058,"v":5200,"i":43,"c":242,"f":33,"clk":2843.9,"od":43.0},{"d":"2026-12-07","t":"16:00-21:00","h":5.0,"mc":"Mint","a":"","camp":false,"first":false,"g":59158,"v":6100,"i":82,"c":326,"f":37,"clk":3353.8,"od":80.0},{"d":"2026-12-07","t":"21:00-02:00","h":5.0,"mc":"Gan","a":"","camp":false,"first":false,"g":106618,"v":19200,"i":174,"c":440,"f":61,"clk":5076.5,"od":143.0},{"d":"2026-12-08","t":"06:00-10:00","h":4.0,"mc":"Bee PT","a":"","camp":true,"first":true,"g":50252,"v":7300,"i":84,"c":267,"f":41,"clk":3245.6,"od":70.0},{"d":"2026-12-08","t":"10:00-15:00","h":5.0,"mc":"Mook","a":"Lukyee","camp":true,"first":false,"g":62335,"v":7100,"i":105,"c":178,"f":33,"clk":3667.9,"od":92.0},{"d":"2026-12-08","t":"15:00-21:00","h":6.0,"mc":"Ohm","a":"Lukyee","camp":true,"first":false,"g":84718,"v":9300,"i":170,"c":568,"f":41,"clk":4549.6,"od":130.0},{"d":"2026-12-08","t":"21:00-02:00","h":5.0,"mc":"Gan","a":"","camp":true,"first":false,"g":51830,"v":6200,"i":84,"c":349,"f":47,"clk":3151.5,"od":75.0},{"d":"2026-12-09","t":"06:00-11:00","h":5.0,"mc":"Mhok PT","a":"Lukyee","camp":true,"first":true,"g":40728,"v":5400,"i":66,"c":202,"f":37,"clk":2646.0,"od":59.0},{"d":"2026-12-09","t":"11:00-16:00","h":5.0,"mc":"Mook","a":"","camp":true,"first":false,"g":52334,"v":5600,"i":78,"c":231,"f":23,"clk":3240.7,"od":70.0},{"d":"2026-12-09","t":"16:00-21:00","h":5.0,"mc":"Ohm","a":"","camp":true,"first":false,"g":51437,"v":6600,"i":77,"c":409,"f":39,"clk":3215.5,"od":75.0},{"d":"2026-12-09","t":"21:00-02:00","h":5.0,"mc":"Mint","a":"","camp":true,"first":false,"g":46622,"v":6900,"i":82,"c":334,"f":31,"clk":3376.9,"od":65.0},{"d":"2026-12-10","t":"06:00-11:00","h":5.0,"mc":"Guy","a":"","camp":true,"first":true,"g":41763,"v":6100,"i":66,"c":262,"f":17,"clk":2654.7,"od":60.0},{"d":"2026-12-10","t":"11:00-17:00","h":6.0,"mc":"Ohm","a":"","camp":true,"first":false,"g":77798,"v":10000,"i":119,"c":457,"f":39,"clk":4164.0,"od":105.0},{"d":"2026-12-10","t":"17:00-21:00","h":4.0,"mc":"Mook","a":"","camp":true,"first":false,"g":48947,"v":6300,"i":107,"c":195,"f":23,"clk":2973.6,"od":80.0},{"d":"2026-12-10","t":"21:00-02:00","h":5.0,"mc":"Mint","a":"","camp":true,"first":false,"g":37812,"v":7700,"i":68,"c":291,"f":43,"clk":3525.1,"od":59.0},{"d":"2026-12-11","t":"06:00-11:00","h":5.0,"mc":"Guy","a":"","camp":true,"first":true,"g":49255,"v":5800,"i":74,"c":225,"f":44,"clk":2911.6,"od":69.0},{"d":"2026-12-11","t":"11:00-16:00","h":5.0,"mc":"Ohm","a":"","camp":true,"first":false,"g":52902,"v":8100,"i":85,"c":409,"f":28,"clk":3095.0,"od":75.0},{"d":"2026-12-11","t":"16:00-21:00","h":5.0,"mc":"Gan","a":"Lukyee","camp":true,"first":false,"g":41830,"v":6400,"i":74,"c":225,"f":20,"clk":2399.4,"od":66.0},{"d":"2026-12-11","t":"21:00-02:00","h":5.0,"mc":"Mint","a":"Lukyee","camp":true,"first":false,"g":100414,"v":9300,"i":204,"c":473,"f":67,"clk":5927.8,"od":154.0},{"d":"2026-12-12","t":"06:00-10:00","h":4.0,"mc":"Ohm","a":"","camp":true,"first":true,"g":88715,"v":8800,"i":135,"c":327,"f":56,"clk":4370.1,"od":130.0},{"d":"2026-12-12","t":"10:00-14:00","h":4.0,"mc":"Guy","a":"","camp":true,"first":false,"g":84508,"v":8100,"i":130,"c":349,"f":46,"clk":3728.4,"od":124.0},{"d":"2026-12-12","t":"14:00-18:00","h":4.0,"mc":"Mook","a":"Lukyee","camp":true,"first":false,"g":79329,"v":8000,"i":125,"c":318,"f":30,"clk":3853.6,"od":115.0},{"d":"2026-12-12","t":"18:00-22:00","h":4.0,"mc":"Gan","a":"Lukyee","camp":true,"first":false,"g":124343,"v":12600,"i":289,"c":827,"f":110,"clk":10256.4,"od":204.0},{"d":"2026-12-12","t":"22:00-02:00","h":4.0,"mc":"Mint","a":"Lukyee","camp":true,"first":false,"g":103254,"v":15200,"i":191,"c":1670,"f":170,"clk":11787.6,"od":167.0},{"d":"2026-12-13","t":"06:00-10:00","h":4.0,"mc":"Bee PT","a":"","camp":true,"first":true,"g":30029,"v":6600,"i":45,"c":275,"f":39,"clk":3233.3,"od":44.0},{"d":"2026-12-13","t":"10:00-15:00","h":5.0,"mc":"Guy","a":"","camp":true,"first":false,"g":73707,"v":7600,"i":109,"c":431,"f":55,"clk":4975.7,"od":97.0},{"d":"2026-12-13","t":"15:00-21:00","h":6.0,"mc":"Mook","a":"Lukyee","camp":true,"first":false,"g":101169,"v":10700,"i":168,"c":394,"f":67,"clk":6551.6,"od":147.0},{"d":"2026-12-13","t":"21:00-02:00","h":5.0,"mc":"Gan","a":"Lukyee","camp":true,"first":false,"g":56040,"v":7400,"i":94,"c":446,"f":46,"clk":4304.6,"od":89.0},{"d":"2026-12-14","t":"06:00-10:00","h":4.0,"mc":"Mhok PT","a":"","camp":false,"first":true,"g":11885,"v":2600,"i":18,"c":110,"f":14,"clk":1214.2,"od":18.0},{"d":"2026-12-14","t":"10:00-15:00","h":5.0,"mc":"Mint","a":"","camp":false,"first":false,"g":19335,"v":3300,"i":26,"c":238,"f":19,"clk":1702.8,"od":26.0},{"d":"2026-12-14","t":"15:00-21:00","h":6.0,"mc":"Mook","a":"Lukyee","camp":false,"first":false,"g":25959,"v":4400,"i":38,"c":258,"f":15,"clk":2316.6,"od":35.0},{"d":"2026-12-14","t":"21:00-02:00","h":5.0,"mc":"Gan","a":"Lukyee","camp":false,"first":false,"g":27979,"v":4000,"i":35,"c":154,"f":26,"clk":1806.0,"od":35.0},{"d":"2026-12-15","t":"06:00-11:00","h":5.0,"mc":"Ohm","a":"","camp":false,"first":true,"g":26107,"v":3200,"i":31,"c":241,"f":19,"clk":1287.0,"od":31.0},{"d":"2026-12-15","t":"11:00-16:00","h":5.0,"mc":"Mint","a":"","camp":false,"first":false,"g":31635,"v":3700,"i":39,"c":223,"f":25,"clk":1764.5,"od":38.0},{"d":"2026-12-15","t":"16:00-21:00","h":5.0,"mc":"Gan","a":"Lukyee","camp":false,"first":false,"g":17159,"v":3400,"i":23,"c":196,"f":17,"clk":1377.0,"od":22.0},{"d":"2026-12-15","t":"21:00-02:00","h":5.0,"mc":"Mook","a":"Lukyee","camp":false,"first":false,"g":22521,"v":3700,"i":50,"c":134,"f":13,"clk":1799.3,"od":34.0},{"d":"2026-12-16","t":"06:00-10:00","h":4.0,"mc":"Mhok PT","a":"","camp":false,"first":true,"g":20748,"v":3100,"i":27,"c":178,"f":15,"clk":1282.5,"od":27.0},{"d":"2026-12-16","t":"10:00-15:00","h":5.0,"mc":"Guy","a":"","camp":false,"first":false,"g":30743,"v":3400,"i":39,"c":166,"f":33,"clk":1644.2,"od":38.0},{"d":"2026-12-16","t":"15:00-20:00","h":5.0,"mc":"Mint","a":"Lukyee","camp":false,"first":false,"g":27106,"v":3900,"i":39,"c":207,"f":25,"clk":1998.0,"od":37.0},{"d":"2026-12-16","t":"20:00-02:00","h":6.0,"mc":"Ohm","a":"Lukyee","camp":false,"first":false,"g":48665,"v":5600,"i":73,"c":350,"f":34,"clk":3152.2,"od":67.0},{"d":"2026-12-17","t":"06:00-10:00","h":4.0,"mc":"Bee PT","a":"","camp":false,"first":true,"g":30040,"v":3800,"i":44,"c":184,"f":30,"clk":2041.4,"od":44.0}],"issues":[{"d":"2026-09-26","mc":"Wine","t":"26/9 Wine: CTR/CTOR ที่คิดได้ผิดปกติ (12.1% / 0.00%) ไม่นำมาคิด"},{"d":"2026-09-26","mc":"Gan","t":"26/9 Gan 14:00-20:00: ไม่ได้กรอกผู้ชม/CTR/CTOR"},{"d":"2026-09-26","mc":"Guy","t":"26/9 Guy 20:00-02:00: ไม่ได้กรอกผู้ชม/CTR/CTOR"},{"d":"2026-11-10","mc":"Gan","t":"10/11 Gan: CTR/CTOR ที่คิดได้ผิดปกติ (100.4% / 1.35%) ไม่นำมาคิด"},{"d":"2026-11-11","mc":"Guy","t":"11/11 Guy: CTR/CTOR ที่คิดได้ผิดปกติ (97.0% / 1.69%) ไม่นำมาคิด"},{"d":"2026-11-24","mc":"Mint","t":"24/11 Mint: CTR/CTOR ที่คิดได้ผิดปกติ (99.6% / 2.26%) ไม่นำมาคิด"},{"d":"2026-12-04","mc":"Gan → Guy","t":"4/12 06:00-16:00: แถวชื่อ \"Gan → Guy\" เป็นกะรวมหลายคน แยกยอดไม่ได้ ไม่นำมาคิด"}],"meetings":[],"focus":{"Mook":["ดูคลิป Guy ช่วงปิดการขาย 10 นาที เลือก 1 ประโยคไปใช้ทุกกะ และให้ผู้ช่วยนับคำถามเลือกตอบต่อกะ"],"Guy":["ซ้อมพูดตอนสินค้าหมดกับผู้ช่วย 1 รอบต่อกะ และแชร์วิธีปิดการขายให้ Mook และ Gan ในนัดครั้งที่ 2"],"Ohm":["อ่านคู่มือ Dashboard หัวข้อ CTR/ERR แล้วอธิบายให้ปอฟังในนัดครั้งที่ 1"],"Gan":["ทุกครั้งที่ปักหมุดสินค้าใหม่ ตอบคำถามในคอมเมนต์ 3 ข้อก่อนพูดราคา แล้วดู CTOR ของกะ"],"Bee":["สอบ PRE ให้เสร็จก่อนนัดครั้งที่ 1"],"Mint":["จดตัวเลขดีสุด/แย่สุดของทุกกะ และช่วยเพื่อนเรื่องข้อเขียนสัปดาห์ละ 15 นาที"]}};
+const NAME_TH = {Gan:"กัน",Guy:"กาย",Mint:"มิ้น",Mook:"มุก",Ohm:"โอม"};
+const MCS = ["Gan","Guy","Mint","Mook","Ohm"];
+
+/* 3 ภาษา (15/12/2026 ดึก คุณปอสั่ง) — ไทย/English/中文 จำไว้ใน localStorage "mclang"
+   ใช้ข้อความไทยเป็นกุญแจ: t("ข้อความไทย {x}", {x:..}) → ไทยออกมาเหมือนเดิมทุกตัวอักษร ภาษาอื่นดูใน I18N
+   ข้อความที่หาไม่เจอ = แสดงไทย + จดไว้ใน window.__MISS (ทดสอบจับได้)
+   ผลประเมิน/หนังสือ PIP แปลที่ VPS (mc_pip.py ส่ง lang ไป) · ชื่อเล่น MC กับการบ้านที่พิมพ์ไว้ ไม่แปล */
+const LANGS=[["th","ไทย"],["en","English"],["zh","中文"]];
+let LANG="th"; try{ const l=localStorage.getItem("mclang"); if(LANGS.some(x=>x[0]===l)) LANG=l; }catch(e){}
+const I18N={
+ en:{
+  "ประเมิน MC STEAPEX":"STEAPEX MC review","ยังไม่ได้กำหนดวันนัด":"Meeting dates not set yet","{p}: แถวชื่อ \"{n}\" เป็นกะรวมหลายคน แยกยอดไม่ได้ ไม่นำมาคิด":"{p}: row named \"{n}\" combines several people in one shift, cannot be split, not used",
+  "ประเมิน MC (PIP) ช่วงวัด {r}":"MC review (PIP), measured period {r}",
+  "ประเมิน MC และนัดคุยกับปอ":"MC review and meetings with Por",
+  "ตัวเลขจากตาราง \"ยอดรายกะ\" ที่บอทเก็บจาก TikTok ห้องหลัก (ยอดขายในผลประเมินใช้ยอดจาก TikTok) · มีข้อมูลถึง {d} · อัปเดตวันละ 2 รอบ (ล่าสุด {u})":"Numbers from the per-shift table the bot collects from the STEAPEX main TikTok room (sales in the review use TikTok figures) · data up to {d} · updated twice a day (latest {u})",
+  "เลือกคน":"Choose person","เลือกช่วง":"Choose period","เลือกครั้งที่นัด":"Choose meeting","ช่วง":"Period",
+  "อันดับ MC เทียบกัน":"MC ranking","วันแคมเปญ กับ วันปกติ":"Campaign days vs normal days","ตารางนัดทุกคน":"Meeting schedule for everyone",
+  "นัดละ 30 นาที ติดกับกะของแต่ละคน · บันทึกผลรอบ PIP อยู่ในหน้าคน แท็บ \"หนังสือ PIP / บันทึกรอบ\"":"30 minutes each, next to each person's shift · PIP round records are on each person's page, tab \"PIP letters / round records\"",
+  "ทีละสัปดาห์ เทียบเดือนก่อน (ทั้งทีม)":"Week by week vs last month (whole team)",
+  "จุดที่ต้องแก้ในชีตกรอกยอด ({n})":"Things to fix in the sales-entry sheet ({n})",
+  "รายกะตั้งแต่ {d} ({n} กะ)":"Shifts since {d} ({n} shifts)",
+  "ยอดขาย/ชม.":"Sales per hour","ยอดต่อคนดู 1,000 คน":"Sales per 1,000 viewers","คนดูกดดูสินค้า":"Viewers who tap products","กดดูแล้วซื้อ":"Tap-to-buy rate","คนดูที่ซื้อ":"Viewers who buy",
+  "ยอด/ชม.":"Sales/h","ยอด/คนดู":"Sales/viewer","กดดูสินค้า":"Tap product","ดูแล้วซื้อ":"Tap-to-buy","คนดูซื้อ":"Viewers buy",
+  "ตั้งแต่ {r}":"All: {r}","สัปดาห์ {r}":"Week {r}"," (ยังไม่ครบ)":" (partial)",
+  "ภาพรวมทีม":"Team overview","นับ":"Count","ทุกวัน":"All days","เฉพาะวันปกติ (ไม่นับแคมเปญ)":"Normal days only (no campaign days)",
+  "{r} · ยอดจากชีต · ไม่ได้ปรับตามรอบเวลา (ผลประเมินที่ปรับแล้วอยู่ในหน้าคน) · กดชื่อดูรายคน":"{r} · sales from the sheet · not adjusted for time slot (the adjusted review is on each person's page) · tap a name to see that person",
+  "ยังไม่มีกะในช่วงนี้":"No shifts in this period yet","อันดับ {x} จาก {n}":"Rank {x} of {n}","อันดับ":"Rank","กะ":"Shifts","แคมเปญ {n}":"campaign {n}","ค่ากลางทีม":"Team median",
+  "ยังไม่ครบ 7 วัน":"under 7 days","เทียบ {r} · แคมเปญ {a}/{b} วัน":"vs {r} · campaign {a}/{b} days","สัปดาห์ · ทั้งทีม":"Week · whole team","GMV รวม":"Total GMV","เดือนก่อน {v}":"Last month {v}",
+  "{l} ลดลง {p}% ถามสาเหตุและวิธีแก้":"{l} down {p}%: ask why and how to fix it","ชม: {l} ดีขึ้น {p}%":"Praise: {l} up {p}%","ตามการบ้าน: {f}":"Follow up homework: {f}",
+  "ครั้งที่ {n} · {d}":"Meeting {n} · {d}","ตัวเลขในตาราง = {r} เทียบวันที่เดียวกันเดือนก่อน (ยอดจากชีต)":"Numbers in the table = {r} vs the same dates last month (sheet sales)",
+  "ยังไม่ถึงช่วงนี้ ({r})":"not reached yet ({r})","{n} กะ · {r}":"{n} shifts · {r}","ยังไม่ถึงช่วงนี้":"Not reached yet","ไม่มีกะในช่วงนี้":"No shifts in this period",
+  "กะ {s}":"Shift {s}","ให้ปอยืนยันเวลา":"Por to confirm time","เลื่อนวันเพราะหยุดหรือกะดึก":"Moved because of a day off or late shift",
+  "บันทึกของปอ":"Por's notes","บันทึกสั้นหลังคุย":"Short note after the talk","ใส่รหัสด้านบนเพื่อดู/เขียนบันทึก":"Enter the password above to view/write notes","คุยแล้ว":"Done",
+  "เวลานัด":"Meeting time","ตัวเลขช่วงนี้":"Numbers this period","หัวข้อคุย":"Talking points","สถานะ":"Status",
+  "ใส่รหัสแล้ว · ผลประเมินและบันทึกเก็บใน Feishu เห็นตรงกันทุกเครื่อง":"Password entered · reviews and notes are stored in Feishu, the same on every device",
+  "ออก (ลืมรหัสในเครื่องนี้)":"Sign out (forget the password on this device)","ผลประเมินรายคนและหนังสือ PIP ต้องใส่รหัส":"Personal reviews and PIP letters need a password",
+  "รหัส":"Password","รหัสสำหรับดูผลประเมินและเขียนบันทึก":"Password to view reviews and write notes","เปิด":"Open",
+  "รหัสไม่ถูกต้อง":"Wrong password","เชื่อมที่เก็บบันทึกไม่ได้ตอนนี้ ตัวเลขยังดูได้ปกติ":"Can't reach the notes store right now; numbers still work",
+  "กำลังบันทึก…":"Saving…","บันทึกแล้ว":"Saved","รหัสไม่ถูกต้อง ใส่รหัสใหม่ด้านบน":"Wrong password, enter it again above","บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง":"Could not save, please try again",
+  "กำลังโหลดผลประเมิน…":"Loading reviews…","โหลดผลประเมินไม่ได้ตอนนี้":"Can't load reviews right now",
+  "ไกด์วันนี้":"Today's guide","ตารางรายวัน":"Daily table","หนังสือ PIP / บันทึกรอบ":"PIP letters / round records",
+  "ตัวเลขจากชีตกรอกยอด (ยังไม่ได้ใส่รหัส จึงยังไม่เทียบเกณฑ์)":"Numbers from the sales-entry sheet (no password yet, so not compared with the criteria)",
+  "วันที่":"Date","เวลา":"Time","แคมเปญ":"Campaign","ยังไม่มีกะ":"No shifts yet",
+  "ใส่รหัสในกล่องด้านบน เพื่อดูผลวัด 4 ข้อ ไกด์ และหนังสือ PIP":"Enter the password in the box above to see the 4-item results, the guide and the PIP letters",
+  "กะของ {m} ตั้งแต่ {d}":"{m}'s shifts since {d}",
+  "ประเมินสรุป":"the final review","รอบที่ {n}":"round {n}",
+  "ปิด{lab}ของ {m}? ตัวเลขชุดนี้จะถูกเก็บถาวร และช่องกรอกจะล็อก":"Close {lab} for {m}? These numbers will be saved permanently and the input boxes will lock.",
+  "เปิดแก้{lab}ของ {m}? ระบบจะจดเวลาที่เปิดแก้ไว้ ตัวเลขยังเป็นชุดที่เก็บไว้":"Reopen {lab} for {m}? The reopen time will be recorded; the numbers stay as the saved set.",
+  "ไม่สำเร็จ ลองใหม่":"Failed, try again",
+  "ไม่พบจุดที่ต้องแก้ตั้งแต่ {d}":"Nothing to fix since {d}",
+  "เช้า":"Morning","กลางวัน":"Midday","เย็น":"Evening","ดึก":"Late night"," ชม.":" h","{n} กะ":"{n} shifts","ดีสุด":"Best","อ่อนสุด":"Weakest",
+  "<b>วันแคมเปญ {h}</b> ({n} กะ) ยอด/ชม. {v} · <b>วันปกติ {h2}</b> ({n2} กะ) ยอด/ชม. {v2}":"<b>Campaign days {h}</b> ({n} shifts) sales/h {v} · <b>Normal days {h2}</b> ({n2} shifts) sales/h {v2}",
+  " · วันแคมเปญขายได้ต่อชั่วโมงมากกว่าวันปกติ {p}%":" · campaign days sell {p}% more per hour than normal days",
+  " · วันแคมเปญขายได้ต่อชั่วโมงน้อยกว่าวันปกติ {p}%":" · campaign days sell {p}% less per hour than normal days",
+  "รอบเวลา":"Time slot","วันแคมเปญ":"Campaign days","วันปกติ":"Normal days","ชั่วโมง":"Hours","รวม":"Total",
+  "% ข้าง ยอด/ชม. = เทียบกับค่าเฉลี่ยทุกรอบของวันประเภทนั้น · รอบเช้าคนดูน้อยกว่ารอบอื่นเสมอ ผลประเมินรายคนจึงเทียบกับรอบเวลาเดียวกัน":"% next to sales/h = vs the average of all time slots for that day type · the morning slot always has fewer viewers, so personal reviews compare within the same time slot",
+  // ข้อความ error จาก VPS (mc_meeting_notes.py ส่งไทย)
+  "ยังไม่ได้ตั้งรหัสบันทึก":"The notes password is not set up yet","เรียกถี่เกินไป รอสักครู่":"Too many requests, please wait a moment","ใส่รหัสผิดหลายครั้ง รอ 15 นาที":"Wrong password too many times, wait 15 minutes",
+  "สร้างหนังสือ PIP ไม่ได้ตอนนี้ ลองใหม่อีกครั้ง":"Can't build the PIP letters right now, please try again","เชื่อม Feishu ไม่ได้ ลองใหม่อีกครั้ง":"Can't reach Feishu, please try again",
+  "ทำรายการไม่ได้ตอนนี้ ลองใหม่อีกครั้ง":"Can't do this right now, please try again","รอบนี้ยังไม่ได้ปิด":"This round is not closed yet",
+  "ช่องนี้แก้ตรงไม่ได้ ใช้ปุ่มปิดรอบ/เปิดแก้":"This box can't be edited directly, use the close/reopen buttons","ยังไม่ถึงรอบนี้":"This round has not started yet",
+  "รอบนี้ปิดแล้ว กด \"เปิดแก้\" ก่อน":"This round is closed, press \"Reopen for editing\" first","ไม่พบรอบนี้":"Round not found",
+  "บันทึกยาวเกิน {n} ตัวอักษร":"Note is longer than {n} characters","ยังไม่ถึงรอบนี้ (เปิด {d})":"This round has not started yet (opens {d})",
+  "ตัวเลขในชีตยังไม่ถึง {e} (ถึง {l}) ยังปิดประเมินสรุปไม่ได้":"Sheet data has not reached {e} yet (up to {l}), the final review cannot be closed yet",
+  // จุดที่ต้องแก้ในชีต (pull_corolla_sheet.py)
+  "{p}: ไม่มีรูปหน้าจอ":"{p}: no screenshot","{p}: ไม่ได้กรอกผู้ชม/CTR/CTOR":"{p}: viewers/CTR/CTOR not filled in",
+  "{p}: แถวไม่มีชื่อ MC (ไลฟ์เปิดใหม่) รวมเข้ากะ {s}":"{p}: row without an MC name (live restarted), merged into shift {s}",
+  "{p}: กรอก {a} ชม. แต่ช่วงเวลาเป็น {b} ชม.":"{p}: entered {a} h but the time range is {b} h",
+  "{p}: ผู้ชมกรอก {a} (ควรเป็นหลักพัน) ปรับเป็น {b}":"{p}: viewers entered as {a} (should be in thousands), changed to {b}",
+  "{p}: CTR/CTOR ที่คิดได้ผิดปกติ ({x}) ไม่นำมาคิด":"{p}: calculated CTR/CTOR looks wrong ({x}), not used"
+ },
+ zh:{
+  "ประเมิน MC STEAPEX":"STEAPEX MC评估","ยังไม่ได้กำหนดวันนัด":"面谈日期尚未确定","{p}: แถวชื่อ \"{n}\" เป็นกะรวมหลายคน แยกยอดไม่ได้ ไม่นำมาคิด":"{p}：名为“{n}”的行把多人合成一个班次，无法拆分，不计入",
+  "ประเมิน MC (PIP) ช่วงวัด {r}":"MC评估（PIP）考核期 {r}",
+  "ประเมิน MC และนัดคุยกับปอ":"MC评估及与Por的面谈",
+  "ตัวเลขจากตาราง \"ยอดรายกะ\" ที่บอทเก็บจาก TikTok ห้องหลัก (ยอดขายในผลประเมินใช้ยอดจาก TikTok) · มีข้อมูลถึง {d} · อัปเดตวันละ 2 รอบ (ล่าสุด {u})":"数据来自机器人从STEAPEX TikTok主直播间采集的每班数据表（评估中的销售额使用TikTok数据）· 数据截至{d} · 每天更新2次（最近 {u}）",
+  "เลือกคน":"选择人员","เลือกช่วง":"选择期间","เลือกครั้งที่นัด":"选择面谈","ช่วง":"期间",
+  "อันดับ MC เทียบกัน":"MC排名","วันแคมเปญ กับ วันปกติ":"活动日与平日","ตารางนัดทุกคน":"全员面谈安排",
+  "นัดละ 30 นาที ติดกับกะของแต่ละคน · บันทึกผลรอบ PIP อยู่ในหน้าคน แท็บ \"หนังสือ PIP / บันทึกรอบ\"":"每次30分钟，紧接各人班次 · PIP轮次记录在个人页面的“PIP文件 / 轮次记录”标签中",
+  "ทีละสัปดาห์ เทียบเดือนก่อน (ทั้งทีม)":"按周与上月比较（全队）",
+  "จุดที่ต้องแก้ในชีตกรอกยอด ({n})":"销售录入表需修正之处（{n}）",
+  "รายกะตั้งแต่ {d} ({n} กะ)":"{d}以来的班次（{n}班）",
+  "ยอดขาย/ชม.":"每小时销售额","ยอดต่อคนดู 1,000 คน":"每千名观众销售额","คนดูกดดูสินค้า":"观众点击商品率","กดดูแล้วซื้อ":"点击后购买率","คนดูที่ซื้อ":"观众购买率",
+  "ยอด/ชม.":"时销售额","ยอด/คนดู":"人均销售额","กดดูสินค้า":"点击商品","ดูแล้วซื้อ":"点击购买","คนดูซื้อ":"观众购买",
+  "ตั้งแต่ {r}":"全部：{r}","สัปดาห์ {r}":"周 {r}"," (ยังไม่ครบ)":"（未满）",
+  "ภาพรวมทีม":"团队总览","นับ":"统计","ทุกวัน":"全部日期","เฉพาะวันปกติ (ไม่นับแคมเปญ)":"仅平日（不含活动日）",
+  "{r} · ยอดจากชีต · ไม่ได้ปรับตามรอบเวลา (ผลประเมินที่ปรับแล้วอยู่ในหน้าคน) · กดชื่อดูรายคน":"{r} · 销售额来自表格 · 未按时段调整（调整后的评估在个人页面）· 点击姓名查看个人",
+  "ยังไม่มีกะในช่วงนี้":"此期间暂无班次","อันดับ {x} จาก {n}":"第{x}名，共{n}人","อันดับ":"排名","กะ":"班次","แคมเปญ {n}":"活动日 {n}","ค่ากลางทีม":"团队中位数",
+  "ยังไม่ครบ 7 วัน":"未满7天","เทียบ {r} · แคมเปญ {a}/{b} วัน":"对比 {r} · 活动日 {a}/{b} 天","สัปดาห์ · ทั้งทีม":"周 · 全队","GMV รวม":"GMV合计","เดือนก่อน {v}":"上月 {v}",
+  "{l} ลดลง {p}% ถามสาเหตุและวิธีแก้":"{l}下降{p}%，询问原因及改进方法","ชม: {l} ดีขึ้น {p}%":"表扬：{l}提高{p}%","ตามการบ้าน: {f}":"跟进作业：{f}",
+  "ครั้งที่ {n} · {d}":"第{n}次 · {d}","ตัวเลขในตาราง = {r} เทียบวันที่เดียวกันเดือนก่อน (ยอดจากชีต)":"表中数据 = {r}，与上月同日期比较（表格销售额）",
+  "ยังไม่ถึงช่วงนี้ ({r})":"尚未到此期间（{r}）","{n} กะ · {r}":"{n}班 · {r}","ยังไม่ถึงช่วงนี้":"尚未到此期间","ไม่มีกะในช่วงนี้":"此期间无班次",
+  "กะ {s}":"班次 {s}","ให้ปอยืนยันเวลา":"待Por确认时间","เลื่อนวันเพราะหยุดหรือกะดึก":"因休息或深夜班而改期",
+  "บันทึกของปอ":"Por的记录","บันทึกสั้นหลังคุย":"面谈后简短记录","ใส่รหัสด้านบนเพื่อดู/เขียนบันทึก":"在上方输入密码以查看/填写记录","คุยแล้ว":"已面谈",
+  "เวลานัด":"面谈时间","ตัวเลขช่วงนี้":"本期数据","หัวข้อคุย":"面谈要点","สถานะ":"状态",
+  "ใส่รหัสแล้ว · ผลประเมินและบันทึกเก็บใน Feishu เห็นตรงกันทุกเครื่อง":"已输入密码 · 评估和记录保存在飞书，所有设备一致",
+  "ออก (ลืมรหัสในเครื่องนี้)":"退出（在此设备上忘记密码）","ผลประเมินรายคนและหนังสือ PIP ต้องใส่รหัส":"个人评估和PIP文件需要密码",
+  "รหัส":"密码","รหัสสำหรับดูผลประเมินและเขียนบันทึก":"用于查看评估和填写记录的密码","เปิด":"打开",
+  "รหัสไม่ถูกต้อง":"密码错误","เชื่อมที่เก็บบันทึกไม่ได้ตอนนี้ ตัวเลขยังดูได้ปกติ":"暂时无法连接记录存储，数据仍可正常查看",
+  "กำลังบันทึก…":"正在保存…","บันทึกแล้ว":"已保存","รหัสไม่ถูกต้อง ใส่รหัสใหม่ด้านบน":"密码错误，请在上方重新输入","บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง":"保存失败，请重试",
+  "กำลังโหลดผลประเมิน…":"正在加载评估…","โหลดผลประเมินไม่ได้ตอนนี้":"暂时无法加载评估",
+  "ไกด์วันนี้":"今日指南","ตารางรายวัน":"每日表格","หนังสือ PIP / บันทึกรอบ":"PIP文件 / 轮次记录",
+  "ตัวเลขจากชีตกรอกยอด (ยังไม่ได้ใส่รหัส จึงยังไม่เทียบเกณฑ์)":"数据来自销售录入表（尚未输入密码，因此未与标准比较）",
+  "วันที่":"日期","เวลา":"时间","แคมเปญ":"活动日","ยังไม่มีกะ":"暂无班次",
+  "ใส่รหัสในกล่องด้านบน เพื่อดูผลวัด 4 ข้อ ไกด์ และหนังสือ PIP":"在上方输入密码，查看四项考核结果、指南和PIP文件",
+  "กะของ {m} ตั้งแต่ {d}":"{m}自{d}以来的班次",
+  "ประเมินสรุป":"最终评估","รอบที่ {n}":"第{n}轮",
+  "ปิด{lab}ของ {m}? ตัวเลขชุดนี้จะถูกเก็บถาวร และช่องกรอกจะล็อก":"关闭{m}的{lab}？这组数据将被永久保存，填写栏将被锁定。",
+  "เปิดแก้{lab}ของ {m}? ระบบจะจดเวลาที่เปิดแก้ไว้ ตัวเลขยังเป็นชุดที่เก็บไว้":"重新开放{m}的{lab}？系统会记录重新开放的时间，数据仍为已保存的版本。",
+  "ไม่สำเร็จ ลองใหม่":"失败，请重试",
+  "ไม่พบจุดที่ต้องแก้ตั้งแต่ {d}":"自{d}以来没有需要修正之处",
+  "เช้า":"早上","กลางวัน":"中午","เย็น":"傍晚","ดึก":"深夜"," ชม.":" 小时","{n} กะ":"{n}班","ดีสุด":"最好","อ่อนสุด":"最弱",
+  "<b>วันแคมเปญ {h}</b> ({n} กะ) ยอด/ชม. {v} · <b>วันปกติ {h2}</b> ({n2} กะ) ยอด/ชม. {v2}":"<b>活动日 {h}</b>（{n}班）每小时销售额 {v} · <b>平日 {h2}</b>（{n2}班）每小时销售额 {v2}",
+  " · วันแคมเปญขายได้ต่อชั่วโมงมากกว่าวันปกติ {p}%":" · 活动日每小时销售额比平日高{p}%",
+  " · วันแคมเปญขายได้ต่อชั่วโมงน้อยกว่าวันปกติ {p}%":" · 活动日每小时销售额比平日低{p}%",
+  "รอบเวลา":"时段","วันแคมเปญ":"活动日","วันปกติ":"平日","ชั่วโมง":"小时","รวม":"合计",
+  "% ข้าง ยอด/ชม. = เทียบกับค่าเฉลี่ยทุกรอบของวันประเภทนั้น · รอบเช้าคนดูน้อยกว่ารอบอื่นเสมอ ผลประเมินรายคนจึงเทียบกับรอบเวลาเดียวกัน":"每小时销售额旁的% = 与该类日期所有时段的平均值比较 · 早上时段观众总是较少，所以个人评估只与同一时段比较",
+  "ยังไม่ได้ตั้งรหัสบันทึก":"尚未设置记录密码","เรียกถี่เกินไป รอสักครู่":"请求过于频繁，请稍候","ใส่รหัสผิดหลายครั้ง รอ 15 นาที":"密码错误次数过多，请等待15分钟",
+  "สร้างหนังสือ PIP ไม่ได้ตอนนี้ ลองใหม่อีกครั้ง":"暂时无法生成PIP文件，请重试","เชื่อม Feishu ไม่ได้ ลองใหม่อีกครั้ง":"无法连接飞书，请重试",
+  "ทำรายการไม่ได้ตอนนี้ ลองใหม่อีกครั้ง":"暂时无法操作，请重试","รอบนี้ยังไม่ได้ปิด":"本轮尚未关闭",
+  "ช่องนี้แก้ตรงไม่ได้ ใช้ปุ่มปิดรอบ/เปิดแก้":"此栏不能直接修改，请使用关闭/重新开放按钮","ยังไม่ถึงรอบนี้":"本轮尚未开始",
+  "รอบนี้ปิดแล้ว กด \"เปิดแก้\" ก่อน":"本轮已关闭，请先点击“重新开放编辑”","ไม่พบรอบนี้":"找不到本轮",
+  "บันทึกยาวเกิน {n} ตัวอักษร":"记录超过{n}个字符","ยังไม่ถึงรอบนี้ (เปิด {d})":"本轮尚未开始（{d} 开放）",
+  "ตัวเลขในชีตยังไม่ถึง {e} (ถึง {l}) ยังปิดประเมินสรุปไม่ได้":"表格数据尚未到{e}（目前截至{l}），暂不能关闭最终评估",
+  "{p}: ไม่มีรูปหน้าจอ":"{p}：没有截图","{p}: ไม่ได้กรอกผู้ชม/CTR/CTOR":"{p}：未填写观众/CTR/CTOR",
+  "{p}: แถวไม่มีชื่อ MC (ไลฟ์เปิดใหม่) รวมเข้ากะ {s}":"{p}：无MC姓名的行（直播重新开启），已并入班次 {s}",
+  "{p}: กรอก {a} ชม. แต่ช่วงเวลาเป็น {b} ชม.":"{p}：填写了{a}小时，但时间段为{b}小时",
+  "{p}: ผู้ชมกรอก {a} (ควรเป็นหลักพัน) ปรับเป็น {b}":"{p}：观众填写为{a}（应为千位数），已改为{b}",
+  "{p}: CTR/CTOR ที่คิดได้ผิดปกติ ({x}) ไม่นำมาคิด":"{p}：计算出的CTR/CTOR异常（{x}），不计入"
+ }
+};
+window.__MISS=new Set();
+function t(k,v){
+  let s=k;
+  if(LANG!=="th"){ const d=I18N[LANG]||{}; if(k in d) s=d[k]; else window.__MISS.add(k); }
+  return v ? s.replace(/\{(\w+)\}/g,(m,x)=> x in v ? v[x] : m) : s;
+}
+const TH_M = ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+const TH_D = ["อา.","จ.","อ.","พ.","พฤ.","ศ.","ส."];
+const EN_M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const EN_D = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const ZH_D = ["周日","周一","周二","周三","周四","周五","周六"];
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nm = m => NAME_TH[m]||m;
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const dt = s => new Date(s+"T12:00:00");
+// วันที่: ไทย "26 พ.ย." · EN "26 Nov" · 中文 "11月26日"
+const fd = s => { const d=dt(s); return LANG==="zh" ? `${d.getMonth()+1}月${d.getDate()}日` : `${d.getDate()} ${(LANG==="en"?EN_M:TH_M)[d.getMonth()]}`; };
+const fdw = s => { const d=dt(s); return LANG==="zh" ? `${fd(s)} ${ZH_D[d.getDay()]}` : `${(LANG==="en"?EN_D:TH_D)[d.getDay()]} ${fd(s)}`; };
+const fr = (a,b) => { if(a===b) return fd(a); const same=dt(a).getMonth()===dt(b).getMonth();
+  if(LANG==="zh") return same ? `${dt(a).getMonth()+1}月${dt(a).getDate()}–${dt(b).getDate()}日` : `${fd(a)}–${fd(b)}`;
+  return same ? `${dt(a).getDate()}–${fd(b)}` : `${fd(a)}–${fd(b)}`; };
+// วันที่ไทยในข้อความ error จาก VPS ("12 ธ.ค.") → ภาษาปัจจุบัน
+const thDates = s => LANG==="th" ? s : s.replace(/(\d{1,2}) (ม\.ค\.|ก\.พ\.|มี\.ค\.|เม\.ย\.|พ\.ค\.|มิ\.ย\.|ก\.ค\.|ส\.ค\.|ก\.ย\.|ต\.ค\.|พ\.ย\.|ธ\.ค\.)/g,
+  (m,d,mo)=>{ const i=TH_M.indexOf(mo); return LANG==="zh" ? `${i+1}月${d}日` : `${d} ${EN_M[i]}`; });
+const ERR_RE=[[/^บันทึกยาวเกิน (\d+) ตัวอักษร$/,"บันทึกยาวเกิน {n} ตัวอักษร",["n"]],[/^ยังไม่ถึงรอบนี้ \(เปิด (.+)\)$/,"ยังไม่ถึงรอบนี้ (เปิด {d})",["d"]],
+  [/^ตัวเลขในชีตยังไม่ถึง (.+) \(ถึง (.+)\) ยังปิดประเมินสรุปไม่ได้$/,"ตัวเลขในชีตยังไม่ถึง {e} (ถึง {l}) ยังปิดประเมินสรุปไม่ได้",["e","l"]]];
+function trErr(s){
+  s=String(s||""); if(LANG==="th"||!s) return s;
+  if(s in (I18N[LANG]||{})) return t(s);
+  for(const [re,k,ns] of ERR_RE){ const m=s.match(re); if(m){ const v={}; ns.forEach((n,i)=>v[n]=thDates(m[i+1])); return t(k,v); } }
+  return s;
+}
+const ISS_RE=[[/^(.*?): ไม่มีรูปหน้าจอ$/,"{p}: ไม่มีรูปหน้าจอ",["p"]],[/^(.*?): ไม่ได้กรอกผู้ชม\/CTR\/CTOR$/,"{p}: ไม่ได้กรอกผู้ชม/CTR/CTOR",["p"]],
+  [/^(.*?): แถวไม่มีชื่อ MC \(ไลฟ์เปิดใหม่\) รวมเข้ากะ (.+)$/,"{p}: แถวไม่มีชื่อ MC (ไลฟ์เปิดใหม่) รวมเข้ากะ {s}",["p","s"]],
+  [/^(.*?): กรอก ([\d.]+) ชม\. แต่ช่วงเวลาเป็น ([\d.]+) ชม\.$/,"{p}: กรอก {a} ชม. แต่ช่วงเวลาเป็น {b} ชม.",["p","a","b"]],
+  [/^(.*?): ผู้ชมกรอก ([\d.]+) \(ควรเป็นหลักพัน\) ปรับเป็น (.+)$/,"{p}: ผู้ชมกรอก {a} (ควรเป็นหลักพัน) ปรับเป็น {b}",["p","a","b"]],
+  [/^(.*?): CTR\/CTOR ที่คิดได้ผิดปกติ \((.+)\) ไม่นำมาคิด$/,"{p}: CTR/CTOR ที่คิดได้ผิดปกติ ({x}) ไม่นำมาคิด",["p","x"]],
+  [/^(.*?): แถวชื่อ "(.+)" เป็นกะรวมหลายคน แยกยอดไม่ได้ ไม่นำมาคิด$/,"{p}: แถวชื่อ \"{n}\" เป็นกะรวมหลายคน แยกยอดไม่ได้ ไม่นำมาคิด",["p","n"]]];
+function trIssue(s){
+  if(LANG==="th") return s;
+  for(const [re,k,ns] of ISS_RE){ const m=s.match(re); if(m){ const v={}; ns.forEach((n,i)=>v[n]=m[i+1]); return t(k,v); } }
+  return s;
+}
+const addDays = (s,n) => { const d=dt(s); d.setDate(d.getDate()+n); return iso(d); };
+const addMonths = (s,n) => { const d=dt(s), day=d.getDate(); d.setDate(1); d.setMonth(d.getMonth()+n); const last=new Date(d.getFullYear(),d.getMonth()+1,0,12).getDate(); d.setDate(Math.min(day,last)); return iso(d); };
+const CAMP_DAYS={11:[[1,2],[7,12],[25,30]],12:[[1,2],[8,13],[25,31]]};
+const isCamp = s => { const d=dt(s), day=d.getDate(), mo=d.getMonth()+1; if(CAMP_DAYS[mo]) return CAMP_DAYS[mo].some(([a,b])=>day>=a&&day<=b); return day===mo || (day>=4&&day<=9) || day>=25; };
+const S = DATA.shifts, LAST = S.map(s=>s.d).sort().pop(), START="2026-11-26";
+const K = [["gmv_h","ยอดขาย/ชม."],["gpm","ยอดต่อคนดู 1,000 คน"],["ctr","คนดูกดดูสินค้า"],["ctor","กดดูแล้วซื้อ"],["cvr","คนดูที่ซื้อ"]];
+const KS = {gmv_h:"ยอด/ชม.", gpm:"ยอด/คนดู", ctr:"กดดูสินค้า", ctor:"ดูแล้วซื้อ", cvr:"คนดูซื้อ"};
+const fmt = (v,k) => v==null?"–": (k==="gmv_h"||k==="gpm"||k==="g") ? "฿"+Math.round(v).toLocaleString("en-US") : k==="ctr" ? v.toFixed(1)+"%" : v.toFixed(2)+"%";
+const pct = (a,b) => (a==null||b==null||!b) ? null : (a/b-1)*100;
+function chg(a,b){ const p=pct(a,b); if(p==null) return ""; const c=Math.abs(p)<1?"flat":p>0?"up":"down"; return `<span class="chg ${c}">${c==="up"?"▲":c==="down"?"▼":"●"} ${p>0?"+":""}${p.toFixed(0)}%</span>`; }
+function agg(L){
+  const G=L.reduce((a,s)=>a+s.g,0), H=L.reduce((a,s)=>a+s.h,0);
+  const vv=L.filter(s=>s.v), V=vv.reduce((a,s)=>a+s.v,0), GV=vv.reduce((a,s)=>a+s.g,0);
+  const rr=L.filter(s=>s.clk), RV=rr.reduce((a,s)=>a+s.v,0), C=rr.reduce((a,s)=>a+s.clk,0), O=rr.reduce((a,s)=>a+s.od,0);
+  return { n:L.length, h:H, g:G, gmv_h:H?G/H:null, gpm:V?GV/V*1000:null, ctr:RV?C/RV*100:null, ctor:C?O/C*100:null, cvr:RV?O/RV*100:null };
+}
+const who = mc => s => mc ? s.mc===mc : MCS.includes(s.mc);
+const range = (a,b,mc) => S.filter(s=>s.d>=a && s.d<=b && who(mc)(s));
+function cmp(a,b,mc){ return { A:agg(range(a,b,mc)), P:agg(range(addMonths(a,-1),addMonths(b,-1),mc)), a, b, pa:addMonths(a,-1), pb:addMonths(b,-1) }; }
+const cv = (A,P,k) => `<div class="cv" title="${esc(t("เดือนก่อน {v}",{v:P.n?fmt(P[k],k):"–"}))}"><b>${A.n?fmt(A[k],k):"–"}</b>${A.n&&P.n?chg(A[k],P[k]):""}</div>`;
+const median = a => { a=a.filter(v=>v!=null).sort((x,y)=>x-y); if(!a.length) return null; const h=a.length>>1; return a.length%2?a[h]:(a[h-1]+a[h])/2; };
+
+/* ช่วง (เฉพาะภาพรวมทีม — หน้าคนใช้ช่วง PIP ตายตัวจาก VPS) · ป้ายคิดตอนแสดง (เปลี่ยนภาษาแล้วเปลี่ยนตาม) */
+const WEEKS=[]; for(let b=START; b<=LAST; b=addDays(b,7)){ const e=addDays(b,6); WEEKS.push({b, e:e>LAST?LAST:e, part:e>LAST}); }
+const PERIODS=[{id:"all", b:START, e:LAST, lab:()=>t("ตั้งแต่ {r}",{r:fr(START,LAST)})}].concat(WEEKS.map((w,i)=>({id:"w"+i, b:w.b, e:w.e, lab:()=>t("สัปดาห์ {r}",{r:fr(w.b,w.e)})+(w.part?t(" (ยังไม่ครบ)"):"")})));
+
+let state={who:null, per:"all", round:null, tab:"guide"};
+try{ const p=JSON.parse(localStorage.getItem("mcmeet4")||"null"); if(p&&PERIODS.some(x=>x.id===p.per)) state.per=p.per; }catch(e){}
+try{ const t_=localStorage.getItem("mctab"); if(["guide","daily","pip"].includes(t_)) state.tab=t_; }catch(e){}
+{ const h=(location.hash.match(/mc=(\w+)/)||[])[1]; if(MCS.includes(h)) state.who=h; }
+const per = () => PERIODS.find(p=>p.id===state.per)||PERIODS[0];
+
+/* นัดคุย */
+const ROUNDS=[...new Set(DATA.meetings.map(m=>m.week))];
+const roundWin = i => ({ b: i===0?START:ROUNDS[i-1], e: addDays(ROUNDS[i],-1) });
+// วันนี้ตามเวลาไทย (ไม่ใช้เวลาเครื่องผู้ใช้ตรงๆ) — ใช้แค่เลือกครั้งที่นัดที่จะโชว์ก่อน · การเปิด/ล็อกรอบ PIP ตัดสินที่ VPS
+const TODAY = (()=>{ const d=new Date(Date.now()+7*3600e3); return d.toISOString().slice(0,10); })();
+const nextRound = () => { const i=ROUNDS.findIndex(w=>w>=TODAY); return i<0?ROUNDS.length-1:i; };
+let NOTES={}, DB=null;
+
+function setWho(m){ state.who=m||null; try{ history.replaceState(null,"",state.who?"#mc="+state.who:location.pathname+location.search); }catch(e){} render(); window.scrollTo({top:0,behavior:"smooth"}); }
+
+/* ส่วนคงที่ของหน้า + แถบภาษา */
+function applyStatic(){
+  document.documentElement.lang = LANG==="zh" ? "zh-CN" : LANG;
+  document.title = t("ประเมิน MC STEAPEX");
+  document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
+  document.querySelectorAll("[data-ta]").forEach(el=>el.setAttribute("aria-label",t(el.dataset.ta)));
+  document.getElementById("m-eye").textContent = "STEAPEX · "+t("ประเมิน MC (PIP) ช่วงวัด {r}",{r:fr("2026-11-26","2026-12-26")});
+  document.getElementById("m-src").innerHTML = t("ตัวเลขจากตาราง \"ยอดรายกะ\" ที่บอทเก็บจาก TikTok ห้องหลัก (ยอดขายในผลประเมินใช้ยอดจาก TikTok) · มีข้อมูลถึง {d} · อัปเดตวันละ 2 รอบ (ล่าสุด {u})",
+    {d:`<b id="m-last">${esc(fdw(LAST))}</b>`, u:`<span class="num" id="m-upd">${esc(DATA.updated)}</span>`});
+  const lb=document.getElementById("langbar");
+  lb.innerHTML=LANGS.map(([id,l])=>`<button class="chip sm" data-lang="${id}" lang="${id==="zh"?"zh-CN":id}" aria-pressed="${LANG===id}">${l}</button>`).join("");
+  lb.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+}
+function setLang(l){
+  if(l===LANG) return;
+  LANG=l; try{ localStorage.setItem("mclang",l); }catch(e){}
+  PIP = PIPS[LANG]||null;
+  applyStatic(); render();
+  if(DB && !PIP) loadPip();
+}
+
+function renderBar(){
+  const pe=document.getElementById("people");
+  pe.innerHTML=`<button class="chip" data-p="" aria-pressed="${!state.who}">${t("ภาพรวมทีม")}</button>`+MCS.map(m=>`<button class="chip" data-p="${m}" aria-pressed="${state.who===m}">${esc(nm(m))}</button>`).join("");
+  pe.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>setWho(b.dataset.p));
+  const pr=document.getElementById("periods");
+  pr.innerHTML=PERIODS.map(p=>`<button class="chip sm" data-per="${p.id}" aria-pressed="${state.per===p.id}">${esc(p.lab())}</button>`).join("");
+  pr.querySelectorAll("[data-per]").forEach(b=>b.onclick=()=>{ state.per=b.dataset.per; try{localStorage.setItem("mcmeet4",JSON.stringify({per:state.per}));}catch(e){} renderTeamView(); });
+}
+
+let rankMode="all";
+try{ const r=localStorage.getItem("mcrank"); if(r==="norm"||r==="all") rankMode=r; }catch(e){}
+function renderRank(){
+  const p=per(), box=document.getElementById("rank-mode");
+  box.innerHTML=`<span class="lab">${t("นับ")}</span>`+[["all","ทุกวัน"],["norm","เฉพาะวันปกติ (ไม่นับแคมเปญ)"]].map(([id,l])=>`<button class="chip sm" data-rm="${id}" aria-pressed="${rankMode===id}">${t(l)}</button>`).join("");
+  box.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{ rankMode=b.dataset.rm; try{localStorage.setItem("mcrank",rankMode);}catch(e){} renderRank(); });
+  const rows=MCS.map(m=>{ const L=range(p.b,p.e,m).filter(s=>rankMode==="all"||!s.camp); return {m, A:agg(L), camp:L.filter(s=>s.camp).length}; }).filter(r=>r.A.n);
+  const n=rows.length;
+  K.forEach(([k])=>{ const v=rows.filter(r=>r.A[k]!=null).sort((a,b)=>b.A[k]-a.A[k]); rows.forEach(r=>{ r[k+"_r"]=null; }); v.forEach((r,i)=>{ r[k+"_r"]=i+1; }); });
+  rows.forEach(r=>{ const rs=K.map(([k])=>r[k+"_r"]).filter(x=>x!=null); r.avg=rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:99; });
+  rows.sort((a,b)=>a.avg-b.avg || (b.A.gmv_h||0)-(a.A.gmv_h||0));
+  document.getElementById("rank-note").textContent=t("{r} · ยอดจากชีต · ไม่ได้ปรับตามรอบเวลา (ผลประเมินที่ปรับแล้วอยู่ในหน้าคน) · กดชื่อดูรายคน",{r:fr(p.b,p.e)});
+  const tb=document.getElementById("rank");
+  if(!n){ tb.innerHTML=`<tbody><tr><td class="note">${t("ยังไม่มีกะในช่วงนี้")}</td></tr></tbody>`; return; }
+  const cls=x=> x==null?"":x<=2?"g":x>=n-1?"b":"";
+  const cell=(r,k)=>{ const x=r[k+"_r"]; return `<div class="rc"><span class="num">${fmt(r.A[k],k)}</span>${x?`<span class="rk ${cls(x)}" title="${esc(t("อันดับ {x} จาก {n}",{x,n}))}">${x}</span>`:""}</div>`; };
+  tb.innerHTML=`<thead><tr><th>${t("อันดับ")}</th><th style="text-align:left">MC</th>${K.map(([,l])=>`<th>${t(l)}</th>`).join("")}<th>${t("กะ")}</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="click" data-m="${r.m}" tabindex="0"><td><span class="rk r${i+1}">${i+1}</span></td><td class="name" style="text-align:left">${esc(nm(r.m))}</td>${K.map(([k])=>`<td>${cell(r,k)}</td>`).join("")}<td class="num">${r.A.n}${rankMode==="all"&&r.camp?`<div class="note">${t("แคมเปญ {n}",{n:r.camp})}</div>`:""}</td></tr>`).join("")}
+    <tr class="total"><td></td><td class="name" style="text-align:left">${t("ค่ากลางทีม")}</td>${K.map(([k])=>`<td class="num">${fmt(median(rows.map(r=>r.A[k])),k)}</td>`).join("")}<td></td></tr></tbody>`;
+  tb.querySelectorAll("tr.click").forEach(tr=>{ tr.onclick=()=>setWho(tr.dataset.m); tr.onkeydown=e=>{ if(e.key==="Enter") setWho(tr.dataset.m); }; });
+}
+
+function renderWeeks(){
+  const campN=(b,e)=>{ let n=0; for(let d=b; d<=e; d=addDays(d,1)) if(isCamp(d)) n++; return n; };
+  const rows=WEEKS.map(w=>{ const c=cmp(w.b,w.e,null); return `<tr><td><b>${fr(w.b,w.e)}</b>${w.part?` <span class="pill">${t("ยังไม่ครบ 7 วัน")}</span>`:""}<br><span class="note">${t("เทียบ {r} · แคมเปญ {a}/{b} วัน",{r:fr(c.pa,c.pb),a:campN(w.b,w.e),b:campN(c.pa,c.pb)})}</span></td><td class="num">${c.A.n} <span class="note">/ ${c.P.n}</span></td><td>${cv(c.A,c.P,"g")}</td>${K.map(([k])=>`<td>${cv(c.A,c.P,k)}</td>`).join("")}</tr>`; });
+  document.getElementById("weeks").innerHTML=`<thead><tr><th>${t("สัปดาห์ · ทั้งทีม")}</th><th>${t("กะ")}</th><th>${t("GMV รวม")}</th>${K.map(([,l])=>`<th>${t(l)}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody>`;
+}
+
+function agenda(m,A,P){
+  const it=[], d=K.map(([k,l])=>({l:t(l),p:pct(A[k],P[k])})).filter(x=>x.p!=null);
+  d.filter(x=>x.p<=-5).sort((a,b)=>a.p-b.p).slice(0,2).forEach(x=>it.push(t("{l} ลดลง {p}% ถามสาเหตุและวิธีแก้",{l:x.l,p:Math.abs(x.p).toFixed(0)})));
+  const up=d.filter(x=>x.p>=10).sort((a,b)=>b.p-a.p)[0]; if(up) it.push(t("ชม: {l} ดีขึ้น {p}%",{l:up.l,p:up.p.toFixed(0)}));
+  (DATA.focus[m]||[]).slice(0,1).forEach(f=>it.push(t("ตามการบ้าน: {f}",{f})));   // การบ้านที่พิมพ์ไว้ในแผน ไม่แปล
+  return it;
+}
+function renderMeetings(){
+  if(!ROUNDS.length){ document.getElementById("rounds").innerHTML=""; document.getElementById("mtg").innerHTML=""; document.getElementById("round-note").textContent=t("ยังไม่ได้กำหนดวันนัด"); return; }
+  if(state.round==null) state.round=nextRound();
+  const rb=document.getElementById("rounds");
+  rb.innerHTML=ROUNDS.map((w,i)=>{ const L=DATA.meetings.filter(x=>x.week===w), dn=L.filter(x=>(NOTES[`${w}_${x.mc}`]||{}).done).length;
+    return `<button class="chip sm" data-r="${i}" aria-pressed="${state.round===i}">${esc(t("ครั้งที่ {n} · {d}",{n:i+1,d:fdw(w)}))} <span class="note">${dn}/${L.length}</span></button>`; }).join("");
+  rb.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{ state.round=+b.dataset.r; renderMeetings(); });
+  const list = DATA.meetings.filter(x=>x.week===ROUNDS[state.round]).map(x=>({x,i:state.round}));
+  list.sort((a,b)=> ((a.x.date||"9")+(a.x.start||"")).localeCompare((b.x.date||"9")+(b.x.start||"")));
+  const w0=roundWin(state.round); document.getElementById("round-note").textContent=t("ตัวเลขในตาราง = {r} เทียบวันที่เดียวกันเดือนก่อน (ยอดจากชีต)",{r:w0.b>LAST?t("ยังไม่ถึงช่วงนี้ ({r})",{r:fr(w0.b,w0.e)}):fr(w0.b,w0.e>LAST?LAST:w0.e)});
+  const body=list.map(({x,i})=>{ const w=roundWin(i), c=cmp(w.b,w.e>LAST?LAST:w.e,x.mc), key=`${x.week}_${x.mc}`, n=NOTES[key]||{};
+    const nums=c.A.n?`<div class="mini">${["gmv_h","ctr","ctor"].map(k=>`<span>${t(KS[k])}</span><b class="num">${fmt(c.A[k],k)}</b>${chg(c.A[k],c.P[k])||"<span></span>"}`).join("")}</div><span class="note">${t("{n} กะ · {r}",{n:c.A.n,r:fr(w.b,w.e>LAST?LAST:w.e)})}</span>`:`<span class="note">${w.b>LAST?t("ยังไม่ถึงช่วงนี้"):t("ไม่มีกะในช่วงนี้")}</span>`;
+    const ag=c.A.n?agenda(x.mc,c.A,c.P):(DATA.focus[x.mc]||[]).slice(0,1).map(f=>t("ตามการบ้าน: {f}",{f}));
+    return `<tr class="${n.done?"isdone":""}"><td><button class="chip sm" data-go="${x.mc}">${esc(nm(x.mc))}</button><div class="note">${x.shift?esc(t("กะ {s}",{s:x.shift})):""}</div></td>
+      <td><div class="when">${x.date?esc(fdw(x.date)):"–"}</div><div class="when">${x.start?x.start+"–"+x.end:""}</div>${x.manual?`<span class="pill">${t("ให้ปอยืนยันเวลา")}</span>`:""}${x.moved&&x.date?`<div class="note">${t("เลื่อนวันเพราะหยุดหรือกะดึก")}</div>`:""}</td>
+      <td>${nums}</td><td><ul class="agenda">${ag.map(a=>`<li>${esc(a)}</li>`).join("")}</ul></td>
+      <td><textarea id="n-${key}" data-key="${key}" aria-label="${esc(t("บันทึกของปอ"))}" placeholder="${esc(DB?t("บันทึกสั้นหลังคุย"):t("ใส่รหัสด้านบนเพื่อดู/เขียนบันทึก"))}" ${DB?"":"disabled"}>${esc(n.note||"")}</textarea><div class="save" id="s-${key}"></div></td>
+      <td><label class="done"><input type="checkbox" data-key="${key}" ${n.done?"checked":""} ${DB?"":"disabled"}>${t("คุยแล้ว")}</label></td></tr>`; }).join("");
+  const tb=document.getElementById("mtg");
+  tb.innerHTML=`<thead><tr><th>MC</th><th>${t("เวลานัด")}</th><th>${t("ตัวเลขช่วงนี้")}</th><th style="text-align:left">${t("หัวข้อคุย")}</th><th style="text-align:left">${t("บันทึกของปอ")}</th><th>${t("สถานะ")}</th></tr></thead><tbody>${body}</tbody>`;
+  tb.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>setWho(b.dataset.go));
+  tb.querySelectorAll("textarea").forEach(x=>x.addEventListener("change",()=>saveNote(x.dataset.key,{note:x.value})));
+  tb.querySelectorAll("input[type=checkbox]").forEach(x=>x.addEventListener("change",()=>saveNote(x.dataset.key,{done:x.checked})));
+}
+
+/* บันทึก/ผลประเมิน — หน้านี้อยู่บน GitHub Pages (สาธารณะ) ใส่ token Feishu ไม่ได้
+   → ยิงไปตัวกลางบน VPS (refresh_service.py → mc_meeting_notes.py) ที่อ่าน/เขียน Feishu Base ให้
+   ทั้งอ่านและเขียนต้องใส่รหัส (ไม่ฝังในหน้า) จำไว้ในเครื่องนี้ · เชื่อมไม่ได้ = ตัวเลขยังแสดงปกติ แค่บันทึกไม่ได้ */
+const NOTES_API="https://66-42-59-215.sslip.io/refresh/mc-notes";
+let NKEY=""; try{ NKEY=localStorage.getItem("mcnotes_key")||""; }catch(e){}
+let NMSG="";
+async function notesCall(b){
+  const r=await fetch(NOTES_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({key:NKEY,brand:"steapex"},b))});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){ const e=new Error(j.error||("HTTP "+r.status)); e.status=r.status; throw e; }
+  return j;
+}
+function forgetKey(msg){ try{localStorage.removeItem("mcnotes_key");}catch(_){} NKEY=""; DB=null; NOTES={}; pipReset(); NMSG=msg||""; render(); }
+function renderKeyBox(){
+  const box=document.getElementById("nkey-box");
+  if(DB){ box.className="keybox on"; box.innerHTML=`<span class="note">${t("ใส่รหัสแล้ว · ผลประเมินและบันทึกเก็บใน Feishu เห็นตรงกันทุกเครื่อง")}</span> <button class="chip sm" id="nkey-out">${t("ออก (ลืมรหัสในเครื่องนี้)")}</button>`;
+    document.getElementById("nkey-out").onclick=()=>forgetKey(""); return; }
+  box.className="keybox";
+  box.innerHTML=`<b>${t("ผลประเมินรายคนและหนังสือ PIP ต้องใส่รหัส")}</b><input type="password" id="nkey-in" placeholder="${esc(t("รหัส"))}" aria-label="${esc(t("รหัสสำหรับดูผลประเมินและเขียนบันทึก"))}">
+    <button class="chip sm" id="nkey-go">${t("เปิด")}</button> <span class="note">${esc(trErr(NMSG))}</span>`;
+  const go=()=>{ NKEY=document.getElementById("nkey-in").value.trim(); if(NKEY) loadNotes(true); };
+  document.getElementById("nkey-go").onclick=go;
+  document.getElementById("nkey-in").onkeydown=e=>{ if(e.key==="Enter") go(); };
+}
+async function loadNotes(first){
+  if(!NKEY){ renderKeyBox(); return; }
+  try{
+    const j=await notesCall({action:"list"});
+    if(first){ try{localStorage.setItem("mcnotes_key",NKEY);}catch(e){} }
+    const wasOff=!DB; DB=true; NMSG=""; NOTES=j.notes||{};
+    const a=document.activeElement, act=a&&a.tagName==="TEXTAREA"&&a.id?a.id:null, keep=act?a.value:null;
+    if(wasOff) renderKeyBox();
+    if(!state.who) renderMeetings();
+    if(PIP) pipFill(); else loadPip();
+    if(act){ const el=document.getElementById(act); if(el){ el.value=keep; el.focus(); } }
+  }catch(e){
+    if(e.status===401){ forgetKey("รหัสไม่ถูกต้อง"); return; }
+    NMSG = e.status===429 ? e.message : "เชื่อมที่เก็บบันทึกไม่ได้ตอนนี้ ตัวเลขยังดูได้ปกติ";
+    if(!DB){ renderKeyBox(); renderPerson(); }
+  }
+}
+const saveErr = e => e.status===401 ? t("รหัสไม่ถูกต้อง ใส่รหัสใหม่ด้านบน") : (e.status===429||e.status===400||e.status===409) ? trErr(e.message) : t("บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง");
+async function saveNote(key,patch){ const el=document.getElementById("s-"+key); if(!DB) return;
+  try{ el.textContent=t("กำลังบันทึก…"); const j=await notesCall(Object.assign({action:"set",id:key},patch)); NOTES[key]=j.doc;
+    if("done" in patch){ renderMeetings(); const s=document.getElementById("s-"+key); if(s) s.textContent=t("บันทึกแล้ว"); } else el.textContent=t("บันทึกแล้ว"); }
+  catch(e){ el.textContent = saveErr(e);
+    if(e.status===401) forgetKey("รหัสไม่ถูกต้อง"); } }
+
+/* หน้าคน + ผลประเมิน — ไม่มีผลประเมิน/หนังสือ PIP ฝังในไฟล์นี้ ขอจาก VPS ({action:"pip", lang} รหัสเดียวกับบันทึก)
+   VPS (mc_pip.py) คิดผลวัดแบบเทียบรอบเวลาเดียวกัน + ใช้ยอด TikTok แล้วส่ง HTML ต่อคนกลับมา (top/guide/daily/pip) ตามภาษาที่ขอ
+   เก็บแยกต่อภาษา (PIPS) — สลับกลับภาษาเดิมไม่ต้องโหลดใหม่ · ปิด/เปิดรอบแล้วล้างทุกภาษา
+   รอบติดตามผลเปิด/ล็อกตามวันที่ไทยของ VPS · ปิดรอบ = action "close" เก็บตัวเลขถาวรใน Feishu */
+let PIP=null, PIPS={}, PIPMSG="", PIPBUSY=false;
+function pipReset(){ PIPS={}; PIP=null; }
+async function loadPip(){
+  if(!DB || PIP || PIPBUSY) return;
+  const lg=LANG;
+  PIPBUSY=true; PIPMSG="กำลังโหลดผลประเมิน…"; renderPerson(); renderPteam();
+  try{ const j=await notesCall({action:"pip", lang:lg}); PIPS[lg]=j; if(lg===LANG) PIP=j; PIPMSG=""; document.getElementById("pipcss").innerHTML=j.css||""; }
+  catch(e){ if(lg===LANG) PIP=null; PIPMSG = e.status===401 ? "รหัสไม่ถูกต้อง" : (e.message||"โหลดผลประเมินไม่ได้ตอนนี้"); }
+  PIPBUSY=false;
+  if(lg!==LANG && DB){ PIP=PIPS[LANG]||null; if(!PIP){ loadPip(); return; } }   // สลับภาษาระหว่างโหลด → โหลดภาษาที่เลือกอยู่ต่อ
+  renderPerson(); renderPteam();
+}
+const TABS=[["guide","ไกด์วันนี้"],["daily","ตารางรายวัน"],["pip","หนังสือ PIP / บันทึกรอบ"]];
+function publicDaily(m){
+  const sl=S.filter(s=>s.d>=START && s.mc===m).sort((a,b)=>(b.d+b.t).localeCompare(a.d+a.t));
+  return `<p class="note">${t("ตัวเลขจากชีตกรอกยอด (ยังไม่ได้ใส่รหัส จึงยังไม่เทียบเกณฑ์)")}</p><div class="tbl-wrap"><table><thead><tr><th>${t("วันที่")}</th><th style="text-align:left">${t("เวลา")}</th><th>GMV</th>${K.map(([,l])=>`<th>${t(l)}</th>`).join("")}</tr></thead><tbody>${sl.map(s=>{ const c=agg([s]); return `<tr><td>${esc(fdw(s.d))}${s.camp?` <span class="pill">${t("แคมเปญ")}</span>`:""}</td><td style="text-align:left" class="num">${esc(s.t)}</td><td class="num">${fmt(s.g,"g")}</td>${K.map(([k])=>`<td class="num">${fmt(c[k],k)}</td>`).join("")}</tr>`; }).join("")||`<tr><td class="note">${t("ยังไม่มีกะ")}</td></tr>`}</tbody></table></div>`;
+}
+function renderPerson(){
+  const sec=document.getElementById("person"), pp=document.getElementById("pp"), msg=document.getElementById("pp-msg"), m=state.who;
+  if(!m){ sec.hidden=true; pp.innerHTML=""; return; } sec.hidden=false;
+  const P = PIP && PIP.people && PIP.people[m];
+  if(!P){
+    msg.innerHTML = `<div class="sec-h"><h2>${esc(nm(m))}</h2></div><p class="summary">${esc(trErr(PIPMSG) || (DB?t("กำลังโหลดผลประเมิน…"):t("ใส่รหัสในกล่องด้านบน เพื่อดูผลวัด 4 ข้อ ไกด์ และหนังสือ PIP")))}</p>`;
+    pp.innerHTML = `<h3>${esc(t("กะของ {m} ตั้งแต่ {d}",{m:nm(m),d:fd(START)}))}</h3>${publicDaily(m)}`;
+    return;
+  }
+  msg.innerHTML = PIP.note?`<p class="note">${esc(PIP.note)}</p>`:"";
+  const keep=window.scrollY;
+  pp.innerHTML = `<div class="pp">${P.top}</div><div class="tabs" role="tablist">${TABS.map(([id,l])=>`<button class="tab" role="tab" data-tab="${id}" aria-selected="${state.tab===id}">${t(l)}</button>`).join("")}</div>`
+    + TABS.map(([id])=>`<div class="pp pp-tab" data-tab="${id}" ${state.tab===id?"":"hidden"}>${P[id]}</div>`).join("");
+  pp.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{ state.tab=b.dataset.tab; try{localStorage.setItem("mctab",state.tab);}catch(e){}
+    pp.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x.dataset.tab===state.tab));
+    pp.querySelectorAll(".pp-tab").forEach(x=>x.hidden=x.dataset.tab!==state.tab); });
+  pp.querySelectorAll(".pip-in").forEach(el=>{ if(el.disabled) return;
+    el.addEventListener("input",pipMirror); el.addEventListener("change",()=>pipSave(el.dataset.key, el.value)); });
+  pp.querySelectorAll("[data-print]").forEach(b=>b.onclick=()=>pipPrint(b.dataset.print));
+  pp.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>roundAct("close",b.dataset.mc,b.dataset.close,b));
+  pp.querySelectorAll("[data-reopen]").forEach(b=>b.onclick=()=>roundAct("reopen",b.dataset.mc,b.dataset.reopen,b));
+  pipFill();
+  window.scrollTo(0,keep);
+}
+function renderPteam(){
+  const box=document.getElementById("pteam");
+  box.innerHTML = PIP&&PIP.team ? PIP.team : (DB ? `<p class="note">${esc(trErr(PIPMSG))}</p>` : "");
+  box.querySelectorAll("tr.click").forEach(tr=>{ tr.onclick=()=>setWho(tr.dataset.m); tr.onkeydown=e=>{ if(e.key==="Enter") setWho(tr.dataset.m); }; });
+}
+async function roundAct(act,mc,r,btn){
+  const lab = r==="fin"?t("ประเมินสรุป"):t("รอบที่ {n}",{n:r.slice(1)});
+  const q = act==="close" ? t("ปิด{lab}ของ {m}? ตัวเลขชุดนี้จะถูกเก็บถาวร และช่องกรอกจะล็อก",{lab,m:nm(mc)}) : t("เปิดแก้{lab}ของ {m}? ระบบจะจดเวลาที่เปิดแก้ไว้ ตัวเลขยังเป็นชุดที่เก็บไว้",{lab,m:nm(mc)});
+  if(!confirm(q)) return;
+  btn.disabled=true; btn.textContent=t("กำลังบันทึก…");
+  try{ await notesCall({action:act,mc,r}); pipReset(); await loadNotes(false); }
+  catch(e){ btn.disabled=false; btn.textContent = trErr(e.message)||t("ไม่สำเร็จ ลองใหม่"); if(e.status===401) forgetKey("รหัสไม่ถูกต้อง"); }
+}
+function pipFill(){
+  document.querySelectorAll("#pp .pip-in").forEach(el=>{ if(el!==document.activeElement) el.value=(NOTES[el.dataset.key]||{}).note||""; });
+  pipMirror();
+}
+function pipMirror(){
+  const val=k=>{ const el=document.querySelector(`#pp .pip-in[data-key="${k}"]`); return el?el.value.trim():""; };
+  document.querySelectorAll("#pp .pip-pr").forEach(s=>{ const el=document.querySelector(`#pp .pip-in[data-key="${s.dataset.for}"]`); s.textContent=el&&el.tagName==="SELECT"?"":val(s.dataset.for); });
+  document.querySelectorAll("#pp .pip-ck").forEach(s=>{ const v=val(s.dataset.for); s.textContent=(v!==""?v===s.dataset.i:s.dataset.auto===s.dataset.i)?"☑":"☐"; });
+  MCS.forEach(m=>{ const has=!!val(`pip_${m}_obj`);
+    document.querySelectorAll(`#pp .pip-obj1[data-mc="${m}"]`).forEach(x=>x.textContent=has?"☑":"☐"); });
+}
+async function pipSave(key,value){
+  const sv=document.querySelector(`#pp [data-sv="${key}"]`); if(!DB) return;
+  try{ if(sv) sv.textContent=t("กำลังบันทึก…"); const j=await notesCall({action:"set",id:key,note:value}); NOTES[key]=j.doc; if(sv) sv.textContent=t("บันทึกแล้ว"); }
+  catch(e){ if(sv) sv.textContent = saveErr(e); }
+}
+function pipPrint(m){
+  state.tab="pip"; renderPerson(); pipMirror();
+  const tt=document.title; document.title=`PIP ${nm(m)} ${PIP&&PIP.last?PIP.last:""}`.trim();
+  document.body.classList.add("pip-printing");
+  const done=()=>{ document.body.classList.remove("pip-printing"); document.title=tt; window.removeEventListener("afterprint",done); };
+  window.addEventListener("afterprint",done); window.print(); setTimeout(done,1500);
+}
+
+function renderDetails(){
+  const sl=S.filter(s=>s.d>=START && who(null)(s)).sort((a,b)=>(b.d+b.t).localeCompare(a.d+a.t));
+  document.getElementById("shifts-sum").textContent=t("รายกะตั้งแต่ {d} ({n} กะ)",{d:fd(START),n:sl.length});
+  document.getElementById("shifts").innerHTML=`<thead><tr><th>${t("วันที่")}</th><th style="text-align:left">${t("เวลา")}</th><th style="text-align:left">MC</th><th>GMV</th>${K.map(([,l])=>`<th>${t(l)}</th>`).join("")}</tr></thead><tbody>${sl.map(s=>{ const c=agg([s]); return `<tr><td>${esc(fdw(s.d))}${s.camp?` <span class="pill">${t("แคมเปญ")}</span>`:""}</td><td style="text-align:left" class="num">${esc(s.t)}</td><td style="text-align:left">${esc(nm(s.mc))}</td><td class="num">${fmt(s.g,"g")}</td>${K.map(([k])=>`<td class="num">${fmt(c[k],k)}</td>`).join("")}</tr>`; }).join("")}</tbody>`;
+  const iss=DATA.issues.filter(i=>i.d>="2026-11-25");
+  document.getElementById("issues-sum").textContent=t("จุดที่ต้องแก้ในชีตกรอกยอด ({n})",{n:iss.length});
+  document.getElementById("issues").innerHTML=(iss.length?iss.map(i=>trIssue(i.t)):[t("ไม่พบจุดที่ต้องแก้ตั้งแต่ {d}",{d:fd("2026-11-25")})]).map(x=>`<li>${esc(x)}</li>`).join("");
+}
+
+/* วันแคมเปญ/วันปกติ แยกรอบเวลา (ทั้งทีม) */
+const SLOTS=[["เช้า","06:00–11:00"],["กลางวัน","11:00–16:00"],["เย็น","16:00–21:00"],["ดึก","21:00–02:00"]];
+const slotOf = s => { const h=+s.t.slice(0,2); return h>=6&&h<11?0 : h>=11&&h<16?1 : h>=16&&h<21?2 : 3; };
+const hrs = v => (Math.round(v*10)/10).toLocaleString("en-US")+t(" ชม.");
+function renderSlots(){
+  const p=per(), L=range(p.b,p.e,null);
+  document.getElementById("slot-range").textContent=fr(p.b,p.e);
+  const day=[true,false].map(c=>agg(L.filter(s=>s.camp===c)));
+  const [C,N]=day;
+  document.getElementById("slot-sum").innerHTML = !L.length ? t("ยังไม่มีกะในช่วงนี้") :
+    t("<b>วันแคมเปญ {h}</b> ({n} กะ) ยอด/ชม. {v} · <b>วันปกติ {h2}</b> ({n2} กะ) ยอด/ชม. {v2}",{h:hrs(C.h),n:C.n,v:C.n?fmt(C.gmv_h,"gmv_h"):"–",h2:hrs(N.h),n2:N.n,v2:N.n?fmt(N.gmv_h,"gmv_h"):"–"})+
+    (C.n&&N.n?t(C.gmv_h>=N.gmv_h?" · วันแคมเปญขายได้ต่อชั่วโมงมากกว่าวันปกติ {p}%":" · วันแคมเปญขายได้ต่อชั่วโมงน้อยกว่าวันปกติ {p}%",{p:Math.abs(pct(C.gmv_h,N.gmv_h)).toFixed(0)}):"");
+  const cell=(c,i)=>{ const A=agg(L.filter(s=>s.camp===c && slotOf(s)===i)), ref=day[c?0:1];
+    return {A, r: ref.n ? ref.gmv_h : null, d: A.n&&ref.n ? pct(A.gmv_h,ref.gmv_h) : null}; };
+  const grid=SLOTS.map((_,i)=>[cell(true,i),cell(false,i)]);
+  const mark=j=>{ const xs=grid.map((g,i)=>({i,v:g[j].A.gmv_h})).filter(x=>x.v!=null); if(xs.length<2) return {}; xs.sort((a,b)=>b.v-a.v); return {best:xs[0].i, worst:xs[xs.length-1].i}; };
+  const mk=[mark(0),mark(1)];
+  const td=(g,j,i)=>{ const {A,d,r}=g; if(!A.n) return `<td class="num note">–</td><td></td>`;
+    const tag = mk[j].best===i ? ` <span class="tg" style="background:var(--good-soft)">${t("ดีสุด")}</span>` : mk[j].worst===i ? ` <span class="tg" style="background:var(--warn-soft)">${t("อ่อนสุด")}</span>` : "";
+    return `<td class="num">${hrs(A.h)}<div class="note">${t("{n} กะ",{n:A.n})}</div></td><td><div class="cv"><b>${fmt(A.gmv_h,"gmv_h")}</b>${d!=null?chg(A.gmv_h,r):""}</div>${tag}</td>`; };
+  document.getElementById("slots").innerHTML=`<thead><tr><th rowspan="2" style="text-align:left">${t("รอบเวลา")}</th><th colspan="2">${t("วันแคมเปญ")}</th><th colspan="2">${t("วันปกติ")}</th></tr><tr><th>${t("ชั่วโมง")}</th><th>${t("ยอด/ชม.")}</th><th>${t("ชั่วโมง")}</th><th>${t("ยอด/ชม.")}</th></tr></thead><tbody>${
+    SLOTS.map(([n,tm],i)=>`<tr><td style="text-align:left"><b>${t(n)}</b><div class="note">${tm}</div></td>${td(grid[i][0],0,i)}${td(grid[i][1],1,i)}</tr>`).join("")
+  }<tr class="total"><td style="text-align:left">${t("รวม")}</td><td class="num">${hrs(C.h)}</td><td class="num">${C.n?fmt(C.gmv_h,"gmv_h"):"–"}</td><td class="num">${hrs(N.h)}</td><td class="num">${N.n?fmt(N.gmv_h,"gmv_h"):"–"}</td></tr></tbody>`;
+  document.getElementById("slot-note").textContent = t("% ข้าง ยอด/ชม. = เทียบกับค่าเฉลี่ยทุกรอบของวันประเภทนั้น · รอบเช้าคนดูน้อยกว่ารอบอื่นเสมอ ผลประเมินรายคนจึงเทียบกับรอบเวลาเดียวกัน");
+}
+function renderTeamView(){ renderBar(); renderRank(); renderSlots(); renderWeeks(); renderMeetings(); renderDetails(); renderPteam(); }
+function render(){
+  renderBar(); renderKeyBox();
+  document.getElementById("teamview").hidden = !!state.who;
+  if(state.who) renderPerson(); else { document.getElementById("person").hidden=true; renderTeamView(); }
+}
+applyStatic();
+render();
+
+// โหลดบันทึก+ผลประเมินตอนเปิด + บันทึกทุก 60 วิ ตอนเปิดหน้าอยู่ ให้เห็นที่อีกเครื่องเขียน
+loadNotes(false);
+setInterval(()=>{ if(NKEY && document.visibilityState==="visible") loadNotes(false); }, 60000);
+</script>
