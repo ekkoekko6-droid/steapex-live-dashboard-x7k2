@@ -194,7 +194,8 @@ const T={
   days:["MON","TUE","WED","THU","FRI","SAT","SUN"],mon:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]}
 };
 const LAYERS=[["main","Main campaign","แคมเปญหลัก"],["promo","Promotions","โปรโมชัน"],["live","Live schedule","ตารางไลฟ์"],["kol","KOL & Affiliate","KOL & Affiliate"],["content","Content","คอนเทนต์"],["ops","Operation","Operation"]];
-const BRANDS=[["MOSSDOOM","#1f7a5c"],["Bostanten Women Bag","#2d5bd7"],["Bostanten Men Bag","#0f3d8a"],["Age Free","#c2417e"],["Corolla","#e08a1e"],["Steapex","#7a52d6"],["Westbronco","#a0622a"]];
+const BRANDS=[["MOSSDOOM","#1f7a5c"],["Bostanten Women Bag","#2d5bd7"],["Bostanten Men Bag","#0f3d8a"],["Age Free","#c2417e"],["Corolla","#e08a1e"],["Steapex","#7a52d6"],["Westbronco","#a0622a"],["งาน AI","#0891b2"]];
+const sq=s=>String(s).toLowerCase().replace(/\s+/g,"");   // เทียบชื่อแบรนด์แบบไม่สนเว้นวรรค/ตัวใหญ่เล็ก
 const CAL="Google Calendar";
 const bc=b=>(BRANDS.find(x=>x[0]===b)||[0,"#5b6472"])[1];
 const $=i=>document.getElementById(i);
@@ -244,7 +245,7 @@ function render(){
  const rows=LAYERS;
  const linked=new Set(events.map(e=>(e.b?"["+e.b+"] ":"")+e.t+"|"+e.s));   // งานที่กดเพิ่มลงปฏิทินแล้ว ไม่ต้องขึ้นซ้ำ
  gWatch();
- const gvis=gev.filter(g=>!(g.lc&&events.some(e=>e.id===g.lc))&&!linked.has(g.t+"|"+g.s)&&(!S.brand||g.t.toLowerCase().includes(S.brand.toLowerCase()))&&(!S.q||g.t.toLowerCase().includes(S.q.toLowerCase())));
+ const gvis=gev.filter(g=>!(g.lc&&events.some(e=>e.id===g.lc))&&!linked.has(g.t+"|"+g.s)&&(!S.brand||g.b===S.brand||sq(g.t).includes(sq(S.brand)))&&(!S.q||g.t.toLowerCase().includes(S.q.toLowerCase())));
  const vis=events.filter(match);
  const today=ymd(new Date()),mon=T[S.lang].mon,dn=T[S.lang].days;
  let ws=add(first,-((first.getDay()+6)%7)),w=1,h="";
@@ -420,7 +421,7 @@ function oconv(x){
  const s=String(x.s||"").slice(0,10);let e=String(x.e||"").slice(0,10);if(!s||!e)return null;
  if(x.ad||String(x.e).slice(11,16)==="00:00")e=ymd(add(pd(e),-1));
  if(e<s)e=s;
- const T0=String(x.t||""),b=(BRANDS.find(k=>T0.toLowerCase().includes(k[0].toLowerCase()))||[OB[(x.b||[])[0]]||""])[0];
+ const T0=String(x.t||""),b=(BRANDS.find(k=>sq(T0).includes(sq(k[0])))||[OB[(x.b||[])[0]]||""])[0];
  return{id:x.id,t:T0,s,e,tm:x.ad?"":String(x.s).slice(11,16),url:String(x.u||"").startsWith("https://")?x.u:"",b};
 }
 function oClear(){OKEY="";ols.set("");gev=[];gat=0;gerr="";oUi();render()}
@@ -475,7 +476,7 @@ function gconv(x){
  const tm=st.dateTime?st.dateTime.slice(11,16):"";
  const url=typeof x.htmlLink==="string"&&x.htmlLink.startsWith("https://")?x.htmlLink:"";
  const t=String(x.summary||"(ไม่มีชื่อ)");
- const b=(BRANDS.find(k=>t.toLowerCase().includes(k[0].toLowerCase()))||[""])[0];
+ const b=(BRANDS.find(k=>sq(t).includes(sq(k[0])))||[""])[0];
  return{id:String(x.id||""),t,s:sd,e:ed,tm,url,b};
 }
 function gRange(){
