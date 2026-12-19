@@ -58,6 +58,24 @@ button.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .dot.s-ok{background:var(--okp)} .dot.s-warn{background:var(--warnp);color:#241a00} .dot.s-bad{background:var(--badp)}
 .dot.s-unknown,.dot.s-skip{background:var(--offp);color:var(--ink)}
 
+/* แท็บ + หน้าแรก */
+.tabs{display:flex;gap:4px;margin:18px 0 22px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:none;border-radius:0;padding:12px 14px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.sec1{margin:0 0 34px} .sec1>h2{font-size:22px;margin-bottom:4px} .sec1>.note{margin:0 0 12px}
+.jobs{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.jobs button{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:3px 12px;align-items:center;text-align:left;padding:14px 16px;font-weight:400;line-height:1.45}
+.jobs .nm{font-weight:600;font-size:17px}
+.jobs .w{grid-column:2;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.jobs .go{grid-row:1/span 3;grid-column:3;color:var(--muted);font-size:14px;white-space:nowrap}
+.jobs button:hover{border-color:var(--ink)}
+.calm{background:var(--okb);color:var(--ok);border-radius:12px;padding:14px 16px;margin:12px 0 0;font-weight:500}
+.acts2{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:8px;margin-top:12px}
+.act{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 16px;display:grid;gap:10px;align-content:space-between}
+.act .r{font-size:14px;color:var(--muted);overflow-wrap:anywhere} .act .r.ok{color:var(--ok)} .act .r.fail{color:var(--bad)} .act .r.run{color:var(--warn)}
+button:disabled{opacity:.55;cursor:default}
+#cf{width:min(420px,calc(100vw - 32px));height:auto;margin:auto;border-radius:14px;padding:20px} #cf p{margin:8px 0 18px} #cf .links{justify-content:flex-end}
+
 /* สายท่อ */
 .lh{display:flex;align-items:center;gap:10px;margin:0 0 12px}
 .line{margin:0 0 30px}
@@ -124,12 +142,23 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px;background:var(
 
   <main id="app" hidden>
     <div class="stale" id="stale" role="status" hidden></div>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="t-do" aria-controls="p-do">ต้องทำ</button>
+      <button type="button" role="tab" id="t-all" aria-controls="p-all">ท่อทั้งหมด</button>
+    </div>
+    <div id="p-do" role="tabpanel" aria-labelledby="t-do">
+      <section class="sec1" id="mine"></section>
+      <section class="sec1" id="others"></section>
+      <section class="sec1" id="fixes"></section>
+    </div>
+    <div id="p-all" role="tabpanel" aria-labelledby="t-all" hidden>
     <section class="sum" id="sum" aria-label="สรุป">
       <div><div class="big" id="big"></div><div class="counts" id="counts"></div></div>
       <div id="todobox"><h2 id="todoh"></h2><ul class="todo" id="todo"></ul></div>
     </section>
     <section class="filt" id="filt" aria-label="กรองตามที่ต้องไปแก้"></section>
     <div id="lines"></div>
+    </div>
   </main>
 </div>
 
@@ -137,6 +166,9 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px;background:var(
   <div class="dt"><h2 id="dname" tabindex="-1"></h2><button type="button" id="dx">ปิด</button></div>
   <div id="dbody"></div>
 </div></dialog>
+
+<dialog id="cf" aria-labelledby="cft"><h2 id="cft"></h2><p id="cfx"></p>
+  <div class="links"><button type="button" id="cfn">ยกเลิก</button><button type="button" class="primary" id="cfy">ยืนยัน</button></div></dialog>
 
 <script>
 "use strict";
@@ -158,6 +190,7 @@ function when(iso){
   return day+" "+t+" น.";
 }
 function ago(ms){const s=Math.max(0,Math.round(ms/1000));return s<60?s+" วินาที":s<3600?Math.floor(s/60)+" นาที":s<86400?Math.floor(s/3600)+" ชั่วโมง":Math.floor(s/86400)+" วัน"}
+let TAB="do", say={};                       /* say = ข้อความปฏิเสธล่าสุดของแต่ละปุ่ม */
 const label=n=>n.s==="bad"||n.s==="warn"?WORD[n.s]+(n.tag?" · "+n.tag:""):n.tag||WORD[n.s];
 
 const place=n=>n.at.map(a=>DATA.places.find(p=>p.id===a).name).join(" + ");
@@ -176,11 +209,11 @@ async function load(){
     finally{ clearTimeout(to); }
     if(r.status===401){ lock(); $("kerr").textContent="รหัสไม่ถูกต้อง"; return false; }
     if(!r.ok||!j.ok) return fail(j.error||"โหลดไม่ได้ ("+r.status+")");
-    failed=""; DATA=j; render(); openHash(); return true;
+    failed=""; DATA=j; render(); openHash(); watch(); return true;
   }finally{ busy=false; $("breload").textContent="ตรวจใหม่"; }
 }
 function fail(m){ failed=m; if(DATA) tick(); else $("kerr").textContent=m; return false; }
-function lock(){ store.del(LS); KEY=""; DATA=null; failed=""; if($("dlg").open)$("dlg").close(); $("lines").replaceChildren(); $("todo").replaceChildren(); $("app").hidden=$("acts").hidden=true; $("kf").hidden=false; $("kin").value=""; }
+function lock(){ store.del(LS); KEY=""; DATA=null; failed=""; if($("dlg").open)$("dlg").close(); for(const i of ["lines","todo","mine","others","fixes","dbody"])$(i).replaceChildren(); $("app").hidden=$("acts").hidden=true; $("kf").hidden=false; $("kin").value=""; }
 
 function tick(){
   if(!DATA)return;
@@ -209,7 +242,7 @@ function render(){
   const keep=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.id:null;
   $("lines").replaceChildren(...DATA.lines.map(L=>[L,N.filter(n=>n.line===L.id)]).filter(x=>x[1].some(hit)).map(x=>line(...x)));
   if(keep&&!$("dlg").open){const f=document.querySelector('[data-id="'+CSS.escape(keep)+'"]');if(f)f.focus({preventScroll:true})}
-  draw(); tick();
+  home(); draw(); tick();
   if(OPEN&&$("dlg").open) fill(OPEN);
 }
 
@@ -264,6 +297,51 @@ function draw(){
   });
 }
 
+function tab(t){ TAB=t; for(const k of ["do","all"]){$("t-"+k).setAttribute("aria-selected",k===t);$("t-"+k).tabIndex=k===t?0:-1;$("p-"+k).hidden=k!==t} if(t==="all")draw(); }
+const byUrg=(x,y)=>x.urg-y.urg||(x.s==="bad"?0:1)-(y.s==="bad"?0:1)||x.pri-y.pri;
+
+function job(n){
+  const li=el("li"), b=el("button"); b.type="button"; b.dataset.tid=n.id;
+  b.append(dot(n.s),el("span","nm",n.name),el("span","go","ดูวิธีแก้"),el("span","w",n.now));
+  const w=el("span","w","แก้ที่: "+place(n)+(n.who==="me"?"":" · "+(n.who==="boss"?"หัวหน้า (โอ๋)":n.by.split(" · ")[0]))); b.append(w);
+  b.onclick=()=>show(n.id); li.append(b); return li;
+}
+function group(box,title,sub,list,calm){
+  const c=[el("h2",null,title)]; if(sub&&list.length)c.push(el("p","note",sub));
+  if(list.length){const u=el("ul","jobs");u.append(...list.map(job));c.push(u)} else c.push(el("p","calm",calm));
+  $(box).replaceChildren(...c);
+}
+function home(){
+  const L=DATA.nodes.filter(n=>(n.s==="bad"||n.s==="warn")&&!n.dup).sort(byUrg), me=L.filter(n=>n.who==="me"), ot=L.filter(n=>n.who!=="me");
+  const at=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.tid:null;
+  group("mine","คุณปอต้องทำเอง "+(me.length?me.length+" เรื่อง":""),"เรียงจากด่วนสุด กดเพื่อดูวิธีทำทีละขั้น",me,"ตอนนี้ไม่มีเรื่องที่ต้องทำเอง");
+  group("others","คนอื่นทำ "+(ot.length?ot.length+" เรื่อง":""),"กดแล้วก๊อปข้อความส่งให้หัวหน้าได้เลย",ot,"ไม่มีเรื่องที่ต้องสั่งใคร");
+  if(at&&!$("dlg").open){const f=document.querySelector('[data-tid="'+CSS.escape(at)+'"]');if(f)f.focus({preventScroll:true})}
+  const g=el("div","acts2"); g.append(...DATA.acts.map(act));
+  $("fixes").replaceChildren(el("h2",null,"ปุ่มกดแก้"),el("p","note","งานเงิน ลงกะ โพสคลิป สร้างไลฟ์ และ AFS ไม่มีปุ่ม ต้องสั่งหัวหน้า"),g);
+}
+/* ปุ่มสั่งงาน: ส่งแค่ชื่อรายการ ทุกอย่างตายตัวอยู่ฝั่งเซิร์ฟเวอร์ */
+function act(a){
+  const d=el("div","act"), b=el("button",null,a.state==="run"?"กำลังทำ…":a.name); b.type="button"; b.dataset.act=a.id;
+  b.style.justifyContent="center"; b.disabled=a.state==="run"; b.onclick=()=>ask(a);
+  const done=a.state==="ok"||a.state==="fail", t=a.state==="run"?a.msg+" · เริ่ม "+when(a.at):done?(a.state==="ok"?"สำเร็จ ":"ไม่สำเร็จ ")+when(a.end)+" · "+a.msg:a.ask;
+  d.append(el("div","r "+(say[a.id]?"fail":a.state),say[a.id]||t),b); return d;
+}
+let ASK=null;
+function ask(a){ ASK=a.id; $("cft").textContent=a.name+"?"; $("cfx").textContent=a.ask; $("cf").showModal(); $("cfn").focus(); }
+async function run(id){
+  say={}; let r,j={};
+  try{ r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:KEY,do:id,confirm:true}),cache:"no-store"}); j=await r.json().catch(()=>({})); }
+  catch(e){ say[id]="ต่อระบบกลางไม่ได้ ไม่รู้ว่าคำสั่งไปถึงไหม รอดูสถานะก่อนกดซ้ำ"; }
+  if(r&&r.status===401){ lock(); $("kerr").textContent="รหัสไม่ถูกต้อง"; return; }
+  if(r&&!r.ok) say[id]=j.error||"สั่งไม่ได้ ("+r.status+")";
+  if(j.acts&&DATA){ DATA.acts=j.acts; render(); }
+  watch();
+}
+/* มีงานวิ่งอยู่ → ถามถี่ขึ้นจนรู้ผลจริง */
+let wt=0;
+function watch(){ clearTimeout(wt); if(DATA&&DATA.acts.some(a=>a.state==="run"))wt=setTimeout(async()=>{ if(!document.hidden)await load(); watch(); },7000); }
+
 /* ลิงก์จากข้อความเตือน: pipe-….html#n=trans → เปิดจุดนั้นเลย (ครั้งเดียวต่อลิงก์) */
 let HASH="";
 function openHash(){
@@ -298,6 +376,7 @@ function fill(id){
       c.textContent=ok?"ก๊อปแล้ว":"เลือกข้อความไว้แล้ว กดก๊อปเอง";setTimeout(()=>{c.textContent="ก๊อปข้อความ"},2500)};
     const d=el("div","links");d.append(c);out.push(sec("ข้อความส่งให้หัวหน้า",q,d));
   }
+  const ac=DATA.acts.filter(a=>a.nodes.includes(n.id)); if(ac.length)out.push(sec("กดแก้ได้เลย",...ac.map(act)));
   const f=el("dl","facts"), add=(t,v)=>{if(v)f.append(el("dt",null,t),el("dd",null,v))};
   add("ทำงาน",n.every);add("ล่าสุด",when(n.last));add("รอบถัดไป",when(n.next));
   const ups=n.after.map(a=>DATA.nodes.find(x=>x.id===a)).filter(Boolean).map(x=>x.name).join(", ");add("ต่อจาก",ups);
@@ -309,12 +388,16 @@ function fill(id){
 $("kf").onsubmit=async e=>{e.preventDefault();$("kerr").textContent="";KEY=$("kin").value.trim();const g=$("kgo");g.disabled=true;g.textContent="กำลังเปิด…";
   if(await load()){ if($("krem").checked)store.set(LS,KEY); $("kin").value=""; } g.disabled=false;g.textContent="เปิด";};
 $("breload").onclick=load; $("bout").onclick=lock; $("dx").onclick=()=>$("dlg").close();
-$("dlg").onclose=()=>{const id=OPEN;OPEN=null;const n=id&&document.querySelector('.node[data-id="'+CSS.escape(id)+'"]');if(n)n.focus({preventScroll:true})};
+$("t-do").onclick=()=>tab("do"); $("t-all").onclick=()=>tab("all");
+document.querySelector(".tabs").onkeydown=e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){tab(TAB==="do"?"all":"do");$("t-"+TAB).focus()}};
+$("cfn").onclick=()=>$("cf").close(); $("cfy").onclick=()=>{$("cf").close();if(ASK)run(ASK);ASK=null};
+$("dlg").onclose=()=>{const id=OPEN;OPEN=null;const n=id&&document.querySelector((TAB==="do"?'[data-tid="':'.node[data-id="')+CSS.escape(id)+'"]');if(n)n.focus({preventScroll:true})};
 $("dlg").onclick=e=>{if(e.target===$("dlg"))$("dlg").close()};
 setInterval(tick,1000); setInterval(()=>{if(!document.hidden)load()},EVERY);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&DATA&&Date.now()-Date.parse(DATA.at)>EVERY)load()});
 let rz;addEventListener("resize",()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(draw)});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+tab("do");
 if(KEY)load();
 </script>
 </body>
