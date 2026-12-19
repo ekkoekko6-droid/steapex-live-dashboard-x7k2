@@ -46,8 +46,13 @@ button.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .counts{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;color:var(--muted)}
 .counts b{color:var(--ink)}
 .todo{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:8px}
-.todo button{width:100%;text-align:left;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 12px}
-.todo .w{font-size:13px;color:var(--muted);white-space:nowrap}
+.todo button{width:100%;text-align:left;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;padding:10px 12px}
+.todo .w{grid-column:2;font-size:13px;color:var(--muted)}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;align-items:center} .filt h2{width:100%}
+.filt button{padding:9px 14px;gap:8px;border-radius:999px} .filt button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.filt b{min-width:24px;padding:3px 7px;border-radius:999px;background:var(--offb);color:var(--off);font-size:13px;text-align:center} .filt b.has{background:var(--badp);color:#fff}
+.node .at{grid-column:2;font-size:13px;overflow-wrap:anywhere}
+.node.dim{opacity:.28}
 
 .dot{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font:700 13px/1 system-ui;color:#fff;flex:none}
 .dot.s-ok{background:var(--okp)} .dot.s-warn{background:var(--warnp);color:#241a00} .dot.s-bad{background:var(--badp)}
@@ -82,7 +87,7 @@ dialog::backdrop{background:#0007}
 ol{margin:4px 0 0;padding-left:24px} ol li{margin:6px 0}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .ask{background:var(--offb);border-radius:10px;padding:12px 14px;margin-top:6px;user-select:all;overflow-wrap:anywhere}
-.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:15px} .facts dt{color:var(--muted)} .facts dd{margin:0}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:15px} .facts dt{color:var(--muted);white-space:nowrap} .facts dd{margin:0}
 details{margin-top:22px;border-top:1px solid var(--line);padding-top:12px} summary{cursor:pointer;color:var(--muted);font-size:14px;min-height:32px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px;background:var(--offb);padding:10px;border-radius:8px}
 
@@ -123,6 +128,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px;background:var(
       <div><div class="big" id="big"></div><div class="counts" id="counts"></div></div>
       <div id="todobox"><h2 id="todoh"></h2><ul class="todo" id="todo"></ul></div>
     </section>
+    <section class="filt" id="filt" aria-label="กรองตามที่ต้องไปแก้"></section>
     <div id="lines"></div>
   </main>
 </div>
@@ -137,11 +143,10 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px;background:var(
 const API="https://66-42-59-215.sslip.io/refresh/pipe", LS="pipe_key", EVERY=60000;
 const MARK={ok:"✓",warn:"!",bad:"✕",unknown:"?",skip:"–"};
 const WORD={ok:"ปกติ",warn:"ควรดู",bad:"พัง",unknown:"ยังตรวจไม่ได้",skip:"ไม่ต้องทำอะไร"};
-const WHO={me:"กดเองได้",boss:"สั่งหัวหน้า",site:"ต้องไปที่เครื่อง"};
 const MON=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
 const $=id=>document.getElementById(id);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-let KEY=store.get(LS)||"", DATA=null, OPEN=null, busy=false, failed="";
+let AT="", KEY=store.get(LS)||"", DATA=null, OPEN=null, busy=false, failed="";
 
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function dot(s){const d=el("span","dot s-"+s,MARK[s]);d.setAttribute("aria-hidden","true");return d}
@@ -154,6 +159,9 @@ function when(iso){
 }
 function ago(ms){const s=Math.max(0,Math.round(ms/1000));return s<60?s+" วินาที":s<3600?Math.floor(s/60)+" นาที":s<86400?Math.floor(s/3600)+" ชั่วโมง":Math.floor(s/86400)+" วัน"}
 const label=n=>n.s==="bad"||n.s==="warn"?WORD[n.s]+(n.tag?" · "+n.tag:""):n.tag||WORD[n.s];
+
+const place=n=>n.at.map(a=>DATA.places.find(p=>p.id===a).name).join(" + ");
+const hit=n=>!AT||n.at.includes(AT);
 
 async function load(){
   if(busy||!KEY)return false;
@@ -189,12 +197,17 @@ function render(){
   $("sum").className="sum s-"+(b?"bad":w?"warn":"ok");
   $("big").textContent=b?"พัง "+b+" จุด":w?"ไม่มีจุดพัง":"ปกติทุกจุดที่ตรวจได้";
   $("counts").replaceChildren(...[["ควรดู",w],["ปกติ",by("ok")],["ยังตรวจไม่ได้",by("unknown")],["ไม่ต้องทำอะไร",by("skip")]].map(([t,c])=>{const s=el("span",null,t+" ");s.append(el("b",null,c));return s}));
-  const todo=N.filter(n=>n.s==="bad"||n.s==="warn").sort((x,y)=>(x.s==="bad"?0:1)-(y.s==="bad"?0:1)||x.pri-y.pri);
-  $("todobox").hidden=!todo.length; $("todoh").textContent="ต้องแก้ "+todo.length+" เรื่อง เรียงตามความสำคัญ";
-  $("todo").replaceChildren(...todo.map(n=>{const li=el("li"),bt=el("button");bt.type="button";bt.append(dot(n.s),el("span",null,n.name),el("span","w",WHO[n.who]||""));bt.onclick=()=>show(n.id,true);li.append(bt);return li}));
+  const prob=N.filter(n=>n.s==="bad"||n.s==="warn");
+  const chip=(id,t,c)=>{const x=el("button",null,t);x.type="button";x.dataset.at=id;x.setAttribute("aria-pressed",AT===id);const k=el("b",c?"has":null,c);k.setAttribute("aria-label","มีปัญหา "+c+" จุด");x.append(k);x.onclick=()=>{AT=id;render();const f=document.querySelector('#filt [data-at="'+id+'"]');if(f)f.focus()};return x};
+  const chipAt=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.at:null;
+  $("filt").replaceChildren(el("h2",null,"ต้องไปแก้ที่ไหน"),chip("","ทุกที่",prob.length),...DATA.places.map(p=>chip(p.id,p.name,prob.filter(n=>n.at.includes(p.id)).length)));
+  if(chipAt!=null&&!$("dlg").open){const f=document.querySelector('#filt [data-at="'+chipAt+'"]');if(f)f.focus({preventScroll:true})}
+  const todo=prob.filter(hit).sort((x,y)=>(x.s==="bad"?0:1)-(y.s==="bad"?0:1)||x.pri-y.pri);
+  $("todobox").hidden=!prob.length; $("todoh").textContent=todo.length?"ต้องแก้ "+todo.length+" เรื่อง เรียงตามความสำคัญ":"ที่นี่ไม่มีเรื่องต้องแก้";
+  $("todo").replaceChildren(...todo.map(n=>{const li=el("li"),bt=el("button");bt.type="button";bt.append(dot(n.s),el("span",null,n.name),el("span","w","แก้ที่: "+place(n)));bt.onclick=()=>show(n.id,true);li.append(bt);return li}));
 
   const keep=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.id:null;
-  $("lines").replaceChildren(...DATA.lines.map(L=>line(L,N.filter(n=>n.line===L.id))));
+  $("lines").replaceChildren(...DATA.lines.map(L=>[L,N.filter(n=>n.line===L.id)]).filter(x=>x[1].some(hit)).map(x=>line(...x)));
   if(keep&&!$("dlg").open){const f=document.querySelector('[data-id="'+CSS.escape(keep)+'"]');if(f)f.focus({preventScroll:true})}
   draw(); tick();
   if(OPEN&&$("dlg").open) fill(OPEN);
@@ -209,9 +222,9 @@ function line(L,ns){
   let row=1, depth=0;
   const put=(n,d)=>{
     depth=Math.max(depth,d); const my=row;
-    const b=el("button","node s-"+n.s); b.type="button"; b.dataset.id=n.id; b.dataset.par=par(n)||""; b.dataset.s=n.s;
+    const b=el("button","node s-"+n.s+(hit(n)?"":" dim")); b.type="button"; b.dataset.id=n.id; b.dataset.par=par(n)||""; b.dataset.s=n.s;
     b.style.gridColumn=d+1; b.style.gridRow=my; b.style.setProperty("--d",d);
-    b.append(dot(n.s),el("span","nm",n.name),el("span","st",label(n))); b.onclick=()=>show(n.id);
+    b.append(dot(n.s),el("span","nm",n.name),el("span","st",label(n)),el("span","at","แก้ที่: "+place(n))); b.onclick=()=>show(n.id);
     net.append(b);
     const kids=ns.filter(k=>par(k)===n.id); kids.forEach((k,i)=>{ if(i)row++; put(k,d+1); });
   };
@@ -266,7 +279,10 @@ function fill(id){
   if(n.up){const u=DATA.nodes.find(x=>x.id===n.up), b=el("button",null,"ไปดู “"+u.name+"”");b.type="button";b.onclick=()=>show(u.id,true);const d=el("div","links");d.append(b);out.push(d)}
   if(n.why){const a=[el("p",null,n.why)];if(n.sure!=null)a.push(el("p","sure",n.sure?"ยืนยันแล้ว":"ยังไม่ยืนยัน เป็นข้อสันนิษฐาน"));out.push(sec("สาเหตุ",...a))}
   if(n.hit&&n.s!=="ok")out.push(sec(n.s==="bad"||n.s==="warn"?"กระทบอะไร":"ถ้าพังจะกระทบอะไร",el("p",null,n.hit)));
-  if(n.fix.length){const o=el("ol");n.fix.forEach(f=>o.append(el("li",null,f)));out.push(sec("วิธีแก้"+(WHO[n.who]?" · "+WHO[n.who]:""),o))}
+  const w=el("dl","facts"), put=(t,v)=>w.append(el("dt",null,t),el("dd",null,v));
+  put("ไปแก้ที่",place(n));put("งานรันที่",n.run);put("ใครแก้",n.by);put("บัญชี",n.acct);put("เปิด",n.open);
+  out.push(sec("แก้ที่เครื่องใคร",w));
+  {const o=el("ol");n.fix.forEach(f=>o.append(el("li",null,f)));out.push(sec(n.s==="bad"||n.s==="warn"?"ทำทีละขั้น":"ถ้ามีปัญหา ทำทีละขั้น",o),sec("ดูยังไงว่าหายแล้ว",el("p",null,n.done)))}
   if(n.links.length){const d=el("div","links");n.links.forEach(([t,u])=>{if(!/^https:\/\//.test(u))return;const a=el("a","btn",t);a.href=u;a.target="_blank";a.rel="noopener noreferrer";d.append(a)});out.push(d)}
   if(n.ask){
     const q=el("div","ask",n.ask), c=el("button","primary","ก๊อปข้อความ"); c.type="button";
@@ -275,7 +291,7 @@ function fill(id){
     const d=el("div","links");d.append(c);out.push(sec("ข้อความส่งให้หัวหน้า",q,d));
   }
   const f=el("dl","facts"), add=(t,v)=>{if(v)f.append(el("dt",null,t),el("dd",null,v))};
-  add("อยู่ที่",n.where);add("ทำงาน",n.every);add("ล่าสุด",when(n.last));add("รอบถัดไป",when(n.next));
+  add("ทำงาน",n.every);add("ล่าสุด",when(n.last));add("รอบถัดไป",when(n.next));
   const ups=n.after.map(a=>DATA.nodes.find(x=>x.id===a)).filter(Boolean).map(x=>x.name).join(", ");add("ต่อจาก",ups);
   out.push(sec("ข้อมูลงาน",f));
   if(n.tech){const d=el("details");d.open=opened;d.append(el("summary",null,"รายละเอียดสำหรับช่าง"),el("pre",null,n.tech));out.push(d)}
