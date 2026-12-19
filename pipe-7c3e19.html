@@ -176,7 +176,7 @@ async function load(){
     finally{ clearTimeout(to); }
     if(r.status===401){ lock(); $("kerr").textContent="รหัสไม่ถูกต้อง"; return false; }
     if(!r.ok||!j.ok) return fail(j.error||"โหลดไม่ได้ ("+r.status+")");
-    failed=""; DATA=j; render(); return true;
+    failed=""; DATA=j; render(); openHash(); return true;
   }finally{ busy=false; $("breload").textContent="ตรวจใหม่"; }
 }
 function fail(m){ failed=m; if(DATA) tick(); else $("kerr").textContent=m; return false; }
@@ -263,6 +263,14 @@ function draw(){
     svg.replaceChildren(...out.map(x=>P(x[0],"o")),...out.map(x=>P(x[0],"i s-"+x[1])));
   });
 }
+
+/* ลิงก์จากข้อความเตือน: pipe-….html#n=trans → เปิดจุดนั้นเลย (ครั้งเดียวต่อลิงก์) */
+let HASH="";
+function openHash(){
+  const m=/^#n=([a-z_]{2,20})$/.exec(location.hash); if(!m||!DATA||HASH===location.hash)return;
+  HASH=location.hash; if(DATA.nodes.some(n=>n.id===m[1]))show(m[1],true);
+}
+addEventListener("hashchange",()=>{HASH="";openHash()});
 
 function show(id,scroll){
   OPEN=id; fill(id);
