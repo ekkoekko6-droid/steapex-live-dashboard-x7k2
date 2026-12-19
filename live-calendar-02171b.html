@@ -15,6 +15,7 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
+[hidden]{display:none!important}
 button:disabled{cursor:not-allowed;opacity:.5}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px max(4vw,16px);background:var(--card);border-bottom:1px solid var(--line)}
@@ -91,6 +92,7 @@ dialog .chk input{min-height:auto;width:20px;height:20px}
 @media(max-width:600px){dialog form{grid-template-columns:1fr}#q{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<script src="https://accounts.google.com/gsi/client" async></script>
 </head>
 <body>
 <header>
@@ -113,7 +115,8 @@ dialog .chk input{min-height:auto;width:20px;height:20px}
       <select id="fb" aria-label="Brand"></select>
       <input id="q" type="search" placeholder="ค้นหางาน / คน" aria-label="Search">
     </div>
-    <p class="calnote"><span id="calnote"></span> <button class="btn cal" id="gshow" type="button" data-i="gShow">🔒 นัดของฉัน</button></p>
+    <p class="calnote"><span id="calnote"></span> <button class="btn cal" id="gshow" type="button" data-i="gShow" hidden>🔒 นัดของฉัน</button>
+      <button class="btn cal" id="glog" type="button">เข้าสู่ระบบ Google Calendar</button></p>
     <div class="scroll"><div id="cal"></div></div>
     <div class="legend" id="legend"></div>
     <p class="empty" id="empty" hidden></p>
@@ -178,7 +181,7 @@ const T={
   calOn:"📅 กด \"เพิ่มลง Google Calendar\" ในหน้าแก้ไขแต่ละงาน หรือดาวน์โหลดทั้งเดือนเป็นไฟล์ .ics แล้วนำเข้าที่ Google Calendar → การตั้งค่า → นำเข้า (งานที่นำเข้าแล้วไม่ตามแก้อัตโนมัติ)",
   icsDone:"ดาวน์โหลดแล้ว {n} งาน",gNone:"เดือนนี้ไม่มีงานให้ดาวน์โหลด",
   kT:"ใส่รหัสทีมเพื่อแก้ตาราง",kH:"ดูตารางได้โดยไม่ต้องใส่รหัส · รหัสใช้เฉพาะตอนเพิ่ม / แก้ / ลบงาน และจำไว้ในเครื่องนี้",kL:"รหัสทีม",kOk:"ตกลง",kBad:"รหัสไม่ถูกต้อง",kWait:"ใส่รหัสผิดหลายครั้ง รอ 15 นาที",kNet:"ติดต่อเซิร์ฟเวอร์ไม่ได้",
-  bL:"แบรนด์",oL:"ผู้รับผิดชอบ",lL:"เลเยอร์",gRow:"📅 ปฏิทินของฉัน",gShow:"🔒 นัดของฉัน",gHide:"ซ่อนนัดของฉัน",oT:"ใส่รหัสส่วนตัวเพื่อดูนัด",oH:"คนละรหัสกับรหัสทีม · คนที่ไม่มีรหัสจะไม่เห็นนัด",oL:"รหัสส่วนตัว",oRem:"จำรหัสไว้ในเครื่องนี้",oNot:"ยังไม่ได้ตั้งลิงก์ปฏิทินหรือรหัส",gLoad:"กำลังดึงนัดจาก Google Calendar…",gAt:"นัดของฉันอัปเดตเองทุก 5 นาที · ล่าสุด {t} · เห็นย้อนหลัง 7 วัน ถึงล่วงหน้า 60 วัน",
+  bL:"แบรนด์",oL:"ผู้รับผิดชอบ",lL:"เลเยอร์",gRow:"📅 ปฏิทินของฉัน",gShow:"🔒 นัดของฉัน",lIn:"เข้าสู่ระบบ Google Calendar",lOut:"ออกจากระบบ Google",lHint:"เข้าสู่ระบบเพื่อดูนัดของคุณและส่งงานเข้าปฏิทิน (เห็นแค่คุณคนเดียว)",lAt:"นัดใน Google Calendar ของคุณ อัปเดตเองทุก 5 นาที · ล่าสุด {t}",lExp:"หมดเวลาล็อกอิน Google กดเข้าสู่ระบบอีกครั้ง",lNo:"ล็อกอินไม่สำเร็จ ลองใหม่อีกครั้ง",lScope:"ต้องติ๊กอนุญาตให้ใช้ปฏิทินด้วย ลองล็อกอินใหม่",lPop:"เบราว์เซอร์บล็อกหน้าต่างล็อกอิน อนุญาตป๊อปอัปแล้วลองใหม่",lWait:"กำลังโหลดหน้าล็อกอิน ลองกดอีกครั้ง",lNet:"ติดต่อ Google Calendar ไม่ได้",lSave:"📅 บันทึก + ส่งเข้าปฏิทิน",lSent:"บันทึกและส่งเข้าปฏิทินแล้ว",lUpd:"อัปเดตในปฏิทินแล้ว",lBad:"บันทึกในตารางแล้ว แต่ปฏิทินยังไม่อัปเดต",gHide:"ซ่อนนัดของฉัน",oT:"ใส่รหัสส่วนตัวเพื่อดูนัด",oH:"คนละรหัสกับรหัสทีม · คนที่ไม่มีรหัสจะไม่เห็นนัด",oL:"รหัสส่วนตัว",oRem:"จำรหัสไว้ในเครื่องนี้",oNot:"ยังไม่ได้ตั้งลิงก์ปฏิทินหรือรหัส",gLoad:"กำลังดึงนัดจาก Google Calendar…",gAt:"นัดของฉันอัปเดตเองทุก 5 นาที · ล่าสุด {t} · เห็นย้อนหลัง 7 วัน ถึงล่วงหน้า 60 วัน",
   days:["จ.","อ.","พ.","พฤ.","ศ.","ส.","อา."],mon:["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."]},
  en:{title:"Live team calendar",dl:"⬇ Download picture",add:"+ Add item",fT:"Title",fB:"Brand",fO:"Owner",fL:"Layer",fS:"Start",fE:"End",fTm:"Time",fK:"Key date (show in day header)",fN:"Note",save:"Save",cancel:"Cancel",delete:"Delete",undo:"Undo",close:"Close",shotT:"Long-press or right-click the picture to save it",
   q:"Search items / people",allB:"All brands",newH:"New item",editH:"Edit item",load:"Loading…",ok:"Synced with team",off:"Cannot connect — showing last loaded data",slow:"Slow to load — try refreshing",err:"Could not save",
@@ -187,7 +190,7 @@ const T={
   calOn:"📅 Press \"Add to Google Calendar\" inside each item, or download the whole month as an .ics file and import it in Google Calendar → Settings → Import (imported items do not follow later edits)",
   icsDone:"Downloaded {n} items",gNone:"Nothing to download this month",
   kT:"Enter the team password to edit",kH:"Anyone can view the calendar · the password is only needed to add / edit / delete, and is remembered on this device",kL:"Team password",kOk:"OK",kBad:"Wrong password",kWait:"Too many wrong tries — wait 15 minutes",kNet:"Cannot reach the server",
-  bL:"Brand",oL:"Owner",lL:"Layer",gRow:"📅 My calendar",gShow:"🔒 My events",gHide:"Hide my events",oT:"Enter your private password",oH:"This is not the team password · nobody else sees these events",oL:"Private password",oRem:"Remember on this device",oNot:"The calendar link or password is not set yet",gLoad:"Loading Google Calendar…",gAt:"My events refresh every 5 minutes · last {t} · from 7 days back to 60 days ahead",
+  bL:"Brand",oL:"Owner",lL:"Layer",gRow:"📅 My calendar",gShow:"🔒 My events",lIn:"Sign in to Google Calendar",lOut:"Sign out of Google",lHint:"Sign in to see your events and send items to your calendar (only you see them)",lAt:"Your Google Calendar events refresh every 5 minutes · last {t}",lExp:"Google sign-in expired — sign in again",lNo:"Sign-in failed — try again",lScope:"Please tick the calendar permission, then sign in again",lPop:"The browser blocked the sign-in window — allow pop-ups and try again",lWait:"Sign-in is still loading — press again",lNet:"Cannot reach Google Calendar",lSave:"📅 Save + send to calendar",lSent:"Saved and sent to calendar",lUpd:"Updated in calendar",lBad:"Saved here, but the calendar was not updated",gHide:"Hide my events",oT:"Enter your private password",oH:"This is not the team password · nobody else sees these events",oL:"Private password",oRem:"Remember on this device",oNot:"The calendar link or password is not set yet",gLoad:"Loading Google Calendar…",gAt:"My events refresh every 5 minutes · last {t} · from 7 days back to 60 days ahead",
   days:["MON","TUE","WED","THU","FRI","SAT","SUN"],mon:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]}
 };
 const LAYERS=[["main","Main campaign","แคมเปญหลัก"],["promo","Promotions","โปรโมชัน"],["live","Live schedule","ตารางไลฟ์"],["kol","KOL & Affiliate","KOL & Affiliate"],["content","Content","คอนเทนต์"],["ops","Operation","Operation"]];
@@ -209,7 +212,9 @@ const API="https://66-42-59-215.sslip.io/refresh/live-calendar";
 let events=[],status="load",editing=null,undoStack=[],drag=null,KEY=store.get("key",""),pending=0;
 const OAPI="https://66-42-59-215.sslip.io/refresh/owner-calendar";
 const ols={get(){try{return localStorage.getItem("owncal_key")||""}catch{return""}},set(v){try{v?localStorage.setItem("owncal_key",v):localStorage.removeItem("owncal_key")}catch{}}};
-let gev=[],gerr="",gat=0,OKEY=ols.get();
+const GID="215161450099-k5uvnbkfjq4b22780s41bmus1d1im977.apps.googleusercontent.com";
+let gev=[],gerr="",gat=0,OKEY=GID?"":ols.get();
+let G=null,gTok=null,gKey="",gSeq=0;   // G = {t: token, x: เวลาหมดอายุ}
 const t=k=>T[S.lang][k]??k;
 const tf=(k,o)=>t(k).replace(/\{(\w+)\}/g,(_,x)=>o[x]);
 const nm=a=>S.lang==="th"?a[2]:a[1];
@@ -238,7 +243,8 @@ function render(){
  $("fb").innerHTML=`<option value="">${esc(t("allB"))}</option>`+BRANDS.map(b=>`<option${S.brand===b[0]?" selected":""}>${esc(b[0])}</option>`).join("");
  const rows=LAYERS;
  const linked=new Set(events.map(e=>(e.b?"["+e.b+"] ":"")+e.t+"|"+e.s));   // งานที่กดเพิ่มลงปฏิทินแล้ว ไม่ต้องขึ้นซ้ำ
- const gvis=gev.filter(g=>!linked.has(g.t+"|"+g.s)&&(!S.brand||g.t.toLowerCase().includes(S.brand.toLowerCase()))&&(!S.q||g.t.toLowerCase().includes(S.q.toLowerCase())));
+ gWatch();
+ const gvis=gev.filter(g=>!(g.lc&&events.some(e=>e.id===g.lc))&&!linked.has(g.t+"|"+g.s)&&(!S.brand||g.t.toLowerCase().includes(S.brand.toLowerCase()))&&(!S.q||g.t.toLowerCase().includes(S.q.toLowerCase())));
  const vis=events.filter(match);
  const today=ymd(new Date()),mon=T[S.lang].mon,dn=T[S.lang].days;
  let ws=add(first,-((first.getDay()+6)%7)),w=1,h="";
@@ -251,7 +257,7 @@ function render(){
    h+=`<div class="day${d.getMonth()!==m?" out":""}${dk[i]===today?" today":""}"><div class="dn">${dn[i]}</div><div class="dd">${d.getDate()}${d.getDate()===1||i===0&&d.getMonth()!==m?` <small>${mon[d.getMonth()]}</small>`:""}</div>${keys.map(e=>`<button class="key" data-id="${esc(e.id)}" style="--c:${bc(e.b)}">${esc(e.t)}</button>`).join("")}</div>`;
   });
   h+="</div>";
-  if(OKEY&&gat)h+=gRow(dk,we,gvis);
+  if((OKEY||G)&&gat)h+=gRow(dk,we,gvis);
   rows.forEach(r=>{
    const evs=vis.filter(e=>(e.l||rows[0][0])===r[0]&&e.s<=we&&e.e>=dk[0]).sort((a,b)=>a.s.localeCompare(b.s)||b.e.localeCompare(a.e)||(a.tm||"").localeCompare(b.tm||""));
    const lanes=[],place=[];
@@ -261,7 +267,7 @@ function render(){
    dk.forEach((d,i)=>h+=`<button class="cell${i>4?" wkend":""}" style="grid-column:${i+1}" data-date="${d}" data-row="${r[0]}" aria-label="${esc(nm(r))} ${d}"></button>`);
    place.forEach(([e,cs,ce,L])=>{
     const tip=[e.tm,e.t,e.o,e.b].filter(Boolean).join(" · ");
-    h+=`<button class="ev${e.s<dk[0]?" cont-l":""}" draggable="true" data-id="${esc(e.id)}" data-off="${Math.max(0,diff(e.s,dk[0]))}" data-span="${ce-cs+1}" style="grid-column:${cs+1}/${ce+2};grid-row:${L+1};--c:${bc(e.b)}" title="${esc(tip)}">${e.tm?esc(e.tm)+" ":""}<b>${esc(e.t)}</b>${e.o?`<span>${esc(e.o)}</span>`:""}</button>`;
+    h+=`<button class="ev${e.s<dk[0]?" cont-l":""}" draggable="true" data-id="${esc(e.id)}" data-off="${Math.max(0,diff(e.s,dk[0]))}" data-span="${ce-cs+1}" style="grid-column:${cs+1}/${ce+2};grid-row:${L+1};--c:${bc(e.b)}" title="${esc(tip)}">${G&&gev.some(g=>g.lc===e.id)?"<i>✓</i>":""}${e.tm?esc(e.tm)+" ":""}<b>${esc(e.t)}</b>${e.o?`<span>${esc(e.o)}</span>`:""}</button>`;
    });
    h+="</div></div>";
   });
@@ -320,7 +326,7 @@ async function push(id,obj){
  const body=obj?{action:"set",key:KEY,id,event:{t:obj.t,b:obj.b,o:obj.o,l:obj.l,s:obj.s,e:obj.e,tm:obj.tm,k:obj.k,n:obj.n}}:{action:"delete",key:KEY,id};
  await api(body);
 }
-async function write(id,obj,before,msg){
+async function write(id,obj,before,msg,own){
  if(!await ensureKey())return false;
  const i=events.findIndex(x=>x.id===id);
  if(obj){const r={id,...obj};i<0?events.push(r):events[i]=r}else if(i>=0)events.splice(i,1);
@@ -334,7 +340,7 @@ async function write(id,obj,before,msg){
   setStatus("err");toast(err.status===401?t("kBad"):t("err"),false,7000);
   pending--;await load();return false;       // ย้อนกลับเป็นข้อมูลจริงบนเซิร์ฟเวอร์
  }
- pending--;return true;
+ pending--;if(!own)gFollow(id,obj);return true;
 }
 const strip=e=>{if(!e)return null;const{id,...r}=e;return r};
 
@@ -345,7 +351,7 @@ async function doUndo(){
  render();toast(t("undone"),false);
  pending++;
  try{await push(u.id,u.before)}catch(err){if(err.status===401)lostKey();setStatus("err");pending--;await load();return}
- pending--;
+ pending--;gFollow(u.id,u.before);
 }
 
 // ---------- Google Calendar (ไม่ต้องล็อกอินในหน้านี้ — ลิงก์ + ไฟล์ .ics) ----------
@@ -405,6 +411,7 @@ function icsMonth(){
 // ---------- นัดส่วนตัว ----------
 const OB={STEAPEX:"Steapex",COROLLA:"Corolla",WESTBRONCO:"Westbronco",AGEFREE:"Age Free"};
 function oUi(){
+ if(GID){gUi();return}
  const on=!!(OKEY&&gat);
  $("gshow").textContent=t(on?"gHide":"gShow");
  $("calnote").textContent=t("calOn")+(gerr?" · "+t(gerr):on?" · "+tf("gAt",{t:new Date(gat).toLocaleTimeString(S.lang==="th"?"th-TH":"en-GB",{hour:"2-digit",minute:"2-digit"})}):"");
@@ -459,6 +466,92 @@ function gRow(dk,we,list){
  return h+"</div></div>";
 }
 
+function gconv(x){
+ const st=x?.start,en=x?.end;if(!st||!en||x.status==="cancelled")return null;
+ const sd=(st.date||st.dateTime||"").slice(0,10);let ed=(en.date||en.dateTime||"").slice(0,10);
+ if(!sd||!ed)return null;
+ if(en.date||(en.dateTime||"").slice(11,16)==="00:00")ed=ymd(add(pd(ed),-1));
+ if(ed<sd)ed=sd;
+ const tm=st.dateTime?st.dateTime.slice(11,16):"";
+ const url=typeof x.htmlLink==="string"&&x.htmlLink.startsWith("https://")?x.htmlLink:"";
+ const t=String(x.summary||"(ไม่มีชื่อ)");
+ const b=(BRANDS.find(k=>t.toLowerCase().includes(k[0].toLowerCase()))||[""])[0];
+ return{id:String(x.id||""),t,s:sd,e:ed,tm,url,b};
+}
+function gRange(){
+ const[y,m]=S.ym,first=new Date(y,m,1),last=new Date(y,m+1,0);
+ const a=add(first,-((first.getDay()+6)%7)),b=add(last,7-((last.getDay()+6)%7));
+ return[ymd(a),ymd(b)];
+}
+// ---------- ล็อกอิน Google ----------
+const SCOPE="https://www.googleapis.com/auth/calendar.events.owned",GAPI="https://www.googleapis.com/calendar/v3/calendars/primary/events";
+const sst={get(){try{const v=JSON.parse(sessionStorage.getItem("lc_google")||"null");return v&&v.x>Date.now()?v:null}catch{return null}},set(v){try{v?sessionStorage.setItem("lc_google",JSON.stringify(v)):sessionStorage.removeItem("lc_google")}catch{}}};
+G=GID?sst.get():null;
+function gUi(){
+ $("glog").textContent=t(G?"lOut":"lIn");
+ $("calnote").textContent=gerr?t(gerr):G&&gat?tf("lAt",{t:new Date(gat).toLocaleTimeString(S.lang==="th"?"th-TH":"en-GB",{hour:"2-digit",minute:"2-digit"})}):t("lHint");
+ $("gcal").textContent=t(G?"lSave":"gcal");
+}
+function gOut(msg){G=null;sst.set(null);gSeq++;gev=[];gat=0;gKey="";gerr=msg||"";gUi();render()}
+function gLogin(){
+ const o=window.google?.accounts?.oauth2;
+ if(!o){toast(t("lWait"),false);return}
+ gTok=gTok||o.initTokenClient({client_id:GID,scope:SCOPE,
+  callback:r=>{
+   if(r.error||!r.access_token){toast(t("lNo"),false,7000);return}
+   if(!o.hasGrantedAllScopes(r,SCOPE)){toast(t("lScope"),false,8000);return}
+   G={t:r.access_token,x:Date.now()+(Number(r.expires_in||3600)-60)*1000};sst.set(G);gerr="";gKey="";gUi();render();
+  },
+  error_callback:e=>{if(e?.type!=="popup_closed")toast(t(e?.type==="popup_failed_to_open"?"lPop":"lNo"),false,7000)}});
+ gTok.requestAccessToken({prompt:""});
+}
+async function gApi(method,path,body){
+ const me=G;
+ if(!me||me.x<=Date.now()){if(me)gOut("lExp");throw new Error("login")}
+ const r=await fetch(GAPI+path,{method,headers:{Authorization:"Bearer "+me.t,...(body?{"Content-Type":"application/json"}:{})},body:body?JSON.stringify(body):undefined});
+ if(r.status===401){if(G===me)gOut("lExp");throw new Error("login")}
+ if(!r.ok)throw new Error("google "+r.status);
+ return r.status===204?{}:r.json();
+}
+async function gLoad(){
+ if(!G)return;
+ const n=++gSeq,[a,b]=gRange(),out=[];let pt="";
+ try{
+  do{
+   const q=new URLSearchParams({singleEvents:"true",orderBy:"startTime",maxResults:"250",timeZone:"Asia/Bangkok",timeMin:a+"T00:00:00+07:00",timeMax:b+"T00:00:00+07:00"});if(pt)q.set("pageToken",pt);
+   const j=await gApi("GET","?"+q);if(n!==gSeq)return;
+   (j.items||[]).forEach(x=>{const g=gconv(x);if(g){g.lc=x.extendedProperties?.private?.liveCal||"";out.push(g)}});pt=j.nextPageToken||"";
+  }while(pt);
+  gev=out;gat=Date.now();gerr="";
+ }catch{if(n!==gSeq)return;gerr="lNet"}
+ gUi();render();
+}
+// เปลี่ยนเดือน = ดึงช่วงใหม่ (เรียกจาก render)
+function gWatch(){if(!G)return;const k=gRange().join();if(k===gKey)return;gKey=k;gLoad()}
+async function gFind(id){return(await gApi("GET","?"+new URLSearchParams({privateExtendedProperty:"liveCal="+id,maxResults:"5"}))).items?.[0]||null}
+function gBody(id,e,patch){
+ const p=calParts(e),iso=a=>a[0]+"-"+pad(a[1]+1)+"-"+pad(a[2])+"T"+pad(a[3])+":"+pad(a[4])+":00",d8=d=>d.slice(0,4)+"-"+d.slice(4,6)+"-"+d.slice(6);
+ const day=d=>({date:d8(d),...(patch?{dateTime:null,timeZone:null}:{})}),at=a=>({dateTime:iso(a),timeZone:"Asia/Bangkok",...(patch?{date:null}:{})});
+ return{summary:p.summary,description:p.description,start:p.allDay?day(p.d1):at(p.a),end:p.allDay?day(p.d2):at(p.z),extendedProperties:{private:{liveCal:id}}};
+}
+// create=true ส่งใหม่ได้ · false = แก้/ลบเฉพาะงานที่เคยส่งแล้ว
+async function gSync(id,obj,create){
+ if(!G)return"";
+ const x=await gFind(id),u=x&&"/"+encodeURIComponent(x.id);let r="";
+ if(!obj){if(x){await gApi("DELETE",u);r="lUpd"}}
+ else if(x){await gApi("PATCH",u,gBody(id,obj,true));r="lUpd"}
+ else if(create){await gApi("POST","",gBody(id,obj,false));r="lSent"}
+ if(r)await gLoad();
+ return r;
+}
+async function gFollow(id,obj){try{await gSync(id,obj,false)}catch{toast(t("lBad"),false,8000)}}
+async function gSend(){
+ if(!$("f").reportValidity())return;
+ const c=collect();if(!c||!await ensureKey())return;
+ $("dlg").close();
+ if(!await write(c.id,c.obj,c.before,t("saved"),true))return;
+ try{const r=await gSync(c.id,c.obj,true);toast(t(r||"lBad"),false)}catch{toast(t("lBad"),false,8000)}
+}
 async function snapshotPicture(){
  toast(t("dlBusy"),false);
  try{
@@ -489,6 +582,8 @@ $("prev").onclick=()=>mv(-1);$("next").onclick=()=>mv(1);
 $("add").onclick=()=>openForm(null,{s:ymd(new Date(S.ym[0],S.ym[1],1)),e:ymd(new Date(S.ym[0],S.ym[1],1))});
 $("dl").onclick=snapshotPicture;
 $("gmonth").onclick=icsMonth;
+$("glog").onclick=()=>G?gOut():gLogin();
+$("gcal").onclick=ev=>{if(G){ev.preventDefault();gSend()}};
 $("f").addEventListener("input",gHref);$("f").addEventListener("change",gHref);
 $("gshow").onclick=()=>{if(OKEY&&gat)oClear();else oAsk()};
 $("undo").onclick=doUndo;
@@ -536,7 +631,7 @@ applyLang();
 // data — โหลดจาก VPS แล้วถามซ้ำทุก 30 วิ (เห็นงานที่เพื่อนในทีมเพิ่ม/แก้) · ไม่ถามตอนเปิดฟอร์มหรือซ่อนแท็บ
 const timer=setTimeout(()=>{if(status==="load")setStatus("slow")},10000);
 load().then(()=>clearTimeout(timer));
-oRefresh();setInterval(()=>{if(!document.hidden&&!$("dlg").open)oRefresh()},300000);
+oRefresh();setInterval(()=>{if(!document.hidden&&!$("dlg").open){oRefresh();gLoad()}},300000);
 setInterval(()=>{if(!document.hidden&&!$("dlg").open&&!$("kdlg").open)load()},30000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("dlg").open)load()});
 }
