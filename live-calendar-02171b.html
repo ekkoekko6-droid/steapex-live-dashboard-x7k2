@@ -149,8 +149,9 @@ dialog .chk input{min-height:auto;width:20px;height:20px}
 
 <dialog id="kdlg">
   <form id="kf" method="dialog">
-    <h2 data-i="kT">ใส่รหัสทีมเพื่อแก้ตาราง</h2>
-    <p class="gst" data-i="kH">ดูตารางได้โดยไม่ต้องใส่รหัส · รหัสใช้เฉพาะตอนเพิ่ม / แก้ / ลบงาน และจำไว้ในเครื่องนี้</p>
+    <h2 data-i="kT">เข้าสู่ระบบเพื่อบันทึกงาน</h2>
+    <button class="btn cal full" id="kG" type="button" data-i="lIn">เข้าสู่ระบบ Google Calendar</button>
+    <p class="gst" data-i="kH">หรือใส่รหัสทีมแทนได้ จำไว้ในเครื่องนี้</p>
     <label class="full"><span data-i="kL">รหัสทีม</span><input id="kIn" type="password" autocomplete="off" required></label>
     <p class="gst" id="kErr" style="color:#d93025"></p>
     <div class="acts"><button class="btn pri" id="kOk" value="ok" data-i="kOk">ตกลง</button><button class="btn" id="kNo" type="button" data-i="cancel">ยกเลิก</button></div>
@@ -181,7 +182,7 @@ const T={
   gmonth:"📅 ดาวน์โหลดทั้งเดือน (.ics)",gcal:"📅 เพิ่มลง Google Calendar",
   calOn:"📅 กด \"เพิ่มลง Google Calendar\" ในหน้าแก้ไขแต่ละงาน หรือดาวน์โหลดทั้งเดือนเป็นไฟล์ .ics แล้วนำเข้าที่ Google Calendar → การตั้งค่า → นำเข้า (งานที่นำเข้าแล้วไม่ตามแก้อัตโนมัติ)",
   icsDone:"ดาวน์โหลดแล้ว {n} งาน",gNone:"เดือนนี้ไม่มีงานให้ดาวน์โหลด",
-  kT:"ใส่รหัสทีมเพื่อแก้ตาราง",kH:"ดูตารางได้โดยไม่ต้องใส่รหัส · รหัสใช้เฉพาะตอนเพิ่ม / แก้ / ลบงาน และจำไว้ในเครื่องนี้",kL:"รหัสทีม",kOk:"ตกลง",kBad:"รหัสไม่ถูกต้อง",kWait:"ใส่รหัสผิดหลายครั้ง รอ 15 นาที",kNet:"ติดต่อเซิร์ฟเวอร์ไม่ได้",
+  kT:"เข้าสู่ระบบเพื่อบันทึกงาน",kH:"หรือใส่รหัสทีมแทนได้ จำไว้ในเครื่องนี้",kDeny:"บัญชี Google นี้ยังไม่ได้รับอนุญาตให้แก้ตาราง ใส่รหัสทีมแทนได้",xOk:"✓ ไม่ทับงานเดิม",xHit:"⚠️ ทับกับงานเดิม:",xSure:"บันทึกทั้งที่ทับ",xG:"เช็คนัดใน Google Calendar ไม่ได้ อาจมีนัดทับ",xMove:"ย้ายแล้ว แต่ทับกับ: ",xCon:"มีคนแก้งานนี้ไปก่อน ยังไม่ได้บันทึกของคุณ ฉบับล่าสุดคือ: ",xSave2:"ถ้ากดบันทึกอีกครั้งจะแทนที่ฉบับนั้น",xGone:"งานนี้ถูกลบไปแล้ว ถ้ากดบันทึกจะสร้างเป็นงานใหม่",xStop:"มีคนแก้งานนี้ไปก่อน จึงยังไม่ได้เปลี่ยน โหลดฉบับล่าสุดให้แล้ว",kL:"รหัสทีม",kOk:"ตกลง",kBad:"รหัสไม่ถูกต้อง",kWait:"ใส่รหัสผิดหลายครั้ง รอ 15 นาที",kNet:"ติดต่อเซิร์ฟเวอร์ไม่ได้",
   bL:"แบรนด์",oL:"ผู้รับผิดชอบ",lL:"เลเยอร์",gRow:"📅 ปฏิทินของฉัน",gShow:"🔒 นัดของฉัน",lIn:"เข้าสู่ระบบ Google Calendar",tRow:"👥 นัดที่แชร์ให้ทีม",tOn:"👥 แชร์นัดที่มีชื่อแบรนด์ให้ทีม",tOff:"หยุดแชร์นัดให้ทีม",tNote:"👥 = ทุกคนที่มีลิงก์เห็นนัดนี้ ({n} นัด)",tErr:"ส่งนัดให้ทีมไม่สำเร็จ จะลองใหม่เอง",tStop:"หยุดแชร์แล้ว คนอื่นไม่เห็นนัดของคุณแล้ว",tAt:"นัดที่แชร์ให้ทีม อัปเดตล่าสุด {t}",lOut:"ออกจากระบบ Google",lHint:"เข้าสู่ระบบเพื่อดูนัดของคุณและส่งงานเข้าปฏิทิน",lAt:"นัดใน Google Calendar ของคุณ อัปเดตเองทุก 5 นาที · ล่าสุด {t}",lExp:"หมดเวลาล็อกอิน Google กดเข้าสู่ระบบอีกครั้ง",lNo:"ล็อกอินไม่สำเร็จ ลองใหม่อีกครั้ง",lScope:"ต้องติ๊กอนุญาตให้ใช้ปฏิทินด้วย ลองล็อกอินใหม่",lPop:"เบราว์เซอร์บล็อกหน้าต่างล็อกอิน อนุญาตป๊อปอัปแล้วลองใหม่",lWait:"กำลังโหลดหน้าล็อกอิน ลองกดอีกครั้ง",lNet:"ติดต่อ Google Calendar ไม่ได้",lSave:"📅 บันทึก + ส่งเข้าปฏิทิน",lSent:"บันทึกและส่งเข้าปฏิทินแล้ว",lUpd:"อัปเดตในปฏิทินแล้ว",lBad:"บันทึกในตารางแล้ว แต่ปฏิทินยังไม่อัปเดต",gHide:"ซ่อนนัดของฉัน",oT:"ใส่รหัสส่วนตัวเพื่อดูนัด",oH:"คนละรหัสกับรหัสทีม · คนที่ไม่มีรหัสจะไม่เห็นนัด",oL:"รหัสส่วนตัว",oRem:"จำรหัสไว้ในเครื่องนี้",oNot:"ยังไม่ได้ตั้งลิงก์ปฏิทินหรือรหัส",gLoad:"กำลังดึงนัดจาก Google Calendar…",gAt:"นัดของฉันอัปเดตเองทุก 5 นาที · ล่าสุด {t} · เห็นย้อนหลัง 7 วัน ถึงล่วงหน้า 60 วัน",
   days:["จ.","อ.","พ.","พฤ.","ศ.","ส.","อา."],mon:["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."]},
  en:{title:"Live team calendar",dl:"⬇ Download picture",add:"+ Add item",fT:"Title",fB:"Brand",fO:"Owner",fL:"Layer",fS:"Start",fE:"End",fTm:"Time",fK:"Key date (show in day header)",fN:"Note",save:"Save",cancel:"Cancel",delete:"Delete",undo:"Undo",close:"Close",shotT:"Long-press or right-click the picture to save it",
@@ -190,7 +191,7 @@ const T={
   gmonth:"📅 Download month (.ics)",gcal:"📅 Add to Google Calendar",
   calOn:"📅 Press \"Add to Google Calendar\" inside each item, or download the whole month as an .ics file and import it in Google Calendar → Settings → Import (imported items do not follow later edits)",
   icsDone:"Downloaded {n} items",gNone:"Nothing to download this month",
-  kT:"Enter the team password to edit",kH:"Anyone can view the calendar · the password is only needed to add / edit / delete, and is remembered on this device",kL:"Team password",kOk:"OK",kBad:"Wrong password",kWait:"Too many wrong tries — wait 15 minutes",kNet:"Cannot reach the server",
+  kT:"Sign in to save",kH:"Or enter the team password (remembered on this device)",kDeny:"This Google account is not allowed to edit — use the team password instead",xOk:"✓ No overlap",xHit:"⚠️ Overlaps with:",xSure:"Save anyway",xG:"Could not check Google Calendar — there may be an overlap",xMove:"Moved, but overlaps with: ",xCon:"Someone changed this item first; yours is not saved. Latest version: ",xSave2:"Saving again will replace it",xGone:"This item was deleted. Saving will create it again",xStop:"Someone changed this item first, so nothing was changed. Latest version loaded",kL:"Team password",kOk:"OK",kBad:"Wrong password",kWait:"Too many wrong tries — wait 15 minutes",kNet:"Cannot reach the server",
   bL:"Brand",oL:"Owner",lL:"Layer",gRow:"📅 My calendar",gShow:"🔒 My events",lIn:"Sign in to Google Calendar",tRow:"👥 Shared with team",tOn:"👥 Share brand events with the team",tOff:"Stop sharing with the team",tNote:"👥 = anyone with the link can see it ({n})",tErr:"Could not share with the team — will retry",tStop:"Stopped — the team no longer sees your events",tAt:"Shared events last updated {t}",lOut:"Sign out of Google",lHint:"Sign in to see your events and send items to your calendar",lAt:"Your Google Calendar events refresh every 5 minutes · last {t}",lExp:"Google sign-in expired — sign in again",lNo:"Sign-in failed — try again",lScope:"Please tick the calendar permission, then sign in again",lPop:"The browser blocked the sign-in window — allow pop-ups and try again",lWait:"Sign-in is still loading — press again",lNet:"Cannot reach Google Calendar",lSave:"📅 Save + send to calendar",lSent:"Saved and sent to calendar",lUpd:"Updated in calendar",lBad:"Saved here, but the calendar was not updated",gHide:"Hide my events",oT:"Enter your private password",oH:"This is not the team password · nobody else sees these events",oL:"Private password",oRem:"Remember on this device",oNot:"The calendar link or password is not set yet",gLoad:"Loading Google Calendar…",gAt:"My events refresh every 5 minutes · last {t} · from 7 days back to 60 days ahead",
   days:["MON","TUE","WED","THU","FRI","SAT","SUN"],mon:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]}
 };
@@ -295,7 +296,7 @@ function openForm(e,defaults){
  $("fT").value=v.t;$("fBr").value=v.b;$("fO").value=v.o||"";$("fL").value=v.l||"main";
  $("fS").value=v.s;$("fE").value=v.e;$("fTm").value=v.tm||"";$("fK").checked=!!v.k;$("fN").value=v.n||"";
  $("delete").hidden=!e;
- $("gst").textContent="";gHref();
+ eBase=e?vers[e.id]||"":"";gHref();chk();
  $("dlg").showModal();$("fT").focus();
 }
 
@@ -308,44 +309,119 @@ async function api(body){
 }
 async function load(){
  if(pending>0)return;                       // กำลังเขียนอยู่ — อย่าให้ผลโหลดเก่าทับงานที่เพิ่งแก้
- try{const j=await api({action:"list"});if(pending>0)return;events=(j.events||[]).filter(e=>e.s&&e.e);setStatus("ok");render()}
+ try{const j=await api({action:"list"});if(pending>0)return;events=(j.events||[]).filter(e=>e.s&&e.e);vers=Object.fromEntries(events.map(e=>[e.id,e.at||""]));setStatus("ok");render()}
  catch{setStatus("off");render()}
 }
 // ขอรหัสทีม (ครั้งแรกในเครื่องนี้) — เช็คกับเซิร์ฟเวอร์ก่อนจำ
+let wq=Promise.resolve(),gAfter=null,gDeny=false,vers={},eBase="",ackd="";   // vers = "แก้ล่าสุด" ของแต่ละงานที่รู้ล่าสุด · eBase = ฉบับตอนเปิดฟอร์ม
+const gOk=()=>!!(G&&G.x>Date.now()&&!gDeny);
+const cred=()=>gOk()?{gtoken:G.t}:{key:KEY};
 function ensureKey(){
- if(KEY)return Promise.resolve(true);
+ if(gOk()||KEY)return Promise.resolve(true);
  return new Promise(res=>{
-  const d=$("kdlg");$("kIn").value="";$("kErr").textContent="";
-  const done=v=>{d.close();res(v)};
+  const d=$("kdlg");$("kIn").value="";$("kErr").textContent=gDeny&&G?t("kDeny"):"";$("kG").hidden=!!(gDeny&&G);
+  const done=v=>{gAfter=null;d.close();res(v)};
   $("kNo").onclick=()=>done(false);
-  d.oncancel=()=>res(false);
+  d.oncancel=()=>{gAfter=null;res(false)};
+  $("kG").onclick=()=>{
+   gAfter=async()=>{
+    try{await api({action:"check",gtoken:G.t});done(true)}
+    catch(err){if(err.status===403){gDeny=true;$("kG").hidden=true}$("kErr").textContent=t(err.status===403?"kDeny":err.status===429?"kWait":"kNet")}
+   };
+   gLogin();
+  };
   $("kf").onsubmit=async ev=>{
    ev.preventDefault();const k=$("kIn").value;if(!k)return;
    try{await api({action:"check",key:k});KEY=k;store.set("key",k);done(true)}
    catch(err){$("kErr").textContent=err.status===401?t("kBad"):err.status===429?t("kWait"):t("kNet")}
   };
-  d.showModal();$("kIn").focus();
+  d.showModal();$("kG").hidden?$("kIn").focus():$("kG").focus();
  });
 }
-function lostKey(){KEY="";store.set("key","")}
-async function push(id,obj){
- const body=obj?{action:"set",key:KEY,id,event:{t:obj.t,b:obj.b,o:obj.o,l:obj.l,s:obj.s,e:obj.e,tm:obj.tm,k:obj.k,n:obj.n}}:{action:"delete",key:KEY,id};
- await api(body);
+function lostKey(st){
+ if(gOk()){if(st===403)gDeny=true;else gOut("lExp")}
+ else{KEY="";store.set("key","")}
 }
-async function write(id,obj,before,msg,own){
+async function push(id,obj){
+ const c={...cred(),id,base:vers[id]||""};
+ const j=await api(obj?{action:"set",...c,event:{t:obj.t,b:obj.b,o:obj.o,l:obj.l,s:obj.s,e:obj.e,tm:obj.tm,k:obj.k,n:obj.n}}:{action:"delete",...c});
+ if(obj&&j.event)vers[id]=j.event.at;else if(!obj)delete vers[id];
+}
+
+// ---------- เช็คงานทับ ----------
+const mins=x=>{const[h,m]=x.split(":").map(Number);return h*60+m};
+// ช่วงเวลาเป็นนาที · ไม่มีเวลา = null · งานในตารางไม่มีเวลาจบ นับ 1 ชม.
+function span(e){if(!e.tm)return null;const a=mins(e.tm),b=e.te?mins(e.te):a+60;return[a,b>a?b:b+1440]}
+// ทับ = วันทับกัน และ (ทั้งคู่มีเวลา: เวลาทับ · ไม่งั้น: คนเดียวกัน หรือ แบรนด์+เลเยอร์เดียวกัน / นัด Google แบรนด์เดียวกัน)
+function hits(a,b,ext){
+ if(a.s>b.e||b.s>a.e)return false;
+ const x=span(a),y=span(b);
+ if(x&&y){
+  if(ext&&b.s<b.e)return true;                      // นัดมีเวลาที่ยาวข้ามวัน = ไม่ว่างทั้งช่วง
+  return x[0]<y[1]&&y[0]<x[1];
+ }
+ if(ext)return!!a.b&&a.b===b.b;
+ const p=s=>sq(s||"");
+ return!!p(a.o)&&p(a.o)===p(b.o)||a.b===b.b&&a.l===b.l;
+}
+function clashes(id,o,own){
+ const inTeam=new Set(events.map(e=>e.id)),dup=new Set(events.map(e=>(e.b?"["+e.b+"] ":"")+e.t+"|"+e.s)),self=(o.b?"["+o.b+"] ":"")+o.t+"|"+o.s;
+ const ext=(G?own||gev:[]).concat(OWN?[]:tev).filter(g=>g.lc!==id&&!(g.lc&&inTeam.has(g.lc))&&!dup.has(g.t+"|"+g.s)&&g.t+"|"+g.s!==self);
+ return events.filter(e=>e.id!==id&&hits(o,e,false)).concat(ext.filter(e=>hits(o,e,true)));
+}
+const cName=e=>(e.tm?e.tm+(e.te?"–"+e.te:"")+" ":"")+e.t+(e.o?" ("+e.o+")":"")+(e.s===e.e?"":" "+e.s.slice(8)+"–"+e.e.slice(8));
+const cList=L=>L.slice(0,4).map(cName).join(" · ")+(L.length>4?" +"+(L.length-4):"");
+function chk(){                                        // โชว์ผลในฟอร์มทันทีที่แก้วัน/เวลา
+ ackd="";$("save").textContent=t("save");
+ if(!$("fS").value||!$("fE").value)return;
+ const L=clashes(editing,formEvent());
+ $("gst").style.color=L.length?"#d93025":"";$("gst").textContent=L.length?t("xHit")+" "+cList(L):t("xOk");
+}
+function keepForm(c,msg){                             // บันทึกไม่ผ่าน → เปิดฟอร์มคืน ที่พิมพ์ไว้ไม่หาย
+ openForm({id:c.id,...c.obj});$("delete").hidden=!events.some(x=>x.id===c.id);
+ $("gst").style.color="#d93025";$("gst").textContent=msg;
+}
+function conflictForm(c){                              // เปิดฟอร์มเดิมคืน พร้อมบอกฉบับที่คนอื่นแก้
+ const cur=events.find(x=>x.id===c.id);
+ openForm({id:c.id,...c.obj});eBase=vers[c.id]||"";$("delete").hidden=!cur;
+ $("gst").style.color="#d93025";$("gst").textContent=cur?t("xCon")+cName(cur)+" "+cur.s+" — "+t("xSave2"):t("xGone");
+}
+// ขั้นก่อนบันทึก: สิทธิ์ → โหลดล่าสุด → มีคนแก้ก่อนไหม → ทับงานไหนไหม · คืนงาน หรือ null ถ้ายังไม่ควรบันทึก
+let prepOn=false;
+async function prep(){
+ if(prepOn)return null;prepOn=true;
+ try{
+  let c=collect();if(!c||!await ensureKey())return null;
+  await load();c={...c,before:strip(events.find(x=>x.id===c.id))};
+  if((vers[c.id]||"")!==eBase){$("dlg").close();conflictForm(c);return null}
+  let own=null,bad=false;
+  if(G)try{own=await gFetch(c.obj.s,ymd(add(pd(c.obj.e),1)),()=>true)}catch{bad=true}
+  const L=clashes(c.id,c.obj,own),sig=JSON.stringify([c.obj.s,c.obj.e,c.obj.tm,c.obj.b,c.obj.o,c.obj.l,L.map(cName),bad]);
+  if((L.length||bad)&&ackd!==sig){
+   ackd=sig;$("gst").style.color="#d93025";$("gst").textContent=(L.length?t("xHit")+" "+cList(L):"")+(bad?(L.length?" · ":"")+t("xG"):"");
+   $("save").textContent=t("xSure");return null;
+  }
+  return c;
+ }finally{prepOn=false}
+}
+async function write(id,obj,before,msg,own,form){
  if(!await ensureKey())return false;
  const i=events.findIndex(x=>x.id===id);
  if(obj){const r={id,...obj};i<0?events.push(r):events[i]=r}else if(i>=0)events.splice(i,1);
  render();
- undoStack.push({id,before});if(undoStack.length>30)undoStack.shift();
+ const mine={id,before};undoStack.push(mine);if(undoStack.length>30)undoStack.shift();
  if(msg)toast(msg,true);
  pending++;
+ const turn=wq;let free;wq=new Promise(r=>free=r);await turn;      // เขียนทีละงาน เรียงคิว
  try{await push(id,obj);setStatus("ok")}
  catch(err){
-  if(err.status===401)lostKey();
-  setStatus("err");toast(err.status===401?t("kBad"):t("err"),false,7000);
-  pending--;await load();return false;       // ย้อนกลับเป็นข้อมูลจริงบนเซิร์ฟเวอร์
+  const why=t(err.status===409?"xStop":err.status===403?"kDeny":err.status===401?(gOk()?"lExp":"kBad"):"err");
+  if(err.status===401||err.status===403)lostKey(err.status);
+  undoStack=undoStack.filter(u=>u!==mine);
+  setStatus("err");toast(why,false,8000);
+  pending--;await load();if(form){if(err.status===409)conflictForm({id,obj});else keepForm({id,obj},why)}return false;       // ย้อนกลับเป็นข้อมูลจริงบนเซิร์ฟเวอร์
  }
+ finally{free()}
  pending--;if(!own)gFollow(id,obj);return true;
 }
 const strip=e=>{if(!e)return null;const{id,...r}=e;return r};
@@ -356,7 +432,7 @@ async function doUndo(){
  if(u.before){const r={id:u.id,...u.before};i<0?events.push(r):events[i]=r}else if(i>=0)events.splice(i,1);
  render();toast(t("undone"),false);
  pending++;
- try{await push(u.id,u.before)}catch(err){if(err.status===401)lostKey();setStatus("err");pending--;await load();return}
+ try{await push(u.id,u.before)}catch(err){if(err.status===401||err.status===403)lostKey(err.status);setStatus("err");toast(t(err.status===409?"xStop":"err"),false,7000);pending--;await load();return}
  pending--;gFollow(u.id,u.before);
 }
 
@@ -478,11 +554,11 @@ function gconv(x){
  if(!sd||!ed)return null;
  if(en.date||(en.dateTime||"").slice(11,16)==="00:00")ed=ymd(add(pd(ed),-1));
  if(ed<sd)ed=sd;
- const tm=st.dateTime?st.dateTime.slice(11,16):"";
+ const tm=st.dateTime?st.dateTime.slice(11,16):"",te=en.dateTime?en.dateTime.slice(11,16):"";
  const url=typeof x.htmlLink==="string"&&x.htmlLink.startsWith("https://")?x.htmlLink:"";
  const t=String(x.summary||"(ไม่มีชื่อ)");
  const b=(BRANDS.find(k=>sq(t).includes(sq(k[0])))||[""])[0];
- return{id:String(x.id||""),t,s:sd,e:ed,tm,url,b};
+ return{id:String(x.id||""),t,s:sd,e:ed,tm,te,url,b};
 }
 function gRange(){
  const[y,m]=S.ym,first=new Date(y,m,1),last=new Date(y,m+1,0);
@@ -501,7 +577,7 @@ function gUi(){
  if(own&&sOn&&(sErr||sN!=null))$("calnote").textContent+=" · "+(sErr?t("tErr"):tf("tNote",{n:sN}));
  if(!own&&tat&&tev.length)$("calnote").textContent+=" · "+tf("tAt",{t:hm(tat)});
 }
-function gOut(msg){G=null;OWN=false;sN=null;sErr=false;sst.set(null);gSeq++;gev=[];gat=0;gKey="";gerr=msg||"";gUi();render()}
+function gOut(msg){G=null;gDeny=false;OWN=false;sN=null;sErr=false;sst.set(null);gSeq++;gev=[];gat=0;gKey="";gerr=msg||"";gUi();render()}
 function gLogin(){
  const o=window.google?.accounts?.oauth2;
  if(!o){toast(t("lWait"),false);return}
@@ -509,7 +585,7 @@ function gLogin(){
   callback:r=>{
    if(r.error||!r.access_token){toast(t("lNo"),false,7000);return}
    if(!o.hasGrantedAllScopes(r,SCOPE)){toast(t("lScope"),false,8000);return}
-   G={t:r.access_token,x:Date.now()+(Number(r.expires_in||3600)-60)*1000};sst.set(G);gerr="";gKey="";gUi();render();
+   G={t:r.access_token,x:Date.now()+(Number(r.expires_in||3600)-60)*1000};sst.set(G);gerr="";gKey="";gDeny=false;gUi();render();if(gAfter)gAfter();
   },
   error_callback:e=>{if(e?.type!=="popup_closed")toast(t(e?.type==="popup_failed_to_open"?"lPop":"lNo"),false,7000)}});
  gTok.requestAccessToken({prompt:""});
@@ -549,7 +625,7 @@ async function gShare(force){
  const me=G,d=new Date();sAt=Date.now();
  try{
   const ev=await gFetch(ymd(add(d,-7)),ymd(add(d,61)),()=>G===me&&sOn);if(!ev)return;
-  const L=ev.filter(canShare).slice(0,300).map(e=>({t:e.t.slice(0,120),b:e.b,s:e.s,e:e.e,tm:e.tm}));
+  const L=ev.filter(canShare).slice(0,300).map(e=>({t:e.t.slice(0,120),b:e.b,s:e.s,e:e.e,tm:e.tm,te:e.te}));
   sN=(await api({action:"share",gtoken:me.t,events:L})).n;sErr=false;
  }catch{sErr=true}
  gUi();render();
@@ -597,9 +673,9 @@ async function gSync(id,obj,create){
 async function gFollow(id,obj){try{await gSync(id,obj,false)}catch{toast(t("lBad"),false,8000)}}
 async function gSend(){
  if(!$("f").reportValidity())return;
- const c=collect();if(!c||!await ensureKey())return;
+ const c=await prep();if(!c)return;
  $("dlg").close();
- if(!await write(c.id,c.obj,c.before,t("saved"),true))return;
+ if(!await write(c.id,c.obj,c.before,t("saved"),true,true))return;
  try{const r=await gSync(c.id,c.obj,true);toast(t(r||"lBad"),false)}catch{toast(t("lBad"),false,8000)}
 }
 async function snapshotPicture(){
@@ -635,7 +711,7 @@ $("gmonth").onclick=icsMonth;
 $("gteam").onclick=gTeam;
 $("glog").onclick=()=>G?gOut():gLogin();
 $("gcal").onclick=ev=>{if(G){ev.preventDefault();gSend()}};
-$("f").addEventListener("input",gHref);$("f").addEventListener("change",gHref);
+for(const x of["input","change"])$("f").addEventListener(x,ev=>{gHref();if(/^f(S|E|Tm|Br|O|L)$/.test(ev.target.id))chk()});
 $("gshow").onclick=()=>{if(OKEY&&gat)oClear();else oAsk()};
 $("undo").onclick=doUndo;
 $("shotX").onclick=()=>$("shot").close();
@@ -647,9 +723,8 @@ $("delete").onclick=()=>{
 };
 $("f").onsubmit=async ev=>{
  ev.preventDefault();
- const c=collect();if(!c)return;
- if(!await ensureKey())return;               // ขอรหัสก่อนปิดฟอร์ม ถ้ายกเลิกข้อมูลที่กรอกยังอยู่
- $("dlg").close();write(c.id,c.obj,c.before,t("saved"));
+ const c=await prep();if(!c)return;
+ $("dlg").close();write(c.id,c.obj,c.before,t("saved"),false,true);
 };
 $("cal").onclick=e=>{
  if(e.target.closest(".gev"))return;
@@ -673,7 +748,7 @@ $("cal").addEventListener("drop",e=>{
  const len=diff(ev.s,ev.e),s=ymd(add(pd(c.dataset.date),-drag.off));
  const obj={...strip(ev),s,e:ymd(add(pd(s),len)),l:c.dataset.row,at:Date.now()};
  if(obj.s===ev.s&&obj.l===ev.l)return;
- write(ev.id,obj,strip(ev),t("moved"));
+ const hit=clashes(ev.id,obj);write(ev.id,obj,strip(ev),hit.length?t("xMove")+cList(hit):t("moved"));
 });
 addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key==="z"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();doUndo()}});
 
