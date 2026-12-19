@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>ท่อระบบ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<!-- หน้าเปล่า: ไม่มีข้อมูลในไฟล์นี้ ข้อมูลทั้งหมดมาหลังใส่รหัสถูก · ใส่ข้อความด้วย textContent เท่านั้น -->
+<style>
+:root{
+  --paper:#f6f4f1; --card:#fff; --ink:#1b1714; --muted:#6a6159; --line:#e2dcd4; --accent:#e2590f;
+  --ok:#1c7f4b; --okb:#e4f3ea; --warn:#8f5b00; --warnb:#fdf0d0; --warnp:#e0a21b; --bad:#b3261e; --badb:#fde7e4; --badp:#d93a2f;
+  --off:#6a6159; --offb:#efebe6; --offp:#c3bab0; --okp:#39a56b;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#141210; --card:#1f1c19; --ink:#f3eee8; --muted:#ada297; --line:#38322c; --accent:#ff7a33;
+  --ok:#7ad3a1; --okb:#17301f; --warn:#f2c464; --warnb:#372a0e; --warnp:#d99a1c; --bad:#ff9d93; --badb:#421a16; --badp:#e4564a;
+  --off:#ada297; --offb:#2a2622; --offp:#574f47; --okp:#37925f;
+}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif}
+.wrap{max-width:1320px;margin:0 auto;padding:20px 20px 72px}
+h1,h2,h3{font-family:"Bai Jamjuree",sans-serif;margin:0;line-height:1.25}
+h1{font-size:26px}
+h2{font-size:18px}
+.note{color:var(--muted);font-size:14px}
+button,.btn{font:500 15px/1.2 "IBM Plex Sans Thai",sans-serif;padding:11px 16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top .acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.keybox{max-width:440px;margin:32px auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:12px}
+.keybox input[type=password]{font:inherit;padding:11px 12px;min-height:44px;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.err{color:var(--bad);font-size:14px}
+.stale{background:var(--warnb);color:var(--warn);border-radius:10px;padding:12px 14px;margin-top:14px;font-weight:500}
+
+/* สรุปบนสุด */
+.sum{display:grid;grid-template-columns:minmax(230px,300px) 1fr;gap:24px;margin:20px 0 28px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.big{font:700 34px/1.2 "Bai Jamjuree",sans-serif}
+.sum.s-bad .big{color:var(--bad)} .sum.s-warn .big{color:var(--warn)} .sum.s-ok .big{color:var(--ok)}
+.counts{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;color:var(--muted)}
+.counts b{color:var(--ink)}
+.todo{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:8px}
+.todo button{width:100%;text-align:left;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 12px}
+.todo .w{font-size:13px;color:var(--muted);white-space:nowrap}
+
+.dot{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font:700 13px/1 system-ui;color:#fff;flex:none}
+.dot.s-ok{background:var(--okp)} .dot.s-warn{background:var(--warnp);color:#241a00} .dot.s-bad{background:var(--badp)}
+.dot.s-unknown,.dot.s-skip{background:var(--offp);color:var(--ink)}
+
+/* สายท่อ */
+.lh{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.line{margin:0 0 30px}
+.net{position:relative;display:grid;grid-auto-rows:minmax(84px,auto);gap:14px 52px}
+.net svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.net path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.net .o{stroke:var(--line);stroke-width:14} .net .i{stroke-width:8}
+.i.s-ok{stroke:var(--okp)} .i.s-warn{stroke:var(--warnp)} .i.s-bad{stroke:var(--badp)} .i.s-unknown,.i.s-skip{stroke:var(--offp)}
+.node{position:relative;z-index:1;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-content:center;align-items:center;text-align:left;width:100%;min-width:0;min-height:0;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-weight:400;line-height:1.4}
+.node .nm{font-weight:600;font-size:15px;overflow-wrap:anywhere}
+.node .st{grid-column:2;font-size:13px;color:var(--muted)}
+.node.s-bad{border-color:var(--badp);background:var(--badb)} .node.s-bad .st{color:var(--bad);font-weight:600}
+.node.s-warn{border-color:var(--warnp);background:var(--warnb)} .node.s-warn .st{color:var(--warn);font-weight:600}
+.node.s-unknown,.node.s-skip{background:var(--offb);border-style:dashed;border-color:var(--offp)}
+.node:hover{border-color:var(--ink)}
+
+/* รายละเอียด */
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:min(520px,100vw);max-width:none;height:100dvh;max-height:none;margin:0 0 0 auto;box-shadow:-12px 0 40px #0004}
+dialog::backdrop{background:#0007}
+.dw{padding:18px 22px 40px}
+.dt{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+.dt h2{font-size:22px;outline:none}
+.pill{display:inline-flex;gap:8px;align-items:center;border-radius:999px;padding:5px 14px 5px 6px;font-weight:600;font-size:14px;margin:10px 0 0}
+.pill.s-ok{background:var(--okb);color:var(--ok)} .pill.s-warn{background:var(--warnb);color:var(--warn)} .pill.s-bad{background:var(--badb);color:var(--bad)} .pill.s-unknown,.pill.s-skip{background:var(--offb);color:var(--off)}
+.sec{margin-top:20px} .sec h3{font-size:15px;color:var(--muted);margin-bottom:4px;font-weight:600} .sec p{margin:0;overflow-wrap:anywhere}
+.sure{font-size:13px;color:var(--muted);margin-top:4px!important}
+ol{margin:4px 0 0;padding-left:24px} ol li{margin:6px 0}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ask{background:var(--offb);border-radius:10px;padding:12px 14px;margin-top:6px;user-select:all;overflow-wrap:anywhere}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:15px} .facts dt{color:var(--muted)} .facts dd{margin:0}
+details{margin-top:22px;border-top:1px solid var(--line);padding-top:12px} summary{cursor:pointer;color:var(--muted);font-size:14px;min-height:32px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px;background:var(--offb);padding:10px;border-radius:8px}
+
+@media (max-width:860px){
+  .wrap{padding:16px 14px 60px}
+  h1{font-size:23px} .big{font-size:29px}
+  .sum{grid-template-columns:1fr;gap:16px;padding:16px}
+  .todo{grid-template-columns:1fr}
+  .net{display:flex;flex-direction:column;gap:12px}
+  .node{width:auto;margin-left:calc(var(--d)*26px)}
+  .net .o{stroke-width:11} .net .i{stroke-width:6}
+  .dw{padding:16px 16px 40px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>ท่อระบบ</h1>
+    <div class="acts" id="acts" hidden>
+      <span class="note" id="age" aria-live="off"></span>
+      <button type="button" id="breload">ตรวจใหม่</button>
+      <button type="button" id="bout">ออก</button>
+    </div>
+  </header>
+
+  <form class="keybox" id="kf" autocomplete="off">
+    <label for="kin">ใส่รหัสเพื่อดู</label>
+    <input id="kin" type="password" autocomplete="current-password" required>
+    <label class="note"><input type="checkbox" id="krem" checked> จำในเครื่องนี้</label>
+    <button class="primary" type="submit" id="kgo" style="justify-content:center">เปิด</button>
+    <div class="err" id="kerr" role="alert"></div>
+  </form>
+
+  <main id="app" hidden>
+    <div class="stale" id="stale" role="status" hidden></div>
+    <section class="sum" id="sum" aria-label="สรุป">
+      <div><div class="big" id="big"></div><div class="counts" id="counts"></div></div>
+      <div id="todobox"><h2 id="todoh"></h2><ul class="todo" id="todo"></ul></div>
+    </section>
+    <div id="lines"></div>
+  </main>
+</div>
+
+<dialog id="dlg" aria-labelledby="dname"><div class="dw">
+  <div class="dt"><h2 id="dname" tabindex="-1"></h2><button type="button" id="dx">ปิด</button></div>
+  <div id="dbody"></div>
+</div></dialog>
+
+<script>
+"use strict";
+const API="https://66-42-59-215.sslip.io/refresh/pipe", LS="pipe_key", EVERY=60000;
+const MARK={ok:"✓",warn:"!",bad:"✕",unknown:"?",skip:"–"};
+const WORD={ok:"ปกติ",warn:"ควรดู",bad:"พัง",unknown:"ยังตรวจไม่ได้",skip:"ไม่ต้องทำอะไร"};
+const WHO={me:"กดเองได้",boss:"สั่งหัวหน้า",site:"ต้องไปที่เครื่อง"};
+const MON=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let KEY=store.get(LS)||"", DATA=null, OPEN=null, busy=false, failed="";
+
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function dot(s){const d=el("span","dot s-"+s,MARK[s]);d.setAttribute("aria-hidden","true");return d}
+const bkk=d=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Bangkok"}).format(d);
+function when(iso){
+  if(!iso)return "";
+  const [d,t]=[iso.slice(0,10),iso.slice(11,16)], n=Date.now(), D=86400000;
+  const day=d===bkk(n)?"วันนี้":d===bkk(n-D)?"เมื่อวาน":d===bkk(n+D)?"พรุ่งนี้":+d.slice(8)+" "+MON[+d.slice(5,7)-1];
+  return day+" "+t+" น.";
+}
+function ago(ms){const s=Math.max(0,Math.round(ms/1000));return s<60?s+" วินาที":s<3600?Math.floor(s/60)+" นาที":s<86400?Math.floor(s/3600)+" ชั่วโมง":Math.floor(s/86400)+" วัน"}
+const label=n=>n.s==="bad"||n.s==="warn"?WORD[n.s]+(n.tag?" · "+n.tag:""):n.tag||WORD[n.s];
+
+async function load(){
+  if(busy||!KEY)return false;
+  busy=true; $("breload").textContent="กำลังตรวจ…";
+  try{
+    const ac=new AbortController(), to=setTimeout(()=>ac.abort(),45000);
+    let r,j;
+    try{
+      r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:KEY}),cache:"no-store",signal:ac.signal});
+      j=await r.json().catch(()=>({}));
+    }catch(e){ return fail("ต่อระบบกลางไม่ได้ อาจเป็นเน็ตเครื่องนี้ หรือเซิร์ฟเวอร์กลางดับ"); }
+    finally{ clearTimeout(to); }
+    if(r.status===401){ lock(); $("kerr").textContent="รหัสไม่ถูกต้อง"; return false; }
+    if(!r.ok||!j.ok) return fail(j.error||"โหลดไม่ได้ ("+r.status+")");
+    failed=""; DATA=j; render(); return true;
+  }finally{ busy=false; $("breload").textContent="ตรวจใหม่"; }
+}
+function fail(m){ failed=m; if(DATA) tick(); else $("kerr").textContent=m; return false; }
+function lock(){ store.del(LS); KEY=""; DATA=null; failed=""; if($("dlg").open)$("dlg").close(); $("lines").replaceChildren(); $("todo").replaceChildren(); $("app").hidden=$("acts").hidden=true; $("kf").hidden=false; $("kin").value=""; }
+
+function tick(){
+  if(!DATA)return;
+  const a=Date.now()-Date.parse(DATA.at);
+  $("age").textContent="ตรวจเมื่อ "+ago(a)+"ก่อน";
+  const old=a>5*60000;
+  $("stale").hidden=!(failed||old);
+  $("stale").textContent=(failed||"ข้อมูลไม่อัปเดต")+" · สีที่เห็นเป็นของ "+ago(a)+"ก่อน อาจไม่ตรงกับตอนนี้";
+}
+
+function render(){
+  $("kf").hidden=true; $("app").hidden=$("acts").hidden=false;
+  const N=DATA.nodes, by=s=>N.filter(n=>n.s===s).length, b=by("bad"), w=by("warn");
+  $("sum").className="sum s-"+(b?"bad":w?"warn":"ok");
+  $("big").textContent=b?"พัง "+b+" จุด":w?"ไม่มีจุดพัง":"ปกติทุกจุดที่ตรวจได้";
+  $("counts").replaceChildren(...[["ควรดู",w],["ปกติ",by("ok")],["ยังตรวจไม่ได้",by("unknown")],["ไม่ต้องทำอะไร",by("skip")]].map(([t,c])=>{const s=el("span",null,t+" ");s.append(el("b",null,c));return s}));
+  const todo=N.filter(n=>n.s==="bad"||n.s==="warn").sort((x,y)=>(x.s==="bad"?0:1)-(y.s==="bad"?0:1)||x.pri-y.pri);
+  $("todobox").hidden=!todo.length; $("todoh").textContent="ต้องแก้ "+todo.length+" เรื่อง เรียงตามความสำคัญ";
+  $("todo").replaceChildren(...todo.map(n=>{const li=el("li"),bt=el("button");bt.type="button";bt.append(dot(n.s),el("span",null,n.name),el("span","w",WHO[n.who]||""));bt.onclick=()=>show(n.id,true);li.append(bt);return li}));
+
+  const keep=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.id:null;
+  $("lines").replaceChildren(...DATA.lines.map(L=>line(L,N.filter(n=>n.line===L.id))));
+  if(keep&&!$("dlg").open){const f=document.querySelector('[data-id="'+CSS.escape(keep)+'"]');if(f)f.focus({preventScroll:true})}
+  draw(); tick();
+  if(OPEN&&$("dlg").open) fill(OPEN);
+}
+
+/* วางจุดเป็นต้นไม้: ต้นทางซ้าย ปลายทางขวา · มือถือเรียงลงล่าง ย่อหน้าตามชั้น */
+function line(L,ns){
+  const s=el("section","line"), h=el("div","lh"), ids=new Set(ns.map(n=>n.id)), par=n=>n.after.find(a=>ids.has(a));
+  const worst=["bad","warn","ok","unknown","skip"].find(x=>ns.some(n=>n.s===x));
+  h.append(dot(worst),el("h2",null,L.name)); s.append(h);
+  const net=el("div","net"); net.append(document.createElementNS("http://www.w3.org/2000/svg","svg"));
+  let row=1, depth=0;
+  const put=(n,d)=>{
+    depth=Math.max(depth,d); const my=row;
+    const b=el("button","node s-"+n.s); b.type="button"; b.dataset.id=n.id; b.dataset.par=par(n)||""; b.dataset.s=n.s;
+    b.style.gridColumn=d+1; b.style.gridRow=my; b.style.setProperty("--d",d);
+    b.append(dot(n.s),el("span","nm",n.name),el("span","st",label(n))); b.onclick=()=>show(n.id);
+    net.append(b);
+    const kids=ns.filter(k=>par(k)===n.id); kids.forEach((k,i)=>{ if(i)row++; put(k,d+1); });
+  };
+  ns.filter(n=>!par(n)).forEach((n,i)=>{ if(i)row++; put(n,0); });
+  /* สายที่ไม่มีลูกต่อ (ชั้นเดียว) ให้เรียงเต็มแถว ไม่ปล่อยที่ว่างด้านขวา */
+  const cols=Math.max(depth+1,4);
+  const solo=ns.filter(n=>!par(n)&&!ns.some(k=>par(k)===n.id));
+  if(solo.length>1){
+    const used=ns.length-solo.length?Math.max(...[...net.querySelectorAll(".node")].filter(b=>!solo.some(n=>n.id===b.dataset.id)).map(b=>+b.style.gridRow)):0;
+    [...net.querySelectorAll(".node")].filter(b=>!solo.some(n=>n.id===b.dataset.id)).map(b=>+b.style.gridRow).filter((v,i,a)=>a.indexOf(v)===i).sort((x,y)=>x-y)
+      .forEach((r,i)=>net.querySelectorAll(".node").forEach(b=>{if(!b.dataset.mv&&+b.style.gridRow===r&&!solo.some(n=>n.id===b.dataset.id)){b.style.gridRow=i+1;b.dataset.mv="1"}}));
+    const base=used?new Set([...net.querySelectorAll(".node[data-mv]")].map(b=>b.style.gridRow)).size:0;
+    solo.forEach((n,i)=>{const b=net.querySelector('[data-id="'+n.id+'"]');b.style.gridRow=base+1+Math.floor(i/cols);b.style.gridColumn=i%cols+1;net.append(b)});
+  }
+  net.style.gridTemplateColumns="repeat("+cols+",minmax(0,1fr))";
+  s.append(net); return s;
+}
+
+function draw(){
+  const phone=matchMedia("(max-width:860px)").matches;
+  document.querySelectorAll(".net").forEach(net=>{
+    const svg=net.querySelector("svg"), o=net.getBoundingClientRect(), out=[];
+    net.querySelectorAll(".node").forEach(c=>{
+      if(!c.dataset.par)return;
+      const p=net.querySelector('[data-id="'+c.dataset.par+'"]').getBoundingClientRect(), k=c.getBoundingClientRect(), y2=k.top-o.top+k.height/2, x2=k.left-o.left;
+      let d;
+      if(phone){ const x=p.left-o.left+13; d=`M${x} ${p.bottom-o.top}V${y2-9}Q${x} ${y2} ${x+9} ${y2}H${x2}`; }
+      else{
+        const x1=p.right-o.left, y1=p.top-o.top+p.height/2, m=x1+(x2-x1)/2;
+        d=Math.abs(y2-y1)<4?`M${x1} ${y1}H${x2}`:`M${x1} ${y1}H${m-10}Q${m} ${y1} ${m} ${y1+10}V${y2-10}Q${m} ${y2} ${m+10} ${y2}H${x2}`;
+      }
+      out.push([d,c.dataset.s]);
+    });
+    const P=(d,c)=>{const e=document.createElementNS("http://www.w3.org/2000/svg","path");e.setAttribute("d",d);e.setAttribute("class",c);return e};
+    const rank={skip:0,unknown:1,ok:2,warn:3,bad:4}; out.sort((a,b)=>rank[a[1]]-rank[b[1]]);
+    svg.replaceChildren(...out.map(x=>P(x[0],"o")),...out.map(x=>P(x[0],"i s-"+x[1])));
+  });
+}
+
+function show(id,scroll){
+  OPEN=id; fill(id);
+  if(scroll){const n=document.querySelector('.node[data-id="'+CSS.escape(id)+'"]');if(n)n.scrollIntoView({block:"center"})}
+  if(!$("dlg").open)$("dlg").showModal();
+  $("dlg").scrollTop=0; $("dname").focus({preventScroll:true});
+}
+function fill(id){
+  const n=DATA.nodes.find(x=>x.id===id); if(!n)return;
+  const B=$("dbody"), opened=!!B.querySelector("details[open]"); $("dname").textContent=n.name;
+  const pill=el("div","pill s-"+n.s); pill.append(dot(n.s),el("span",null,label(n)));
+  const sec=(t,...c)=>{const s=el("div","sec");s.append(el("h3",null,t),...c);return s};
+  const out=[pill,sec("อาการ",el("p",null,n.now))];
+  if(n.up){const u=DATA.nodes.find(x=>x.id===n.up), b=el("button",null,"ไปดู “"+u.name+"”");b.type="button";b.onclick=()=>show(u.id,true);const d=el("div","links");d.append(b);out.push(d)}
+  if(n.why){const a=[el("p",null,n.why)];if(n.sure!=null)a.push(el("p","sure",n.sure?"ยืนยันแล้ว":"ยังไม่ยืนยัน เป็นข้อสันนิษฐาน"));out.push(sec("สาเหตุ",...a))}
+  if(n.hit&&n.s!=="ok")out.push(sec(n.s==="bad"||n.s==="warn"?"กระทบอะไร":"ถ้าพังจะกระทบอะไร",el("p",null,n.hit)));
+  if(n.fix.length){const o=el("ol");n.fix.forEach(f=>o.append(el("li",null,f)));out.push(sec("วิธีแก้"+(WHO[n.who]?" · "+WHO[n.who]:""),o))}
+  if(n.links.length){const d=el("div","links");n.links.forEach(([t,u])=>{if(!/^https:\/\//.test(u))return;const a=el("a","btn",t);a.href=u;a.target="_blank";a.rel="noopener noreferrer";d.append(a)});out.push(d)}
+  if(n.ask){
+    const q=el("div","ask",n.ask), c=el("button","primary","ก๊อปข้อความ"); c.type="button";
+    c.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(n.ask);ok=true}catch(e){const r=document.createRange();r.selectNodeContents(q);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+      c.textContent=ok?"ก๊อปแล้ว":"เลือกข้อความไว้แล้ว กดก๊อปเอง";setTimeout(()=>{c.textContent="ก๊อปข้อความ"},2500)};
+    const d=el("div","links");d.append(c);out.push(sec("ข้อความส่งให้หัวหน้า",q,d));
+  }
+  const f=el("dl","facts"), add=(t,v)=>{if(v)f.append(el("dt",null,t),el("dd",null,v))};
+  add("อยู่ที่",n.where);add("ทำงาน",n.every);add("ล่าสุด",when(n.last));add("รอบถัดไป",when(n.next));
+  const ups=n.after.map(a=>DATA.nodes.find(x=>x.id===a)).filter(Boolean).map(x=>x.name).join(", ");add("ต่อจาก",ups);
+  out.push(sec("ข้อมูลงาน",f));
+  if(n.tech){const d=el("details");d.open=opened;d.append(el("summary",null,"รายละเอียดสำหรับช่าง"),el("pre",null,n.tech));out.push(d)}
+  B.replaceChildren(...out);
+}
+
+$("kf").onsubmit=async e=>{e.preventDefault();$("kerr").textContent="";KEY=$("kin").value.trim();const g=$("kgo");g.disabled=true;g.textContent="กำลังเปิด…";
+  if(await load()){ if($("krem").checked)store.set(LS,KEY); $("kin").value=""; } g.disabled=false;g.textContent="เปิด";};
+$("breload").onclick=load; $("bout").onclick=lock; $("dx").onclick=()=>$("dlg").close();
+$("dlg").onclose=()=>{const id=OPEN;OPEN=null;const n=id&&document.querySelector('.node[data-id="'+CSS.escape(id)+'"]');if(n)n.focus({preventScroll:true})};
+$("dlg").onclick=e=>{if(e.target===$("dlg"))$("dlg").close()};
+setInterval(tick,1000); setInterval(()=>{if(!document.hidden)load()},EVERY);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&DATA&&Date.now()-Date.parse(DATA.at)>EVERY)load()});
+let rz;addEventListener("resize",()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(draw)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+if(KEY)load();
+</script>
+</body>
+</html>
