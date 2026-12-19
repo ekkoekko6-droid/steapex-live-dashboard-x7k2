@@ -115,7 +115,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px;background:var(
   </header>
 
   <form class="keybox" id="kf" autocomplete="off">
-    <label for="kin">ใส่รหัสเพื่อดู</label>
+    <label for="kin">ใส่รหัสของหน้าท่อระบบ</label>
     <input id="kin" type="password" autocomplete="current-password" required>
     <label class="note"><input type="checkbox" id="krem" checked> จำในเครื่องนี้</label>
     <button class="primary" type="submit" id="kgo" style="justify-content:center">เปิด</button>
@@ -140,7 +140,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px;background:var(
 
 <script>
 "use strict";
-const API="https://66-42-59-215.sslip.io/refresh/pipe", LS="pipe_key", EVERY=60000;
+const API="https://66-42-59-215.sslip.io/refresh/pipe", LS="pipe_key2", EVERY=60000;
 const MARK={ok:"✓",warn:"!",bad:"✕",unknown:"?",skip:"–"};
 const WORD={ok:"ปกติ",warn:"ควรดู",bad:"พัง",unknown:"ยังตรวจไม่ได้",skip:"ไม่ต้องทำอะไร"};
 const MON=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
