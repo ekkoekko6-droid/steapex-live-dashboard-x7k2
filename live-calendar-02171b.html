@@ -65,6 +65,8 @@ h1{font-size:clamp(30px,4vw,42px);line-height:1.05;margin:0}
 .ev{z-index:1;margin:4px 0;align-self:start;border:0;border-left:4px solid var(--c);border-radius:8px;padding:6px 9px;text-align:left;font-size:14px;line-height:1.3;background:color-mix(in srgb,var(--c) 15%,var(--card));color:var(--ink);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:grab}
 .ev b{font-weight:650}.ev span{color:var(--mute);font-size:13px;margin-left:6px}
 .ev i{font-style:normal;color:#1a73e8;font-weight:700;margin-right:4px}
+.ev.gev{cursor:pointer;text-decoration:none;display:block;border-left-style:dotted}
+.rl.g{border-left-color:#1a73e8}
 .ev.cont-l{border-top-left-radius:0;border-bottom-left-radius:0;border-left-style:dashed}
 body.drag .ev{pointer-events:none}
 .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:var(--mute)}
@@ -111,7 +113,7 @@ dialog .chk input{min-height:auto;width:20px;height:20px}
       <select id="fb" aria-label="Brand"></select>
       <input id="q" type="search" placeholder="ค้นหางาน / คน" aria-label="Search">
     </div>
-    <p class="calnote" id="calnote"></p>
+    <p class="calnote"><span id="calnote"></span> <button class="btn cal" id="gshow" type="button" data-i="gShow">🔒 นัดของฉัน</button></p>
     <div class="scroll"><div id="cal"></div></div>
     <div class="legend" id="legend"></div>
     <p class="empty" id="empty" hidden></p>
@@ -151,6 +153,17 @@ dialog .chk input{min-height:auto;width:20px;height:20px}
   </form>
 </dialog>
 
+<dialog id="odlg">
+  <form id="of" method="dialog">
+    <h2 data-i="oT">ใส่รหัสส่วนตัวเพื่อดูนัด</h2>
+    <p class="gst" data-i="oH">คนละรหัสกับรหัสทีม · คนที่ไม่มีรหัสจะไม่เห็นนัด</p>
+    <label class="full"><span data-i="oL">รหัสส่วนตัว</span><input id="oIn" type="password" autocomplete="off" required></label>
+    <label class="chk full"><input id="oRem" type="checkbox"><span data-i="oRem">จำรหัสไว้ในเครื่องนี้</span></label>
+    <p class="gst" id="oErr" style="color:#d93025"></p>
+    <div class="acts"><button class="btn pri" value="ok" data-i="kOk">ตกลง</button><button class="btn" id="oNo" type="button" data-i="cancel">ยกเลิก</button></div>
+  </form>
+</dialog>
+
 <dialog id="shot"><div><b data-i="shotT">กดค้างหรือคลิกขวาที่รูปเพื่อบันทึก</b><img id="shotImg" alt="Calendar picture"><button class="btn" id="shotX" type="button" data-i="close">ปิด</button></div></dialog>
 
 <div id="toast"><span id="tmsg"></span><button id="undo" data-i="undo">เลิกทำ</button></div>
@@ -165,7 +178,7 @@ const T={
   calOn:"📅 กด \"เพิ่มลง Google Calendar\" ในหน้าแก้ไขแต่ละงาน หรือดาวน์โหลดทั้งเดือนเป็นไฟล์ .ics แล้วนำเข้าที่ Google Calendar → การตั้งค่า → นำเข้า (งานที่นำเข้าแล้วไม่ตามแก้อัตโนมัติ)",
   icsDone:"ดาวน์โหลดแล้ว {n} งาน",gNone:"เดือนนี้ไม่มีงานให้ดาวน์โหลด",
   kT:"ใส่รหัสทีมเพื่อแก้ตาราง",kH:"ดูตารางได้โดยไม่ต้องใส่รหัส · รหัสใช้เฉพาะตอนเพิ่ม / แก้ / ลบงาน และจำไว้ในเครื่องนี้",kL:"รหัสทีม",kOk:"ตกลง",kBad:"รหัสไม่ถูกต้อง",kWait:"ใส่รหัสผิดหลายครั้ง รอ 15 นาที",kNet:"ติดต่อเซิร์ฟเวอร์ไม่ได้",
-  bL:"แบรนด์",oL:"ผู้รับผิดชอบ",lL:"เลเยอร์",
+  bL:"แบรนด์",oL:"ผู้รับผิดชอบ",lL:"เลเยอร์",gRow:"📅 ปฏิทินของฉัน",gShow:"🔒 นัดของฉัน",gHide:"ซ่อนนัดของฉัน",oT:"ใส่รหัสส่วนตัวเพื่อดูนัด",oH:"คนละรหัสกับรหัสทีม · คนที่ไม่มีรหัสจะไม่เห็นนัด",oL:"รหัสส่วนตัว",oRem:"จำรหัสไว้ในเครื่องนี้",oNot:"ยังไม่ได้ตั้งลิงก์ปฏิทินหรือรหัส",gLoad:"กำลังดึงนัดจาก Google Calendar…",gAt:"นัดของฉันอัปเดตเองทุก 5 นาที · ล่าสุด {t} · เห็นย้อนหลัง 7 วัน ถึงล่วงหน้า 60 วัน",
   days:["จ.","อ.","พ.","พฤ.","ศ.","ส.","อา."],mon:["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."]},
  en:{title:"Live team calendar",dl:"⬇ Download picture",add:"+ Add item",fT:"Title",fB:"Brand",fO:"Owner",fL:"Layer",fS:"Start",fE:"End",fTm:"Time",fK:"Key date (show in day header)",fN:"Note",save:"Save",cancel:"Cancel",delete:"Delete",undo:"Undo",close:"Close",shotT:"Long-press or right-click the picture to save it",
   q:"Search items / people",allB:"All brands",newH:"New item",editH:"Edit item",load:"Loading…",ok:"Synced with team",off:"Cannot connect — showing last loaded data",slow:"Slow to load — try refreshing",err:"Could not save",
@@ -174,7 +187,7 @@ const T={
   calOn:"📅 Press \"Add to Google Calendar\" inside each item, or download the whole month as an .ics file and import it in Google Calendar → Settings → Import (imported items do not follow later edits)",
   icsDone:"Downloaded {n} items",gNone:"Nothing to download this month",
   kT:"Enter the team password to edit",kH:"Anyone can view the calendar · the password is only needed to add / edit / delete, and is remembered on this device",kL:"Team password",kOk:"OK",kBad:"Wrong password",kWait:"Too many wrong tries — wait 15 minutes",kNet:"Cannot reach the server",
-  bL:"Brand",oL:"Owner",lL:"Layer",
+  bL:"Brand",oL:"Owner",lL:"Layer",gRow:"📅 My calendar",gShow:"🔒 My events",gHide:"Hide my events",oT:"Enter your private password",oH:"This is not the team password · nobody else sees these events",oL:"Private password",oRem:"Remember on this device",oNot:"The calendar link or password is not set yet",gLoad:"Loading Google Calendar…",gAt:"My events refresh every 5 minutes · last {t} · from 7 days back to 60 days ahead",
   days:["MON","TUE","WED","THU","FRI","SAT","SUN"],mon:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]}
 };
 const LAYERS=[["main","Main campaign","แคมเปญหลัก"],["promo","Promotions","โปรโมชัน"],["live","Live schedule","ตารางไลฟ์"],["kol","KOL & Affiliate","KOL & Affiliate"],["content","Content","คอนเทนต์"],["ops","Operation","Operation"]];
@@ -194,6 +207,9 @@ const now=new Date();
 let S={lang:store.get("lang","th"),brand:store.get("brand",""),q:"",ym:store.get("ym",[now.getFullYear(),now.getMonth()])};
 const API="https://66-42-59-215.sslip.io/refresh/live-calendar";
 let events=[],status="load",editing=null,undoStack=[],drag=null,KEY=store.get("key",""),pending=0;
+const OAPI="https://66-42-59-215.sslip.io/refresh/owner-calendar";
+const ols={get(){try{return localStorage.getItem("owncal_key")||""}catch{return""}},set(v){try{v?localStorage.setItem("owncal_key",v):localStorage.removeItem("owncal_key")}catch{}}};
+let gev=[],gerr="",gat=0,OKEY=ols.get();
 const t=k=>T[S.lang][k]??k;
 const tf=(k,o)=>t(k).replace(/\{(\w+)\}/g,(_,x)=>o[x]);
 const nm=a=>S.lang==="th"?a[2]:a[1];
@@ -208,7 +224,7 @@ function applyLang(){
  document.querySelectorAll("#lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===S.lang));
  $("fBr").innerHTML=BRANDS.map(b=>`<option>${esc(b[0])}</option>`).join("");
  $("fL").innerHTML=LAYERS.map(l=>`<option value="${l[0]}">${esc(nm(l))}</option>`).join("");
- $("calnote").textContent=t("calOn");setStatus(status);render();
+ oUi();setStatus(status);render();
 }
 function match(e){
  if(S.brand&&e.b!==S.brand)return false;
@@ -221,6 +237,8 @@ function render(){
  $("mlabel").textContent=y+"-"+pad(m+1);
  $("fb").innerHTML=`<option value="">${esc(t("allB"))}</option>`+BRANDS.map(b=>`<option${S.brand===b[0]?" selected":""}>${esc(b[0])}</option>`).join("");
  const rows=LAYERS;
+ const linked=new Set(events.map(e=>(e.b?"["+e.b+"] ":"")+e.t+"|"+e.s));   // งานที่กดเพิ่มลงปฏิทินแล้ว ไม่ต้องขึ้นซ้ำ
+ const gvis=gev.filter(g=>!linked.has(g.t+"|"+g.s)&&(!S.brand||g.t.toLowerCase().includes(S.brand.toLowerCase()))&&(!S.q||g.t.toLowerCase().includes(S.q.toLowerCase())));
  const vis=events.filter(match);
  const today=ymd(new Date()),mon=T[S.lang].mon,dn=T[S.lang].days;
  let ws=add(first,-((first.getDay()+6)%7)),w=1,h="";
@@ -233,6 +251,7 @@ function render(){
    h+=`<div class="day${d.getMonth()!==m?" out":""}${dk[i]===today?" today":""}"><div class="dn">${dn[i]}</div><div class="dd">${d.getDate()}${d.getDate()===1||i===0&&d.getMonth()!==m?` <small>${mon[d.getMonth()]}</small>`:""}</div>${keys.map(e=>`<button class="key" data-id="${esc(e.id)}" style="--c:${bc(e.b)}">${esc(e.t)}</button>`).join("")}</div>`;
   });
   h+="</div>";
+  if(OKEY&&gat)h+=gRow(dk,we,gvis);
   rows.forEach(r=>{
    const evs=vis.filter(e=>(e.l||rows[0][0])===r[0]&&e.s<=we&&e.e>=dk[0]).sort((a,b)=>a.s.localeCompare(b.s)||b.e.localeCompare(a.e)||(a.tm||"").localeCompare(b.tm||""));
    const lanes=[],place=[];
@@ -383,6 +402,63 @@ function icsMonth(){
  toast(tf("icsDone",{n:list.length}),false);
 }
 
+// ---------- นัดส่วนตัว ----------
+const OB={STEAPEX:"Steapex",COROLLA:"Corolla",WESTBRONCO:"Westbronco",AGEFREE:"Age Free"};
+function oUi(){
+ const on=!!(OKEY&&gat);
+ $("gshow").textContent=t(on?"gHide":"gShow");
+ $("calnote").textContent=t("calOn")+(gerr?" · "+t(gerr):on?" · "+tf("gAt",{t:new Date(gat).toLocaleTimeString(S.lang==="th"?"th-TH":"en-GB",{hour:"2-digit",minute:"2-digit"})}):"");
+}
+function oconv(x){
+ const s=String(x.s||"").slice(0,10);let e=String(x.e||"").slice(0,10);if(!s||!e)return null;
+ if(x.ad||String(x.e).slice(11,16)==="00:00")e=ymd(add(pd(e),-1));
+ if(e<s)e=s;
+ const T0=String(x.t||""),b=(BRANDS.find(k=>T0.toLowerCase().includes(k[0].toLowerCase()))||[OB[(x.b||[])[0]]||""])[0];
+ return{id:x.id,t:T0,s,e,tm:x.ad?"":String(x.s).slice(11,16),url:String(x.u||"").startsWith("https://")?x.u:"",b};
+}
+function oClear(){OKEY="";ols.set("");gev=[];gat=0;gerr="";oUi();render()}
+// คืน "" = สำเร็จ · ไม่งั้นคืนชื่อข้อความผิดพลาด
+async function oLoad(key){
+ let r,j={};
+ try{r=await fetch(OAPI,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key,action:"list"}),cache:"no-store"})}catch{return"kNet"}
+ try{j=await r.json()}catch{}
+ if(r.status===401)return"kBad";
+ if(r.status===429)return"kWait";
+ if(r.status===503)return"oNot";
+ if(!r.ok)return"kNet";
+ gev=(j.events||[]).map(oconv).filter(Boolean);gat=Date.now();return"";
+}
+async function oRefresh(){
+ const k=OKEY;if(!k)return;
+ const er=await oLoad(k);
+ if(OKEY!==k){if(!OKEY){gev=[];gat=0;oUi();render()}return}      // กดซ่อนระหว่างโหลด
+ if(er==="kBad"){oClear();return}
+ gerr=er;oUi();render();
+}
+function oAsk(){
+ const d=$("odlg");$("oIn").value="";$("oErr").textContent="";
+ $("oNo").onclick=()=>d.close();
+ $("of").onsubmit=async ev=>{
+  ev.preventDefault();const k=$("oIn").value;if(!k)return;
+  const er=await oLoad(k);
+  if(er){$("oErr").textContent=t(er);return}
+  OKEY=k;ols.set($("oRem").checked?k:"");gerr="";$("oIn").value="";d.close();oUi();render();
+ };
+ d.showModal();$("oIn").focus();
+}
+function gRow(dk,we,list){
+ const evs=list.filter(e=>e.s<=we&&e.e>=dk[0]).sort((a,b)=>a.s.localeCompare(b.s)||(a.tm||"").localeCompare(b.tm||""));
+ const lanes=[],place=[];
+ evs.forEach(e=>{const cs=Math.max(0,diff(dk[0],e.s)),ce=Math.min(6,diff(dk[0],e.e));let L=lanes.findIndex(x=>x<cs);if(L<0){L=lanes.length;lanes.push(ce)}else lanes[L]=ce;place.push([e,cs,ce,L])});
+ let h=`<div class="row" data-html2canvas-ignore="true"><div class="rl g">${esc(t("gRow"))}</div><div class="lanes" style="grid-template-rows:repeat(${Math.max(1,lanes.length)},auto)">`;
+ dk.forEach((d,i)=>h+=`<div class="cell${i>4?" wkend":""}" style="grid-column:${i+1}"></div>`);
+ place.forEach(([e,cs,ce,L])=>{
+  const tag=e.url?`a href="${esc(e.url)}" target="_blank" rel="noopener"`:"div";
+  h+=`<${tag} class="ev gev${e.s<dk[0]?" cont-l":""}" draggable="false" style="grid-column:${cs+1}/${ce+2};grid-row:${L+1};--c:${e.b?bc(e.b):"#1a73e8"}" title="${esc([e.tm,e.t].filter(Boolean).join(" · "))}">${e.tm?esc(e.tm)+" ":""}<b>${esc(e.t)}</b></${tag.split(" ")[0]}>`;
+ });
+ return h+"</div></div>";
+}
+
 async function snapshotPicture(){
  toast(t("dlBusy"),false);
  try{
@@ -414,6 +490,7 @@ $("add").onclick=()=>openForm(null,{s:ymd(new Date(S.ym[0],S.ym[1],1)),e:ymd(new
 $("dl").onclick=snapshotPicture;
 $("gmonth").onclick=icsMonth;
 $("f").addEventListener("input",gHref);$("f").addEventListener("change",gHref);
+$("gshow").onclick=()=>{if(OKEY&&gat)oClear();else oAsk()};
 $("undo").onclick=doUndo;
 $("shotX").onclick=()=>$("shot").close();
 $("cancel").onclick=()=>$("dlg").close();
@@ -429,13 +506,14 @@ $("f").onsubmit=async ev=>{
  $("dlg").close();write(c.id,c.obj,c.before,t("saved"));
 };
 $("cal").onclick=e=>{
+ if(e.target.closest(".gev"))return;
  const b=e.target.closest(".ev,.key");
  if(b){const ev=events.find(x=>x.id===b.dataset.id);if(ev)openForm(ev);return}
  const c=e.target.closest(".cell");
  if(c)openForm(null,{s:c.dataset.date,e:c.dataset.date,l:c.dataset.row});
 };
 $("cal").addEventListener("dragstart",e=>{
- const b=e.target.closest(".ev");if(!b)return;
+ const b=e.target.closest(".ev");if(!b||b.classList.contains("gev"))return;
  const r=b.getBoundingClientRect(),span=+b.dataset.span;
  drag={id:b.dataset.id,off:+b.dataset.off+Math.min(span-1,Math.floor((e.clientX-r.left)/(r.width/span)))};
  e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",b.dataset.id);
@@ -458,6 +536,7 @@ applyLang();
 // data — โหลดจาก VPS แล้วถามซ้ำทุก 30 วิ (เห็นงานที่เพื่อนในทีมเพิ่ม/แก้) · ไม่ถามตอนเปิดฟอร์มหรือซ่อนแท็บ
 const timer=setTimeout(()=>{if(status==="load")setStatus("slow")},10000);
 load().then(()=>clearTimeout(timer));
+oRefresh();setInterval(()=>{if(!document.hidden&&!$("dlg").open)oRefresh()},300000);
 setInterval(()=>{if(!document.hidden&&!$("dlg").open&&!$("kdlg").open)load()},30000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("dlg").open)load()});
 }
