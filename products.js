@@ -36,15 +36,15 @@
     }
     const rows = [...by.values()].map(rates), total = {};
     for (const r of rows) for (const c of ['gmv', 'items', 'orders', 'main_orders', 'created_orders', 'impressions', 'clicks', 'cart']) if (r[c] != null) total[c] = (total[c] || 0) + r[c];
-    for (const r of rows) r.share = div(r.gmv, total.gmv, 100);
+    for (const r of rows) { r.share = div(r.gmv, total.gmv, 100); r.ishare = div(r.impressions, total.impressions, 100); r.refundRate = r.refund == null ? null : div(r.refund, r.gmv, 100); }
     return { rows, total: rates(total), lives, has };
   }
 
   const int = (v) => Math.round(v).toLocaleString('en-US'), baht = (v) => '฿' + int(v), pc = (v) => v.toFixed(2) + '%';
   const COLS = [
     ['gmv', 'GMV', 'GMV', baht], ['share', 'สัดส่วน', 'Share', (v) => v.toFixed(1) + '%'], ['items', 'ขายได้ (ชิ้น)', 'Items sold', int], ['orders', 'ออเดอร์', 'Orders', int],
-    ['impressions', 'การแสดงผล', 'Impressions', int], ['clicks', 'คลิก', 'Clicks', int], ['ctr', 'CTR', 'CTR', pc], ['cart', 'เพิ่มลงตะกร้า', 'Add to cart', int], ['cartRate', 'ตะกร้า/คลิก', 'Cart rate', pc],
-    ['ctor', 'CTOR', 'CTOR', pc], ['aov', 'AOV', 'AOV', baht], ['gpm', 'GMV/พันการแสดงผล', 'GMV/1K impr.', baht], ['pay', 'จ่ายสำเร็จ', 'Payment rate', pc], ['buyers', 'ลูกค้า', 'Customers', int],
+    ['impressions', 'การแสดงผล', 'Impressions', int], ['ishare', 'สัดส่วนการแสดงผล', 'Impr. share', (v) => v.toFixed(1) + '%'], ['clicks', 'คลิก', 'Clicks', int], ['ctr', 'CTR', 'CTR', pc], ['cart', 'เพิ่มลงตะกร้า', 'Add to cart', int], ['cartRate', 'ตะกร้า/คลิก', 'Cart rate', pc],
+    ['ctor', 'CTOR', 'CTOR', pc], ['aov', 'AOV', 'AOV', baht], ['gpm', 'GMV/พันการแสดงผล', 'GMV/1K impr.', baht], ['pay', 'จ่ายสำเร็จ', 'Payment rate', pc], ['buyers', 'ลูกค้า', 'Customers', int], ['refundRate', 'อัตราคืนเงิน', 'Refund rate', pc],
     ['direct_gmv', 'GMV ตรง', 'Direct GMV', baht], ['direct_items', 'ชิ้น (ตรง)', 'Direct items', int], ['stock', 'สต็อก', 'Stock', int], ['price', 'ราคาขาย', 'Price', baht],
   ];
   const TIPS = {
