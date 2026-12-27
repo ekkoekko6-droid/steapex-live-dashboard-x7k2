@@ -605,6 +605,7 @@
         <button id="btnMonthly" role="tab" aria-selected="false"></button>
         <button id="btnMC" role="tab" aria-selected="false"></button>
         <button id="btnProducts" role="tab" aria-selected="false"></button>
+        <button id="btnVideos" role="tab" aria-selected="false"></button>
       </div>
     </div>
   </div>
@@ -2651,6 +2652,7 @@ const TABS = {
   btnMonthly: renderMonthly,
   btnMC:      renderMC,
   btnProducts: () => window.renderProducts(),
+  btnVideos: () => window.renderVideos(),
 };
 let currentTab = 'btnWeekly';
 
@@ -2661,6 +2663,7 @@ function applyStaticLabels() {
   document.getElementById('btnMonthly').textContent = t('tabMonthly');
   document.getElementById('btnMC').textContent = t('tabMC');
   document.getElementById('btnProducts').textContent = LANG === 'th' ? '👟 สินค้า' : '👟 Products';
+  document.getElementById('btnVideos').textContent = LANG === 'th' ? '🎬 คลิปเข้าไลฟ์' : '🎬 Clips to LIVE';
   document.getElementById('btnRefresh').textContent = t('rfBtn');
   document.getElementById('btnRefreshGo').textContent = t('rfGo');
   document.getElementById('rfKey').placeholder = t('rfKeyPh');
@@ -2867,7 +2870,8 @@ updateCountdown();
 setInterval(updateCountdown, 60000);
 renderWeekly();
 </script>
-<script src="products.js?v=20261224"></script>
+<script src="products.js?v=20261227"></script>
+<script src="videos.js?v=20261227"></script>
 <script src="funnel.js?v=20261224c"></script>
 
 </html>

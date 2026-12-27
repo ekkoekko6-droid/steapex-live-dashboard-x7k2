@@ -215,7 +215,7 @@
       if (lo <= hi) { A = cut(S.a, A); B = cut(S.b, B); }
     }
     const [da, db] = await Promise.all([load(b, A.from, A.to), load(b, B.from, B.to)]);
-    if (my !== token || w.hidden) return;
+    if (my !== token || w.hidden || currentTab !== 'btnProducts') return;
     const ma = new Map(da.rows.map((x) => [x.id, x])), mb = new Map(db.rows.map((x) => [x.id, x]));
     const rows = [...new Set([...ma.keys(), ...mb.keys()])].map((id) => { const x = ma.get(id), y = mb.get(id); return { id, name: (x || y).name, image: (x || y).image, a: x || {}, b: y || {}, only: !y ? S.a : !x ? S.b : '' }; });
     const isRate = (k) => !['gmv', 'items', 'orders', 'impressions', 'clicks', 'cart', 'buyers', 'direct_gmv', 'direct_items'].includes(k);
@@ -292,7 +292,7 @@
     if (!INDEX) w.innerHTML = `<div class="pd-msg">${L('กำลังโหลด…', 'Loading…')}</div>`;
     try {
       INDEX = INDEX || await get('products_index.json');
-      if (my !== token || w.hidden) return;
+      if (my !== token || w.hidden || currentTab !== 'btnProducts') return;
       $('footTime').textContent = INDEX.generatedAt;
       const b = INDEX.brands.find((x) => x.key === S.brand) || INDEX.brands[0]; S.brand = b.key;
       if (S.unit === 'cmp') return await compare(b, w, my);
@@ -303,7 +303,7 @@
       // ช่วงที่ยังไม่จบ เทียบกับช่วงก่อนหน้าในจำนวนวันเท่ากัน
       const pa = startOf(S.unit, add(S.at, -1)), pe = endOf(S.unit, pa), pu = end > b.last ? add(pa, daysIn(S.at, upto).length - 1) : pe, prevTo = pu > pe ? pe : pu;
       const [cur, prev] = await Promise.all([load(b, S.at, upto), pa >= startOf(S.unit, b.first) ? load(b, pa, prevTo) : null]);
-      if (my !== token || w.hidden) return;
+      if (my !== token || w.hidden || currentTab !== 'btnProducts') return;
       const T = cur.total, P = prev?.has ? prev.total : {};
       const kpi = (name, v, f, p) => `<div class="pd-kpi"><div class="pd-k">${name}</div><div class="pd-v">${v == null ? '–' : f(v)}</div><div class="pd-d">${delta(v, p)}</div></div>`;
       w.innerHTML = `
