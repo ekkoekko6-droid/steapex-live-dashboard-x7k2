@@ -215,7 +215,7 @@ const EN={eyebrow:'LIVE REALTIME · ALL CHANNELS',h1:'Live sales right now',
   todayL:(d,w,c,n)=>`${c?`Day ${d} · closed`:`Today ${d}`} (${w}) · ${n} live${n===1?'':'s'}`,todayNone:(d,w,c)=>`${c?`Day ${d} · closed`:`Today ${d}`} (${w}) · no live`,
   todayMiss:n=>`Excludes ${n} live${n===1?'':'s'} with no data`,crossDay:d=>`This live counts toward ${d}`,
   sTGmvD:(d,c)=>c?`GMV ${d} · closed`:`GMV today · all channels`,sTOrdD:(d,c)=>c?`Orders ${d} · closed`:`Orders today · all channels`,tOrders:'Orders',tGmv:'GMV',
-  sessLeft:n=>`Scan again in ${n} days`,sessTomorrow:'Scan again tomorrow',sessToday:'Scan again today',sessGone:'Logged out — scan now',sessExp:d=>`(expires ${d})`,
+  sessLeft:n=>`Scan again in ${n} days`,sessTomorrow:'Scan again tomorrow',sessToday:'Scan again today',sessGone:'Logged out — scan now',sessPast:'Still collecting · login past its expiry date, please scan',sessExp:d=>`(expires ${d})`,
   sessBan:l=>`TikTok login needs a new scan: ${l}`,sessBanItem:(b,i)=>`${b} (${i.main})`};
 const TH={langBtn:'EN',ago_s:s=>`${s} วิที่แล้ว`,ago_m:m=>`${m} นาทีที่แล้ว`,ago_h:h=>`${h} ชม.ที่แล้ว`,
   viewDetail:'ดูสินค้าขายดีและทราฟฟิก',stale:'ข้อมูลเก่า',ended:'ENDED',endedAt:t=>`ENDED · จบ ${t}`,noData:'ยังไม่มีข้อมูล',
@@ -233,7 +233,7 @@ const TH={langBtn:'EN',ago_s:s=>`${s} วิที่แล้ว`,ago_m:m=>`${m
   todayL:(d,w,c,n)=>`${c?`ยอดวันที่ ${d} · ปิดยอดแล้ว`:`ยอดวันนี้ ${d}`} (${w}) · รวม ${n} ไลฟ์`,todayNone:(d,w,c)=>`${c?`ยอดวันที่ ${d} · ปิดยอดแล้ว`:`ยอดวันนี้ ${d}`} (${w}) · ยังไม่มีไลฟ์`,
   todayMiss:n=>`ยังไม่รวม ${n} ไลฟ์ที่ไม่มีข้อมูล`,crossDay:d=>`ไลฟ์นี้นับเป็นยอดของวันที่ ${d}`,
   sTGmvD:(d,c)=>c?`GMV ${d} · ปิดยอดแล้ว`:'GMV วันนี้ รวมทุกช่อง',sTOrdD:(d,c)=>c?`ออเดอร์ ${d} · ปิดยอด`:'ออเดอร์วันนี้ รวมทุกช่อง',tOrders:'ออเดอร์',tGmv:'GMV',
-  sessLeft:n=>`อีก ${n} วันต้องสแกน`,sessTomorrow:'พรุ่งนี้ต้องสแกน',sessToday:'วันนี้ต้องสแกน',sessGone:'หลุดแล้ว — สแกนเลย',sessExp:d=>`(หมด ${d})`,
+  sessLeft:n=>`อีก ${n} วันต้องสแกน`,sessTomorrow:'พรุ่งนี้ต้องสแกน',sessToday:'วันนี้ต้องสแกน',sessGone:'หลุดแล้ว — สแกนเลย',sessPast:'ยังดึงยอดได้ · เลยวันหมดอายุแล้ว ควรสแกน',sessExp:d=>`(หมด ${d})`,
   sessBan:l=>`ต้องสแกนล็อกอิน TikTok ใหม่: ${l}`,sessBanItem:(b,i)=>`${b} (${i.main})`};
 const ZH={eyebrow:'LIVE 实时 · 全部频道',h1:'当前直播销售',
   sub:'每 30 秒自动刷新 · 正在直播的频道优先,按 GMV 排序 · 点击卡片查看热销商品和流量',
@@ -258,7 +258,7 @@ const ZH={eyebrow:'LIVE 实时 · 全部频道',h1:'当前直播销售',
   todayL:(d,w,c,n)=>`${c?`${d}(已结算)`:`今日 ${d}`}(${w})· 共 ${n} 场`,todayNone:(d,w,c)=>`${c?`${d}(已结算)`:`今日 ${d}`}(${w})· 尚未开播`,
   todayMiss:n=>`未含 ${n} 场无数据的直播`,crossDay:d=>`本场计入 ${d}`,
   sTGmvD:(d,c)=>c?`${d} GMV · 已结算`:'今日 GMV · 全部频道',sTOrdD:(d,c)=>c?`${d} 订单 · 已结算`:'今日订单 · 全部频道',tOrders:'订单',tGmv:'GMV',
-  sessLeft:n=>`${n} 天后需扫码`,sessTomorrow:'明天需扫码',sessToday:'今天需扫码',sessGone:'已掉线 — 请立即扫码',sessExp:d=>`(${d} 到期)`,
+  sessLeft:n=>`${n} 天后需扫码`,sessTomorrow:'明天需扫码',sessToday:'今天需扫码',sessGone:'已掉线 — 请立即扫码',sessPast:'仍可采集数据 · 登录已过到期日，建议扫码',sessExp:d=>`(${d} 到期)`,
   sessBan:l=>`TikTok 登录需重新扫码:${l}`,sessBanItem:(b,i)=>`${b} (${i.main})`};
 const DICT={en:EN,zh:ZH};
 const T=k=>(DICT[LANG]&&k in DICT[LANG])?DICT[LANG][k]:TH[k];
@@ -326,6 +326,8 @@ function sessInfo(d){
   const t=d.session_expires?new Date(d.session_expires):null, ok=t&&!isNaN(t);
   if(!ok&&!d.login_lost_at) return null;
   const date=ok?t.toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',timeZone:'Asia/Bangkok'}):null;
+  // เลยวันหมดที่จดไว้ แต่ยังไม่ถูกแจ้งว่าหลุดและข้อมูลยังเข้าอยู่ = ยังใช้ได้ แค่ควรสแกน (02/01/2027 BOSTANTENSHOE)
+  if(!d.login_lost_at&&t<=Date.now()&&d.age_sec!=null&&d.age_sec<=COLLECTOR_DOWN_SEC) return {date,n:-0.5,lvl:'warn',main:T('sessPast'),sub:''};
   const n=d.login_lost_at||t<=Date.now()?-1:Math.round((Date.parse(bkkYmd(t))-Date.parse(bkkYmd(Date.now())))/86400000);
   const lvl=n<=SESS_BAD_DAYS?'bad':n<=SESS_WARN_DAYS?'warn':'ok';
   const main=n<0?T('sessGone'):n===0?T('sessToday'):n===1?T('sessTomorrow'):T('sessLeft')(n);
